@@ -136,5 +136,160 @@ using System.Runtime.InteropServices;
 
 # Getting Started
 ## Content Authoring
+The purpose of the "runnable projects" way of creating templates is that there's nothing special to do to create a template from a project unless there are some options that can be specified 
+(beyond the name of the templated content and some GUIDs to regenerate).
 ## Configuration
+Here's a complicated example of a configuration, we'll go over what each piece means below
+
+``` JSON
+{
+  "identity": "My.Template",
+  "author": "Me",
+  "classifications": [ "Tag1", "Tag2", "Tag3" ],
+  "displayName": "My Template",
+  "groupIdentity": "Microsoft.AspNet.Mvc",
+  "shortName": "tmplt",
+  "tags": {
+    "language": "C#"
+  },
+  "sourceName": "MyTemplate",
+  "sources": [
+    {
+      "source": "./src/",
+      "target": "./src/",
+      "copyOnly": "**/*.txt",
+      "exclude": "**/*.reg",
+      "include": "**/*",
+      "rename": {
+        "file1": "file2"
+      },
+      "modifiers": [
+        {
+          "condition": "(IndividualAuth)",
+          "exclude": "individual_auth.filelist"
+        }
+      ]
+    },
+    {
+      "source": "./test/",
+      "target": "./test/",
+      "condition": "TestProject"
+    }
+  ],
+  "guids": [
+    "98048C9C-BF28-46BA-A98E-63767EE5E3A8"
+    "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+  ],
+  "symbols": {
+    "TestProject": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    }
+  }
+}
+```
+
+### identity (optional)
+A unique name for this template
+
+### author (required)
+The author of the template
+
+### classifications (required)
+Zero or more characteristics of the template that a user might search for it by
+
+### displayName (required)
+The name for the template that users should see
+
+### groupIdentity (optional)
+The ID of the group this template belongs to. When combined with the `tags` section, this allows multiple templates to be displayed as one, with the the decision for which one to use being presented as a choice in each one of the pivot categories (keys).
+
+### tags (optional)
+See `groupIdentity`
+
+### shortName (required)
+A default shorthand for selecting the template (applies to environments where the template name is specified by the user - not selected via a GUI)
+
+### sourceName (required)
+The name in the source tree to replace with the name the user specifies
+
+### sources (optional)
+The set of mappings in the template content to user directories
+* If not specified, an implicit source is created with `"source": "./"` and `"target": "./"`, all other properties in the source are set to their defaults
+
+### sources.source (optional)
+The path in the template content (relative to the directory containing the `.netnew.json` file) that should be processed
+* Default: `**/*`
+
+### sources.target (optional)
+The path (relative to the directory the user has specified) that content should be written to
+* Default: `**/*`
+
+### sources.include (optional)
+The set of globbing patterns indicating the content to process in the path referred to by `sources.source`
+* Default: `[ "**/*" ]`
+
+### sources.exclude (optional)
+The set of globbing patterns indicating the content that was included by `sources.include` that should not be processed
+* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".netnew.json", "**/*.filelist" ]`
+
+### sources.copyOnly (optional)
+The set of globbing patterns indicating the content that was included by `sources.include`, that hasn't been excluded by `sources.exclude` that should be placed in the user's directory without modification
+* Default: `[ "**/node_modules/**/*" ]`
+
+### sources.rename (optional)
+The set of explicit renames to perform. Each key is a path to a file in the source, each value is a path to the target location - only the values will be evaluated with the information the user supplies
+* Default: None
+
+### sources.condition (optional)
+
+### sources.modifiers (optional)
+
+### sources.modifiers.condition (optional)
+
+### sources.modifiers.include (optional)
+
+### sources.modifiers.exclude (optional)
+
+### sources.modifiers.copyOnly (optional)
+
+### guids (optional)
+
+### symbols (optional)
+
+### symbols.type (required)
+
+### symbols.dataType (optional) (applies to `type=parameter`)
+
+### symbols.defaultValue (optional) (applies to `type=parameter`)
+
+### symbols.binding (optional)
+
+### symbols.replaces (optional)
+
+### symbols.description (optional)
+
+### symbols.isRequired (optional) (applies to `type=parameter`)
+
+### symbols.choices (optional) (applies to `type=choice`)
+
+### symbols.value (optional) (applies to `type=computed`)
+
+### symbols.value (optional) (applies to `type=generated`)
+
+### postActions (optional)
+
+### postActions.description (optional)
+
+### postActions.actionId (required)
+
+### postActions.continueOnError (optional)
+
+### postActions.args (optional)
+
+### postActions.manualInstructionInfo (required)
+
+### postActions.configFile (optional)
+
 ## Packaging
