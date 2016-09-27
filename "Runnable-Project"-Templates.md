@@ -152,6 +152,16 @@ Here's a complicated example of a configuration, we'll go over what each piece m
   "tags": {
     "language": "C#"
   },
+  "PlaceholderFilename": "abc.xyz",
+  "PrimaryOutputs": [
+	{
+		"path": "\\WebApplication1\\WebApplication1.xproj",
+	},
+	{
+		"path": "\\WebApplication1\\RandomFakeName.txt",
+		"condition": "(OperatingSystemKind == \"Linux\")",
+	}
+  ],
   "sourceName": "MyTemplate",
   "sources": [
     {
