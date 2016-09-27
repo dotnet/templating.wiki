@@ -196,7 +196,61 @@ Here's a complicated example of a configuration, we'll go over what each piece m
       "dataType": "bool",
       "defaultValue": "false"
     }
-  }
+  },
+  "PostActions": [
+	{
+		"Description": "Action1",
+		"ActionId": "7F0CDCFC-839A-4625-88F6-27590E6299EF",
+		"ContinueOnError": "false",
+		"Args": {
+			"Foo": "Bar",
+			"Baz": "Blah"
+		},
+		"ManualInstructions": [
+			{
+				"Text": "Windows instructions (action1)",
+				"condition": "(OperatingSystemKind == \"Windows\")"
+			},
+			{
+				"Text": "Linux instructions (action 1)",
+				"condition": "(OperatingSystemKind == \"Linux\")"
+			},
+			{
+				"Text": "Mac instructions (action 1)",
+				"condition": "(OperatingSystemKind == \"Mac\")"
+			},
+			{
+				"Text": "Default instructions (action 1)"
+			}
+		]
+	},
+	{
+		"Description": "Action2",
+		"ActionId": "95858732-757E-42AD-8D63-8A4D8C35B829",
+		"ContinueOnError": "false",
+		"Args": {
+			"Bar": "Foo",
+			"Blah": "Baz",
+			"X": "Y"
+		},
+		"ManualInstructions": [
+			{
+				"Text": "Mac instructions (action 2)",
+				"condition": "(OperatingSystemKind == \"Mac\")"
+			},
+			{
+				"Text": "Linux instructions (action 2)",
+				"condition": "(OperatingSystemKind == \"Linux\")"
+			},
+			{
+				"Text": "Windows instructions (action 2)",
+				"condition": "(OperatingSystemKind == \"Windows\")"
+			},
+			{
+				"Text": "Default instructions (action 2)"
+			}
+		]
+	},
 }
 ```
 
@@ -368,7 +422,7 @@ Defines an ordered list of actions to perform after template generation. The pos
 A human-readable description of the action.
 
 ### postActions.actionId (required)
-A guid uniquely defining the action.
+A guid uniquely defining the action. The value must correspond to a post-action known by the broker.
 
 ### postActions.continueOnError (optional)
 If this action fails, the value of continueOnError indicates whether to attempt the next action, or stop processing the post actions. Should be set to true when subsequent actions rely on the success of the current action.
