@@ -214,6 +214,19 @@ A default shorthand for selecting the template (applies to environments where th
 ### sourceName (required)
 The name in the source tree to replace with the name the user specifies
 
+### PlaceholderFilename (optional)
+A filename that will be completely ignored expect to indicate that its containing directory should be copied. This allows creation of empty directory in the created template, by having a corresponding source directory containing just the placeholder file. Completely empty directories are ignored.
+* If not specified, a default value of `"-.-"` is used.
+
+### PrimaryOutputs (optional)
+A list of important output paths created during template generation. These paths need to be added to the newly created project at the end of template creation. 
+
+### PrimaryOutputs.path (optional)
+One instance of a primary output path.
+
+### PrimaryOutputs.condition (optional)
+If the condition evaluates to true, the corresponding path will be included in the output list. If false, the path is ignored. If no condition is provided for a path, the path will always be included.
+
 ### sources (optional)
 The set of mappings in the template content to user directories
 * If not specified, an implicit source is created with `"source": "./"` and `"target": "./"`, all other properties in the source are set to their defaults
