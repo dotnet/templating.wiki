@@ -204,24 +204,24 @@ Here's a complicated example of a configuration, we'll go over what each piece m
       "ContinueOnError": "false",
       "Args": {
         "Foo": "Bar",
-	"Baz": "Blah"
+        "Baz": "Blah"
       },
       "ManualInstructions": [
         {
-	  "Text": "Windows instructions (action1)",
-	  "condition": "(OperatingSystemKind == \"Windows\")"
-	},
-	{
-	  "Text": "Linux instructions (action 1)",
-	  "condition": "(OperatingSystemKind == \"Linux\")"
-	},
-	{
-	  "Text": "Mac instructions (action 1)",
-	  "condition": "(OperatingSystemKind == \"Mac\")"
-	},
-	{
-	  "Text": "Default instructions (action 1)"
-	}
+          "Text": "Windows instructions (action1)",
+          "condition": "(OperatingSystemKind == \"Windows\")"
+        },
+        {
+          "Text": "Linux instructions (action 1)",
+          "condition": "(OperatingSystemKind == \"Linux\")"
+        },
+        {
+          "Text": "Mac instructions (action 1)",
+          "condition": "(OperatingSystemKind == \"Mac\")"
+        },
+        {
+          "Text": "Default instructions (action 1)"
+        }
       ]
     },
     {
@@ -230,25 +230,25 @@ Here's a complicated example of a configuration, we'll go over what each piece m
       "ContinueOnError": "false",
       "Args": {
         "Bar": "Foo",
-	"Blah": "Baz",
-	"X": "Y"
+        "Blah": "Baz",
+        "X": "Y"
       },
       "ManualInstructions": [
-	{
-	  "Text": "Mac instructions (action 2)",
-	  "condition": "(OperatingSystemKind == \"Mac\")"
-	},
-	{
-	  "Text": "Linux instructions (action 2)",
-	  "condition": "(OperatingSystemKind == \"Linux\")"
-	},
-	{
-	  "Text": "Windows instructions (action 2)",
-	  "condition": "(OperatingSystemKind == \"Windows\")"
-	},
-	{
-	  "Text": "Default instructions (action 2)"
-	}
+        {
+          "Text": "Mac instructions (action 2)",
+          "condition": "(OperatingSystemKind == \"Mac\")"
+        },
+        {
+          "Text": "Linux instructions (action 2)",
+          "condition": "(OperatingSystemKind == \"Linux\")"
+        },
+        {
+          "Text": "Windows instructions (action 2)",
+          "condition": "(OperatingSystemKind == \"Windows\")"
+        },
+        {
+          "Text": "Default instructions (action 2)"
+        }
       ]
     },
   ]
