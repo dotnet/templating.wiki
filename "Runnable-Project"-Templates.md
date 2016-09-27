@@ -200,7 +200,7 @@ Here's a complicated example of a configuration, we'll go over what each piece m
   "SpecialCustomOperations": {
     "**/*.json": {
       "variableFormat": {
-        "sources": [  // this implies the order
+        "sources": [
           {
             "name": "environment",
             "format": "{0}_env" 
