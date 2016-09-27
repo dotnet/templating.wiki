@@ -197,6 +197,56 @@ Here's a complicated example of a configuration, we'll go over what each piece m
       "defaultValue": "false"
     }
   },
+  "SpecialCustomOperations": {
+    "**/*.json": {
+      "variableFormat": {
+        "sources": [  // this implies the order
+          {
+            "name": "environment",
+            "format": "{0}_env" 
+          },
+          { 
+            "name": "user", 
+            "format": "{0}_usr" 
+          },
+        ],
+        "fallback": "{0}_default",
+        "expand": true,
+      },
+      "flagPrefix": "//",
+      "operations": [
+        {
+          "type":  "include",
+          "configuration": {
+            "start": "json-start",
+            "end": "json-end",
+          },
+        },
+        {
+          "type": "include",
+          "configuration": {
+            "start": "json-start-2",
+            "end": "json-end-2",
+          },
+        },
+      ],
+    },
+    "**/*.asp": {
+      "flagPrefix": "<!--",
+      "operations": [
+        {
+          "type": "conditionals",
+          "configuration": {
+            "if": "if",
+            "else": "else",
+            "elseif": "elseif",
+            "endif": "endif",
+            "evaluator": "C++",
+          },
+        },
+      ],
+    },
+  },
   "PostActions": [
     {
       "Description": "Action1",
