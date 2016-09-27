@@ -362,16 +362,22 @@ Each generator requires its own specific set of parameters to correctly configur
 - steps: An ordered list of key-value pairs indicating the regex replacement actions. Each element of the list must contain exactly the keys 'regex' and 'replacement' - along with their values. These replacements will be applied to the result of the previous replacement (except the first, which acts on the original value from the source).
 
 ### postActions (optional)
+Defines an ordered list of actions to perform after template generation. The post action information is provided to the creation broker, to act on as appropriate.
 
 ### postActions.description (optional)
+A human-readable description of the action.
 
 ### postActions.actionId (required)
+A guid uniquely defining the action.
 
 ### postActions.continueOnError (optional)
+If this action fails, the value of continueOnError indicates whether to attempt the next action, or stop processing the post actions. Should be set to true when subsequent actions rely on the success of the current action.
 
 ### postActions.args (optional)
+A list of key-value pairs to use when performing the action. The specific parameters required / allowed are defined by the action itself.
 
 ### postActions.manualInstructionInfo (required)
+An ordered list of possible instructions to display if the action cannot be performed. Each element in the list must contain a key named "text", whose value contains the instructions. Each element may also optionally provide a key named "condition" - a Boolean evaluate-able string. The first instruction whose condition is false or blank will be considered valid, all others are ignored. 
 
 ### postActions.configFile (optional)
 
