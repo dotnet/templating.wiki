@@ -225,7 +225,7 @@ A list of important output paths created during template generation. These paths
 One instance of a primary output path.
 
 ### PrimaryOutputs.condition (optional)
-If the condition evaluates to true, the corresponding path will be included in the output list. If false, the path is ignored. If no condition is provided for a path, the path will always be included.
+If the condition evaluates to true, the corresponding path will be included in the output list. If false, the path is ignored. If no condition is provided for a path, the condition is defaulted to true.
 
 ### sources (optional)
 The set of mappings in the template content to user directories
@@ -256,16 +256,22 @@ The set of explicit renames to perform. Each key is a path to a file in the sour
 * Default: None
 
 ### sources.condition (optional)
+A Boolean-evaluable condition to indicate if the sources configuration should be included or ignored. If the condition evaluates to true or is not provided, the sources config will be used for creating the template. If it evaluates to false, the sources config will be ignored.
 
 ### sources.modifiers (optional)
+A list of additional source information which gets added to the top-level source information, based on evaluation the corresponding source.modifiers.condition.
 
 ### sources.modifiers.condition (optional)
+A Boolean-evaluable condition to indicate if the sources.modifiers instance should be included or ignored. If the condition evaluates to true or is not provided, the sources.modifiers instance will be used for creating the template. If it evaluates to false, the sources.modifiers config will be ignored.
 
 ### sources.modifiers.include (optional)
+Include configuration specific to this sources.modifiers instance, contingent on the corresponding sources.modifiers.condition. See sources.include for more info.
 
 ### sources.modifiers.exclude (optional)
+Exclude configuration specific to this sources.modifiers instance, contingent on the corresponding sources.modifiers.condition. See sources.exclude for more info.
 
 ### sources.modifiers.copyOnly (optional)
+CopyOnly configuration specific to this sources.modifiers instance, contingent on the corresponding sources.modifiers.condition. See sources.copyonly for more info.
 
 ### guids (optional)
 
