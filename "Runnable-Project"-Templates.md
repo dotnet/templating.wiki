@@ -284,28 +284,57 @@ Exclude configuration specific to this sources.modifiers instance, contingent on
 CopyOnly configuration specific to this sources.modifiers instance, contingent on the corresponding sources.modifiers.condition. See sources.copyonly for more info.
 
 ### guids (optional)
+A list of guids which appear in the template source and should be replaced in the template output. For each guid listed, a replacement guid is generated, and replaces all occurrences of the source guid in the output.
 
 ### symbols (optional)
+The symbols section defines variables and their values, the values may be the defined in terms of other symbols. When a defined symbol name is encountered anywhere in the template definition, it is replaced by the value defined in this configuration. The symbols configuration is a collection of key-value pairs. The keys are the symbol names, and the value contains key-value-pair configuration information on how to assign the symbol a value. 
+
+There are 3 places from which a symbol can acquire its value:
+* Template configuration (this).
+* Host provided values, which override template configuration values. For example, the host may provide the operating system kind as "Linux", overriding a template default value of "Windows".
+* User provided values, which override host & template values. The manner in which these are provided to the template generation broker is specific to the broker. This may be via additional configuration files, command line parameters, inputs to a UI, etc.
+
+See the symbols.X subsections for details on defining symbol values in template configuration.
 
 ### symbols.type (required)
+Defines the high level configuration of symbol. The valid types are: parameter, computed, and generated. The type indicates how the configuration is processed to generate the symbol value:
+- Parameter: A symbol for which the config provides literal and/or default values.
+- Computed: A symbol for which the config provides a Boolean predicate whose evaluation result is the computed symbol result.
+- Generated: A symbol whose value gets computed by a built-in symbol value generator. See symbols.parameters for details.
 
 ### symbols.dataType (optional) (applies to `type=parameter`)
+Indicates limitations on the valid values a symbol may be assigned. 
+At this point, the only valid datatype is "choice", which also requires providing symbols.choices configuration for the symbol.
 
 ### symbols.defaultValue (optional) (applies to `type=parameter`)
+The value assigned to the symbol if no value for it is provided by the user or host.
 
 ### symbols.binding (optional)
 
 ### symbols.replaces (optional)
 
 ### symbols.description (optional)
+Human readable text describing the meaning of the symbol. This has no effect on template generation.
 
 ### symbols.isRequired (optional) (applies to `type=parameter`)
 
 ### symbols.choices (optional) (applies to `type=choice`)
+An array listing the valid choices for a symbol whose datatype = choice. If not provided, there are no valid choices for the symbol, so it can never be assigned a value.
 
 ### symbols.value (optional) (applies to `type=computed`)
+An evaluate-able condition whose result defines the value of the symbol.
 
-### symbols.value (optional) (applies to `type=generated`)
+### symbols.generator (optional) (applies to `type=generated`)
+A string indicating the built-in generator for determining the symbol value. The valid generator values are:
+* constant
+* evaluate
+* guid
+* now
+* random
+* regex
+
+### symbols.parameters (optional) (applies to `type=generated`)
+
 
 ### postActions (optional)
 
