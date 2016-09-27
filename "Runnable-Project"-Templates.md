@@ -326,15 +326,34 @@ An evaluate-able condition whose result defines the value of the symbol.
 
 ### symbols.generator (optional) (applies to `type=generated`)
 A string indicating the built-in generator for determining the symbol value. The valid generator values are:
-* constant
-* evaluate
+* constant: An explicit value is provided for the symbol.
+* evaluate: The evaluation result of a Boolean predicate becomes the symbol value.
 * guid
 * now
 * random
 * regex
 
 ### symbols.parameters (optional) (applies to `type=generated`)
-
+Each generator requires its own specific set of parameters to correctly configure itself, as follows:
+#### generator = constant - parameters:
+- action: The value to be assigned to the symbol
+#### generator = evaluate - parameters:
+- action: The Boolean predicate whose evaluation result becomes the symbol value.
+- evaluator: A string indicating the predicate evaluator to evaluate the action against.
+#### generator = guid - parameters:
+- action: Must be the string literal "new".
+- format: When a string representation of the guid is needed, this is used as the format string in Guid.ToString()
+#### generator = now - parameters:
+- action: The format string to use when converting the date-time to a string representation.
+- Utc: A Boolean. If true, use UTC time. If false, use local time.
+#### generator = random - parameters:
+- action: Must be the string literal "new".
+- low: Required. An integer value indicating the low-end of the range to generate the random number in.
+- high: Optional: An integer value indicating the high-end of the range to generate the random number in. If not explicitly provided, defaults to int.MaxValue.
+#### generator = regex - parameters:
+- action: Must be the string literal "replace"
+- source: The name of a different parameter in the template configuration. A copy of its value will be used by this generator's regex to generate the value for this parameter. The value of the source parameter is not modified.
+- steps: An ordered list of key-value pairs indicating the regex replacement actions. Each element of the list must contain exactly the keys 'regex' and 'replacement' - along with their values. These replacements will be applied to the result of the previous replacement (except the first, which acts on the original value from the source).
 
 ### postActions (optional)
 
