@@ -466,6 +466,187 @@ Each generator requires its own specific set of parameters to correctly configur
 - source: The name of a different parameter in the template configuration. A copy of its value will be used by this generator's regex to generate the value for this parameter. The value of the source parameter is not modified.
 - steps: An ordered list of key-value pairs indicating the regex replacement actions. Each element of the list must contain exactly the keys 'regex' and 'replacement' - along with their values. These replacements will be applied to the result of the previous replacement (except the first, which acts on the original value from the source).
 
+
+### CustomOperations (optional) and SpecialCustomOperations (optional)
+This configuration allows the template author to define custom actions for the template creation process. CustomOperations are scoped globally unless overridden by a more restrictive custom configuration.
+SpecialCustomOperations are scoped to the files matched by their fileglob pattern.
+
+Customizations allowed include:
+* Variable formats
+* Flag definitions
+* Modification operations
+
+There can only be one instance of the CustomOperations section, which will look like this:
+``` JSON
+  "CustomOperations": {
+    // configuration details
+  }
+```
+
+But since there can be many instances of the SpecialCustomOperations, each applicable to their fileglob patterns, the SpecialCustomOperations configuration section will look like this:
+
+``` JSON
+  "SpecialCustomOperations": {
+    "<fileglob1>": {
+      // configuration details
+    },
+    "<fileglob2>": {
+      // configuration details
+    },
+  }
+
+The `configuration details` options are identical in both situations, they only differ in the scopes they're applied in. The below sections are labelled CustomOperations.<Item>, but are equally applicable to SpecialCustomOperations.<fileglob>.<Item>
+
+
+### CustomOperations.VariableFormat (optional)
+Defines the format of variable names, and general processing infomation.
+Need help documenting this!!!
+
+### CustomOperations.FlagPrefix (optional)
+Overrides the default prefix to indicate a flag option in a file being processed.
+
+### CustomOperations.Operations (optional)
+Defines custom operations for processing data in the files within the scope of the configuration. These operations are applied in addition to other operations setup by default, except in the case of the Conditional operation. If a custom conditional operation is defined, the default conditional operation(s) are ignored (in this scope).
+
+Operations configurations are specified with an array named `operations`, whose entries are as follows: 
+
+### CustomOperations.Operations.Type (required for each operation)
+Indicates the type of operation being configured. The operations currently available to configure are:
+* balancednesting
+* conditional
+* flag
+* include
+* region
+* replacement
+
+### CustomOperations.Operations.Condition (optional)
+A boolean expression whose result determines whether or not to use this custom operation. If this is not provided, the operation is used.
+
+### CustomOperations.Operations.Configuration (required for each operation)
+The details of the operation configuration. Each type of operation has its own configuration options, as detailed below:
+
+#### operation type = balancednesting - configuration:
+This operation type is designed to be used in conjunction with a conditional operation, to help maintain the proper commenting on conditional, and the text they may optionally emit. See the section on configuring a custom conditional operation for more details.
+
+#### operation type = conditional - configuration:
+Conditional operations allow sections of template files to be optionally included during template creation.
+
+The customizability of this operation facilitates preprocessing on many file formats for which there is no standard preprocessor syntax defined, by defining comment-based symbols to represent the preprocessor directives. 
+By using comments recognized by the file formats, the unprocessed file content is valid even when it contains the customized preprocessor directives (since they're commented out as needed).
+
+Conditional processing is based on the 4 conditional keywords:
+* if
+* elseif
+* else
+* endif
+Other than the endif keyword, each keyword type can be defined in up to 2 flavors, "basic" and "actionable". The basic flavor indicates that if the condition is true, the contents should be emitted verbatim. The "actionable" flavor indicates that other actions should be taken on the content of the conditional - usually the other action is uncommenting.
+
+Here is an example of defining a custom conditional operation (this is the actual predefined C-style line comments conditional configuration, which is the default for .json files)
+``` JSON
+			{
+				"type": "conditional",
+				"configuration": {
+					"if": [ "//#if" ],
+					"else": [ "//#else" ],
+					"elseif": [ "//#elseif" ],
+					"endif": [ "//#endif" ],
+					"actionableIf": [ "////#if" ],
+					"actionableElse": [ "////#else" ],
+					"actionableElseif": [ "////#elseif" ],
+					"actions": [ "cStyleUncomment", "cStyleReduceComment" ]
+					"trim": true,
+					"wholeLine": true,
+					"evaluator": "C++"
+				},
+			},
+```
+
+Because there are actionable keywords, there is an "actions" field provided, which referes to other action(s) to activate when an actionable token is encountered. The other actions remain active until any other token in the conditional config is encountered. In this case, the other actions jobs are to remove comments, and to reduce consecutive double comments to a single comment. 
+
+These other actions are defined as:
+``` JSON
+			{
+				"type": "replacement",
+				"configuration": {
+					"original": "//",
+					"replacement": "",
+					"id": "cStyleUncomment",
+				},
+			},
+			{
+				"type": "replacement",
+				"configuration": {
+					"original": "////",
+					"replacement": "//",
+					"id": "cStyleReduceComment",
+				},
+			}
+```
+
+Note that the Id's in the replacement configurations correspond to the actions in the conditional configuration. This is what ties them together - it causes the replacements to be activated / deactivated when the actionable tokens are in / out of scope.
+
+Let's look at a specific example of a template file being processed by this configuration, and see what happens:
+
+``` JSON
+{
+	...
+	//#if (A)
+		// comment related to the 'if' content
+		default content // also appropriate if A is true
+	////#elseif (B)
+		//// comment related to the 'elseif' content
+		//content for when B is true and A is false
+	////#else
+		// comment related to the 'else' content
+		// content for when both A & B are false
+	//#endif
+	...
+}
+
+There are 4 possible scenarios for when this appears in a template file.
+#### 1) No appropriate conditional processing. In this case, the entire block above will be copied to the created template as-is. This includes all the commenting, i.e.:
+``` JSON
+	//#if (A)
+		// comment related to the 'if' content
+		default content // also appropriate if A is true
+	////#elseif (B)
+		//// comment related to the 'elseif' content
+		//content for when B is true and A is false
+	////#else
+		//// comment related to the 'else' content
+		// content for when both A & B are false
+	//#endif
+```
+... which means only the default content under the 'if' will be interpreted in the created template.
+
+#### 2) A is true: Because the conditional token '//#if' was specified in the conditional configuration as an 'if' token (as opposed to an 'actionableIf' token), the 'actions' operations are not activated, so no commenting will change. Thus, the lines between the '//#if' and the '//#elseif' is the only part emitted to the created template, i.e.:
+``` JSON
+		// comment related to the 'if' content
+		default content // also appropriate if A is true
+```
+
+#### 3) B is true (A is false): The elseif predicate is true, so only content under the elseif will be emitted to the created template. But '////#elseif' is an actionable token, so the 'actions' operations get activated, resulting in this text to be output:
+``` JSON
+		// comment related to the 'elseif' content
+		content for when B is true and A is false
+```
+Note the comment changes from the original text - they're a results of the other 'actions'.
+
+#### 4) Both A & B are false, so the else should happen. Note that '////#else' is an actionable token, resulting in this text to be output:
+``` JSON
+		// comment related to the 'else' content
+		 content for when both A & B are false
+```
+
+Predefined conditional exist for each of these file / comment formats, and do not need custom configuration:
+* C without comments
+* C with line based comments, i.e. // comment to end of line
+* C with block comments, i.e. /* Comment */
+* Xml
+* Razor
+* "Rem" line comments, which are used in windows .bat & .cmd files
+
+
 ### postActions (optional)
 Defines an ordered list of actions to perform after template generation. The post action information is provided to the creation broker, to act on as appropriate.
 
