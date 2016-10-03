@@ -602,6 +602,7 @@ Let's look at a specific example of a template file being processed by this conf
 	//#endif
 	...
 }
+```
 
 There are 4 possible scenarios for when this appears in a template file.
 #### 1) No appropriate conditional processing. In this case, the entire block above will be copied to the created template as-is. This includes all the commenting, i.e.:
