@@ -553,7 +553,7 @@ Here is an example of defining a custom conditional operation (this is the actua
 					"actionableIf": [ "////#if" ],
 					"actionableElse": [ "////#else" ],
 					"actionableElseif": [ "////#elseif" ],
-					"actions": [ "cStyleUncomment", "cStyleReduceComment" ]
+					"actions": [ "cStyleUncomment", "cStyleReduceComment" ],
 					"trim": true,
 					"wholeLine": true,
 					"evaluator": "C++"
@@ -587,7 +587,6 @@ Note that the Id's in the replacement configurations correspond to the actions i
 Let's look at a specific example of a template file being processed by this configuration, and see what happens:
 
 ``` JSON
-{
 	...
 	//#if (A)
 		// comment related to the 'if' content
@@ -600,7 +599,6 @@ Let's look at a specific example of a template file being processed by this conf
 		// content for when both A & B are false
 	//#endif
 	...
-}
 ```
 
 There are 4 possible scenarios for when this appears in a template file.
