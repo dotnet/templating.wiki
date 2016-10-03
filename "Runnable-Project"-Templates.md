@@ -494,6 +494,7 @@ But since there can be many instances of the SpecialCustomOperations, each appli
       // configuration details
     },
   }
+```
 
 The `configuration details` options are identical in both situations, they only differ in the scopes they're applied in. The below sections are labelled CustomOperations.<Item>, but are equally applicable to SpecialCustomOperations.<fileglob>.<Item>
 
