@@ -544,7 +544,6 @@ Other than the endif keyword, each keyword type can be defined in up to 2 flavor
 
 Here is an example of defining a custom conditional operation (this is the actual predefined C-style line comments conditional configuration, which is the default for .json files)
 ``` JSON
-			{
 				"type": "conditional",
 				"configuration": {
 					"if": [ "//#if" ],
@@ -559,7 +558,6 @@ Here is an example of defining a custom conditional operation (this is the actua
 					"wholeLine": true,
 					"evaluator": "C++"
 				},
-			},
 ```
 
 Because there are actionable keywords, there is an "actions" field provided, which referes to other action(s) to activate when an actionable token is encountered. The other actions remain active until any other token in the conditional config is encountered. In this case, the other actions jobs are to remove comments, and to reduce consecutive double comments to a single comment. 
