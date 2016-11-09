@@ -665,6 +665,6 @@ A list of key-value pairs to use when performing the action. The specific parame
 An ordered list of possible instructions to display if the action cannot be performed. Each element in the list must contain a key named "text", whose value contains the instructions. Each element may also optionally provide a key named "condition" - a Boolean evaluate-able string. The first instruction whose condition is false or blank will be considered valid, all others are ignored. 
 
 ### postActions.configFile (optional)
-
+Additional configuration for the associated post action. The structure & content will vary based on the post action.
 
 ## Packaging
