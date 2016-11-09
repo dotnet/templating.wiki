@@ -540,6 +540,7 @@ Conditional processing is based on the 4 conditional keywords:
 * elseif
 * else
 * endif
+
 Other than the endif keyword, each keyword type can be defined in up to 2 flavors, "basic" and "actionable". The basic flavor indicates that if the condition is true, the contents should be emitted verbatim. The "actionable" flavor indicates that other actions should be taken on the content of the conditional - usually the other action is uncommenting.
 
 Here is an example of defining a custom conditional operation (this is the actual predefined C-style line comments conditional configuration, which is the default for .json files)
