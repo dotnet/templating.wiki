@@ -326,7 +326,7 @@ See `groupIdentity`
 ### shortName (required)
 A default shorthand for selecting the template (applies to environments where the template name is specified by the user - not selected via a GUI)
 
-### sourceName (required)
+### sourceName (optional)
 The name in the source tree to replace with the name the user specifies
 
 ### PlaceholderFilename (optional)
