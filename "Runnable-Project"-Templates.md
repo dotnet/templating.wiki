@@ -116,7 +116,7 @@ using System.Runtime.InteropServices;
 </Project>
 ```
 
-**/.netnew.json**
+**/.template.config/template.json**
 ``` JSON
 {
   "author": "Me",
@@ -348,7 +348,7 @@ The set of mappings in the template content to user directories
 * If not specified, an implicit source is created with `"source": "./"` and `"target": "./"`, all other properties in the source are set to their defaults
 
 ### sources.source (optional)
-The path in the template content (relative to the directory containing the `.netnew.json` file) that should be processed
+The path in the template content (relative to the directory containing the `.template.config` folder) that should be processed
 * Default: `**/*`
 
 ### sources.target (optional)
@@ -361,7 +361,7 @@ The set of globbing patterns indicating the content to process in the path refer
 
 ### sources.exclude (optional)
 The set of globbing patterns indicating the content that was included by `sources.include` that should not be processed
-* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".netnew.json", "**/*.filelist" ]`
+* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".template.conig/**/*", "**/*.filelist" ]`
 
 ### sources.copyOnly (optional)
 The set of globbing patterns indicating the content that was included by `sources.include`, that hasn't been excluded by `sources.exclude` that should be placed in the user's directory without modification
