@@ -5,7 +5,8 @@ Templates are simply a project that you like plus one extra file (`.template.con
 **Layout on disk**
 ```
 /
-    .netnew.json
+    .template.config/
+        .netnew.json
     MyTemplate/
         Properties/
             AssemblyInfo.cs
