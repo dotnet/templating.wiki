@@ -1,6 +1,6 @@
 # Overview
 ## What do templates look like
-Templates are simply a project that you like plus one extra file (`.netnew.json`). Here's a template for a console application.
+Templates are simply a project that you like plus one extra file (`.template.config\template.json`). Here's a template for a console application.
 
 **Layout on disk**
 ```
