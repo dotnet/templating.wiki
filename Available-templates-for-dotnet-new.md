@@ -8,6 +8,5 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
  - [ServiceStack](https://github.com/NetCoreApps/templates)
- - [TemplateTemplates](https://github.com/tintoy/dotnet-template-templates)  
-   Templates to create new project and item templates.  
+ - [TemplateTemplates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
    At present, these templates require the current version of `dotnet-new3` from `master` to function correctly.
