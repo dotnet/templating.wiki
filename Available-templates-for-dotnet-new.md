@@ -6,5 +6,5 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [FSharpTemplates](https://github.com/vbfox/FSharpTemplates)
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
- - [ServiceStack](https://github.com/NetCoreApps/templates)
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
+ - [ServiceStack](https://github.com/NetCoreApps/templates)
