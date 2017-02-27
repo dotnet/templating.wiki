@@ -2,6 +2,7 @@
 - dotnet new
 
 # Community templates
+- See [available templates for dotnet new](https://github.com/dotnet/templating/wiki/Available-templates-for-dotnet-new)
 
 # Template authoring
 - Getting started
