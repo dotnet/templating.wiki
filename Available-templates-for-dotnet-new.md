@@ -1,7 +1,7 @@
 Here is a list (alpha sorted) of templates which are available for use with `dotnet new`
 
  - [ASP.NET Core SPA Templates](https://blogs.msdn.microsoft.com/webdev/2017/02/14/building-single-page-applications-on-asp-net-core-with-javascriptservices/)
- - [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates)
+ - [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates#dotnet-new)
  - [DotVVM](https://github.com/riganti/dotvvm)
  - [FSharpTemplates](https://github.com/vbfox/FSharpTemplates)
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
