@@ -7,6 +7,8 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
  - [NSpec Templates](https://github.com/nspec/DotNetNewNSpec)
+ - [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate)
+   - Boilerplated .NET Core console application that includes dependency injection, logging and configuration.
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
  - [ServiceStack](https://github.com/NetCoreApps/templates)
  - [Template templates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
