@@ -349,11 +349,11 @@ The set of mappings in the template content to user directories
 
 ### sources.source (optional)
 The path in the template content (relative to the directory containing the `.template.config` folder) that should be processed
-* Default: `**/*`
+* Default: `./`
 
 ### sources.target (optional)
 The path (relative to the directory the user has specified) that content should be written to
-* Default: `**/*`
+* Default: `./`
 
 ### sources.include (optional)
 The set of globbing patterns indicating the content to process in the path referred to by `sources.source`
@@ -361,7 +361,7 @@ The set of globbing patterns indicating the content to process in the path refer
 
 ### sources.exclude (optional)
 The set of globbing patterns indicating the content that was included by `sources.include` that should not be processed
-* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".template.conig/**/*", "**/*.filelist" ]`
+* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".template.config/**/*", "**/*.filelist" ]`
 
 ### sources.copyOnly (optional)
 The set of globbing patterns indicating the content that was included by `sources.include`, that hasn't been excluded by `sources.exclude` that should be placed in the user's directory without modification
