@@ -4,7 +4,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates#dotnet-new)
  - [Cake.Frosting](https://github.com/cake-build/frosting)
  - [DotVVM](https://github.com/riganti/dotvvm)
- - [FSharpTemplates](https://github.com/vbfox/FSharpTemplates)
+ - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [MSBuild extension](https://github.com/tintoy/msbuild-extension-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
