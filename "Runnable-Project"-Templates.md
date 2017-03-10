@@ -361,7 +361,7 @@ The set of globbing patterns indicating the content to process in the path refer
 
 ### sources.exclude (optional)
 The set of globbing patterns indicating the content that was included by `sources.include` that should not be processed
-* Default: `[ "/[Bb]in/", "/[Oo]bj/", ".template.config/**/*", "**/*.filelist" ]`
+* Default: `[ "**/[Bb]in/**", "**/[Oo]bj/**", ".template.config/**/*", "**/*.filelist", "**/*.user", "**/*.lock.json" ]`
 
 ### sources.copyOnly (optional)
 The set of globbing patterns indicating the content that was included by `sources.include`, that hasn't been excluded by `sources.exclude` that should be placed in the user's directory without modification
