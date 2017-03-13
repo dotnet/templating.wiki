@@ -4,7 +4,6 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates#dotnet-new)
  - [Cake.Frosting](https://github.com/cake-build/frosting)
  - [DotVVM](https://github.com/riganti/dotvvm)
- - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [MSBuild extension](https://github.com/tintoy/msbuild-extension-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
@@ -14,4 +13,5 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
  - [ServiceStack](https://github.com/NetCoreApps/templates)
  - [Template templates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
+ - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
    At present, these templates require the current version of `dotnet-new3` from `master` to function correctly (renames are broken in RC4).
