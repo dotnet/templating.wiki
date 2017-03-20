@@ -9,8 +9,8 @@ Supported In        dotnet new3
 ```
 ID                  3A7C4B45-1F5D-4A30-959A-51B88E82B5D2
 Configuration       There are two required properties that must be specified
-                    `executable`   (string) The executable to launch
-                    `args`         (string) The arguments to pass to the executable
+                    executable   (string) The executable to launch
+                    args         (string) The arguments to pass to the executable
 Supported In        dotnet new3
 ```
 
