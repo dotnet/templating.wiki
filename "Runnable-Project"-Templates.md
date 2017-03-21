@@ -671,7 +671,7 @@ Additional configuration for the associated post action. The structure & content
 ## Packaging
 Currently, the template should be packed with [nuget.exe](https://dist.nuget.org/win-x86-commandline/latest/nuget.exe) (not [dotnet-pack](https://docs.microsoft.com/en-us/dotnet/articles/core/tools/dotnet-pack)).
 
-The whole contents of the project folder needs to be placed into a folder named `content`. Besides the `content` folder there needs to be a [.nuspec file](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package) created. A `packageTypes\packageType` element with the value `Template` should be present in that file.
+The whole contents of the project folder, together with the `.template.config\template.json` file, needs to be placed into a folder named `content`. Besides the `content` folder there needs to be a [.nuspec file](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package) created. A `packageTypes\packageType` element with the value `Template` should be present in that file.
 
 Both the `content` folder and the `.nuspec` file should reside in the same file system location.
 
