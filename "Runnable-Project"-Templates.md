@@ -669,3 +669,10 @@ An ordered list of possible instructions to display if the action cannot be perf
 Additional configuration for the associated post action. The structure & content will vary based on the post action.
 
 ## Packaging
+Currently, the template should be packed with [nuget.exe](https://dist.nuget.org/win-x86-commandline/latest/nuget.exe) (not [dotnet-pack](https://docs.microsoft.com/en-us/dotnet/articles/core/tools/dotnet-pack)).
+
+The whole contents of the project folder needs to be placed into a folder named `content`. Besides the `content` folder there needs to be a [.nuspec file](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package) created. A `packageTypes\packageType` element with the value `Template` should be present in that file.
+
+Both the `content` folder and the `.nuspec` file should reside in the same file system location.
+
+The package can then be [created](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package#creating-the-package) using the `nuget pack <your_nuspec_file>.nuspec` command.
