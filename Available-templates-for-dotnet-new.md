@@ -14,5 +14,5 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
  - [ServiceStack](https://github.com/NetCoreApps/templates)
  - [Template templates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
- - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
    At present, these templates require the current version of `dotnet-new3` from `master` to function correctly (renames are broken in RC4).
+ - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
