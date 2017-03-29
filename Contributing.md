@@ -4,6 +4,42 @@
 | [Coding Style](#coding-style) |
 | [Branching Information](#branching-information) |
 
+# Getting Started #
+To contribute, please fork the repo and develop in a feature branch off the current [development branch](#branching-information). When you've prepared the change you wish to make, please rebase against the development branch before submitting your PR.
+
+## Prerequisites ##
+
+### For Windows ###
+
+1. git (available from http://www.git-scm.com/) on the PATH.
+
+### For Linux ###
+
+1. git (available from http://www.git-scm.com/) on the PATH.
+
+## Building ##
+
+### For Windows ###
+1. Run `setup.cmd`
+
+### For non-Windows ###
+1. Run `setup.sh`
+
+### Changing build configurations ###
+To build in `DEBUG` mode - set the environment variable `DN3B` to `DEBUG`
+To build in `RELEASE` mode (default) - set the environment variable `DN3B` to `RELEASE`
+
+## Running ##
+1. Run `dotnet new3` at the command line
+
+### Note for Windows users ###
+The location `dotnet-new3.exe` gets built to will be placed at the start of the `PATH` environment variable, so it won't become available in console windows (other than the one you've built in) that are already open. To run in already open windows, you can add the `dev` directory (created during the build) to the `PATH` environment variable, or run `dotnet-new3.exe` from that directory.
+
+### Note for non-Windows users ###
+`setup.sh` attempts to create a symlink to the `dotnet-new3` executable in `/usr/local/bin/`, if the attempt to elevate to do that is denied, you can still run the `dotnet-new3` executable directly in the `dev` directory created during the build.
+
+[Top](#top)
+
 # Coding Style #
 
 * All block statements _must_ use braces (if/else, for, foreach, using, etc.)
@@ -18,6 +54,7 @@
 * We use PascalCasing to name all our methods, properties, constant local variables, and static readonly fields.
 * We use `nameof(...)` instead of `"..."` whenever possible and relevant.
 * Fields should be specified at the top within type declarations.
+
 [Top](#top)
 
 # Branching information #
@@ -29,4 +66,5 @@
 
 Past branches:
 * rel/vs2017/rtw
+
 [Top](#top)
