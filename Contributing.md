@@ -18,7 +18,7 @@
 * We use PascalCasing to name all our methods, properties, constant local variables, and static readonly fields.
 * We use `nameof(...)` instead of `"..."` whenever possible and relevant.
 * Fields should be specified at the top within type declarations.
-
+[Top](#top)
 
 # Branching information #
 
@@ -29,3 +29,4 @@
 
 Past branches:
 * rel/vs2017/rtw
+[Top](#top)
