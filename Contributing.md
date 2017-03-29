@@ -1,8 +1,8 @@
 | Table of Contents |
 |-------------------|
-| [Getting Started](#Getting%20Started) |
-| [Coding Style](#Coding%20Style) |
-| [Branching Information](#Branching%20Information) |
+| [Getting Started](#getting-started) |
+| [Coding Style](#coding-style) |
+| [Branching Information](#branching-information) |
 
 # Coding Style #
 
