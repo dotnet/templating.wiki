@@ -8,7 +8,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [MSBuild extension](https://github.com/tintoy/msbuild-extension-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
- - [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) (`dotnet new -i giraffe-template::*`)
+ - [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) (Quick install: `dotnet new -i giraffe-template::*`)
  - [NSpec Templates](https://github.com/nspec/DotNetNewNSpec)
  - [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate)
    - Boilerplated .NET Core console application that includes dependency injection, logging and configuration.
