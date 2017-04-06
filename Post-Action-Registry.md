@@ -29,3 +29,9 @@ ID                  FEA7469E-E2E7-4431-B86B-27EBC1744883
 Configuration       (TBD)
 Supported In        (None)
 ```
+# Add a reference to a project file
+```
+ID                  B17581D1-C5C9-4489-8F0A-004BE667B814
+Configuration       (TBD)
+Supported In        (None)
+```
