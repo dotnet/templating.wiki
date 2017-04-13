@@ -40,3 +40,12 @@ Configuration       referenceType (string) Either "package" or "project"
                     version (string, required if referenceType="package") The version of the package to add a reference to
 Supported In        dotnet new3 (1.0.0 or higher)
 ```
+
+# Add project(s) to a solution file
+```
+ID                  D396686C-DE0E-4DE6-906D-291CD29FC5DE
+Configuration       primaryOutputIndexes (string) A semicolon delimited list of indexes to the primary outputs. 
+                                         Note: If primary outputs are conditional, multiple post actions with the same
+                                               conditions as the primary outputs might be necessary.
+Supported In        dotnet new3 (1.0.0 or higher)
+```
