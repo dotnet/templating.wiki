@@ -17,3 +17,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [Template templates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
    At present, these templates require the current version of `dotnet-new3` from `master` to function correctly (renames are broken in RC4).
  - [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)
+ - [Fable, F# |> Bable](http://fable.io) `
+dotnet new -i Fable.Template::*`
+ - [Fable-elmish](https://github.com/fable-compiler/fable-elmish) `dotnet new -i Fable.Template.Elmish.React::*`
+ - [Freya](https://freya.io) `dotnet new --install Freya.Template::*`
