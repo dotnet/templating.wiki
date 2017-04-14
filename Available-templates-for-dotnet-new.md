@@ -5,6 +5,9 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [Cake.Frosting](https://github.com/cake-build/frosting)
  - [DotVVM](https://github.com/riganti/dotvvm)
  - [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net)
+ - [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) 
+    - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6)
+    - `dotnet new -i MiniScaffold::*`
  - [Mono Game](https://github.com/kiootic/MonoGame-core-template)
  - [MSBuild extension](https://github.com/tintoy/msbuild-extension-template)
  - [NancyFX Template](https://github.com/jchannon/NancyTemplate)
