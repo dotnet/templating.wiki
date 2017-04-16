@@ -24,3 +24,4 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 dotnet new -i Fable.Template::*`
  - [Fable-elmish](https://github.com/fable-compiler/fable-elmish) `dotnet new -i Fable.Template.Elmish.React::*`
  - [Freya](https://freya.io) `dotnet new --install Freya.Template::*`
+ - [WebAPI Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) `dotnet new -i WebAPI.FSharp.Template::*`
