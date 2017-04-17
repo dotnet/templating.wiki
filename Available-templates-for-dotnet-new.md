@@ -16,6 +16,8 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
  - [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate)
    - Boilerplated .NET Core console application that includes dependency injection, logging and configuration.
  - [PowerShell Core](https://github.com/tintoy/ps-core-module-template)
+ - [Raspberry Pi 3](https://github.com/jeremylindsayni/RaspberryPiTemplate)
+    - C# template for .NET Core 2 IoT applications.
  - [ServiceStack](https://github.com/NetCoreApps/templates)
  - [Template templates](https://github.com/tintoy/dotnet-template-templates) (templates to create new project and item templates)  
    At present, these templates require the current version of `dotnet-new3` from `master` to function correctly (renames are broken in RC4).
