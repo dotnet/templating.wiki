@@ -12,8 +12,8 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Mono Game](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | not on nuget.org |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
-| [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "::dotnet-new-nspec*"` |
-| [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate) - Boilerplated .NET Core console application that includes dependency injection, logging and configuration. | `dotnet new -i Pioneer.Console.Boilerplate::*` |
+| [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
+| [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate) - Boilerplated .NET Core console application that includes dependency injection, logging and configuration. | `dotnet new -i "Pioneer.Console.Boilerplate::*"` |
 | [PowerShell Core](https://github.com/tintoy/ps-core-module-template) | `dotnet new -i "FiftyProtons.Templates.PSCore::*"` |
 | [Raspberry Pi 3](https://github.com/jeremylindsayni/RaspberryPiTemplate) - C# template for .NET Core 2 IoT applications. | not on nuget.org |
 | [ServiceStack](https://github.com/NetCoreApps/templates) | `dotnet new -i "ServiceStack.Core.Templates::*"` |
@@ -23,11 +23,11 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 
 | Name     | Quick Install |
 |----------|:--------------|
-| [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i WebAPI.FSharp.Template::*` |
-| [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i Expecto.Template::5.0.0-beta1`|
-| [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i Fable.Template.Elmish.React::*` |
+| [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i "WebAPI.FSharp.Template::*"` |
+| [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::5.0.0-beta1"`|
+| [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Bable](http://fable.io) | `dotnet new -i Fable.Template::*` |
-| [Freya](https://freya.io) | `dotnet new --install Freya.Template::*` |
+| [Freya](https://freya.io) | `dotnet new --install "Freya.Template::*"` |
 | [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6) | `dotnet new -i "MiniScaffold::*"` |
 | [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)| `dotnet new -i "BlackFox.DotnetNew.FSharpTemplates::*"`|
 
