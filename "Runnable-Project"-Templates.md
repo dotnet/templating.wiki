@@ -150,8 +150,6 @@ Here's a complicated example of a configuration, we'll go over what each piece m
 
 ``` JSON
 {
-  "$schema": "http://json.schemastore.org/template",
-
   "identity": "Contoso.Console.CSharp",
   "groupIdentity": "Contoso.Console",
   "author": "Contoso",
