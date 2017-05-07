@@ -1,6 +1,8 @@
 # Overview
+
 ## What do templates look like
-Templates are simply a project that you like plus one extra file (`.template.config\template.json`). Here's a template for a console application.
+
+Templates are simply a project that you like, plus one extra file (`.template.config\template.json`). Here's a template for a console application.
 
 **Layout on disk**
 ```
@@ -119,7 +121,7 @@ using System.Runtime.InteropServices;
 **/.template.config/template.json**
 ``` JSON
 {
-  "author": "Me",
+  "author": "Your Name",
   "classifications": [ "Custom Templates" ],
   "name": "My first template",
   "identity": "MyName.MyTemplate.CSharp",
@@ -131,39 +133,45 @@ using System.Runtime.InteropServices;
 
 ## Benefits
 
-* Code can still be run in your editor of choice
+* Code format not modified therefore exisitng editors work great for template content
 * You can still build, run, debug and test your template just like any other project
 * No injection of special templating tokens into the project is required
 
 # Getting Started
+
 ## Content Authoring
+
 The purpose of the "runnable projects" way of creating templates is that there's nothing special to do to create a template from a project unless there are some options that can be specified 
 (beyond the name of the templated content and some GUIDs to regenerate).
+
 ## Configuration
+
 Here's a complicated example of a configuration, we'll go over what each piece means below
 
 ``` JSON
 {
-  "identity": "My.Template",
-  "author": "Me",
-  "classifications": [ "Tag1", "Tag2", "Tag3" ],
-  "displayName": "My Template",
-  "groupIdentity": "Microsoft.AspNet.Mvc",
-  "shortName": "tmplt",
+  "$schema": "http://json.schemastore.org/template",
+
+  "identity": "Contoso.Console.CSharp",
+  "groupIdentity": "Contoso.Console",
+  "author": "Contoso",
+  "classifications": ["Common", "Console"],
+  "name": "Contoso console template",
+  "shortName": "contcon",
   "tags": {
     "language": "C#"
   },
-  "PlaceholderFilename": "abc.xyz",
-  "PrimaryOutputs": [
+  "sourceName": "MyTemplate",
+
+  "primaryOutputs": [
 	{
-		"path": "\\WebApplication1\\WebApplication1.xproj",
+		"path": "newproject.csproj"
 	},
 	{
-		"path": "\\WebApplication1\\RandomFakeName.txt",
-		"condition": "(OperatingSystemKind == \"Linux\")",
+		"path": "newtextfile.txt",
+		"condition": "(OperatingSystemKind == \"Linux\")"
 	}
   ],
-  "sourceName": "MyTemplate",
   "sources": [
     {
       "source": "./src/",
@@ -188,7 +196,7 @@ Here's a complicated example of a configuration, we'll go over what each piece m
     }
   ],
   "guids": [
-    "98048C9C-BF28-46BA-A98E-63767EE5E3A8"
+    "98048C9C-BF28-46BA-A98E-63767EE5E3A8",
     "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
   ],
   "symbols": {
@@ -209,10 +217,10 @@ Here's a complicated example of a configuration, we'll go over what each piece m
           { 
             "name": "user", 
             "format": "{0}_usr" 
-          },
+          }
         ],
         "fallback": "{0}_default",
-        "expand": true,
+        "expand": true
       },
       "flagPrefix": "//",
       "operations": [
@@ -220,17 +228,17 @@ Here's a complicated example of a configuration, we'll go over what each piece m
           "type":  "include",
           "configuration": {
             "start": "json-start",
-            "end": "json-end",
-          },
+            "end": "json-end"
+          }
         },
         {
           "type": "include",
           "configuration": {
             "start": "json-start-2",
-            "end": "json-end-2",
-          },
-        },
-      ],
+            "end": "json-end-2"
+          }
+        }
+      ]
     },
     "**/*.asp": {
       "flagPrefix": "<!--",
@@ -242,66 +250,22 @@ Here's a complicated example of a configuration, we'll go over what each piece m
             "else": "else",
             "elseif": "elseif",
             "endif": "endif",
-            "evaluator": "C++",
-          },
-        },
-      ],
-    },
+            "evaluator": "C++"
+          }
+        }
+      ]
+    }
   },
-  "PostActions": [
+  "postActions": [
     {
-      "Description": "Action1",
-      "ActionId": "7F0CDCFC-839A-4625-88F6-27590E6299EF",
-      "ContinueOnError": "false",
-      "Args": {
-        "Foo": "Bar",
-        "Baz": "Blah"
-      },
-      "ManualInstructions": [
-        {
-          "Text": "Windows instructions (action1)",
-          "condition": "(OperatingSystemKind == \"Windows\")"
-        },
-        {
-          "Text": "Linux instructions (action 1)",
-          "condition": "(OperatingSystemKind == \"Linux\")"
-        },
-        {
-          "Text": "Mac instructions (action 1)",
-          "condition": "(OperatingSystemKind == \"Mac\")"
-        },
-        {
-          "Text": "Default instructions (action 1)"
-        }
-      ]
-    },
-    {
-      "Description": "Action2",
-      "ActionId": "95858732-757E-42AD-8D63-8A4D8C35B829",
-      "ContinueOnError": "false",
-      "Args": {
-        "Bar": "Foo",
-        "Blah": "Baz",
-        "X": "Y"
-      },
-      "ManualInstructions": [
-        {
-          "Text": "Mac instructions (action 2)",
-          "condition": "(OperatingSystemKind == \"Mac\")"
-        },
-        {
-          "Text": "Linux instructions (action 2)",
-          "condition": "(OperatingSystemKind == \"Linux\")"
-        },
-        {
-          "Text": "Windows instructions (action 2)",
-          "condition": "(OperatingSystemKind == \"Windows\")"
-        },
-        {
-          "Text": "Default instructions (action 2)"
-        }
-      ]
-    },
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        { "text": "Run 'dotnet restore'" }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
   ]
 }
 ```
@@ -315,7 +279,7 @@ The author of the template
 ### classifications (required)
 Zero or more characteristics of the template that a user might search for it by
 
-### displayName (required)
+### name (required)
 The name for the template that users should see
 
 ### groupIdentity (optional)
@@ -330,17 +294,17 @@ A default shorthand for selecting the template (applies to environments where th
 ### sourceName (optional)
 The name in the source tree to replace with the name the user specifies
 
-### PlaceholderFilename (optional)
+### placeholderFilename (optional)
 A filename that will be completely ignored expect to indicate that its containing directory should be copied. This allows creation of empty directory in the created template, by having a corresponding source directory containing just the placeholder file. Completely empty directories are ignored.
 * If not specified, a default value of `"-.-"` is used.
 
-### PrimaryOutputs (optional)
+### primaryOutputs (optional)
 A list of important output paths created during template generation. These paths need to be added to the newly created project at the end of template creation. 
 
-### PrimaryOutputs.path (optional)
+### primaryOutputs.path (optional)
 One instance of a primary output path.
 
-### PrimaryOutputs.condition (optional)
+### primaryOutputs.condition (optional)
 If the condition evaluates to true, the corresponding path will be included in the output list. If false, the path is ignored. If no condition is provided for a path, the condition is defaulted to true.
 
 ### sources (optional)
@@ -649,6 +613,8 @@ Predefined conditional exist for each of these file / comment formats, and do no
 
 ### postActions (optional)
 Defines an ordered list of actions to perform after template generation. The post action information is provided to the creation broker, to act on as appropriate.
+
+See the **[Post Action Registry](https://github.com/dotnet/templating/wiki/Post-Action-Registry)** for existing post actions.
 
 ### postActions.description (optional)
 A human-readable description of the action.
