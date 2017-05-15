@@ -122,6 +122,8 @@ Enables you to create a formatted guid for a replacement.
 
 Implementation class: [`GuidMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
 
+Reference for format parameters for the guid is available at https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx.
+
 ```
 "guids": [
   "4BC5DF1F-B155-4A69-9719-0AB349B1ACB2"
