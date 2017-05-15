@@ -5,6 +5,7 @@
 - See [available templates for dotnet new](https://github.com/dotnet/templating/wiki/Available-templates-for-dotnet-new)
 
 # Template authoring
-- Getting started
+- [How to create templates](https://aka.ms/dotnetnew-create-templates)
 - [Post action registry](https://github.com/dotnet/templating/wiki/Post-Action-Registry)
+- [Available Parameter Generators](https://github.com/dotnet/templating/wiki/Available-Parameter-Generators)
 - ["Runnable Project" templates in depth](https://github.com/dotnet/templating/wiki/%22Runnable-Project%22-Templates)
