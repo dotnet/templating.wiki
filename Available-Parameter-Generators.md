@@ -9,7 +9,7 @@ There are several built in generators for computing parameter values. This page 
 | [port](#port) | Generate a port number that can be used by web projects. |
 | [guid](#gui) | Create a new guid. |
 | [now](#now) | Get the current date/time. |
-| [random](#rando) | Generate random int. |
+| [random](#random) | Generate random int. |
 | [regex](#regex) | Process a regular expression. |
 | [switch](#switch) | Behaves like a C# `switch` statement. |
 
@@ -17,15 +17,93 @@ There are several built in generators for computing parameter values. This page 
 
 Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
 
+```
+"symbols":{
+    "createdate": {
+      "type": "generated",
+      "generator": "constant",
+      "parameters": {
+        "value":"5001"
+      },
+      "replaces":"1234"
+    },
+
+    "ownername":{
+      "type": "parameter",
+      "datatype":"text",
+      "replaces": "John Smith (a)",
+      "defaultValue": "John Doe"
+    },
+
+    "nameUpper":{
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source":"ownername",
+        "toLower": false
+      },
+      "replaces":"John Smith (U)"
+    },
+
+    "nameLower":{
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source":"ownername",
+        "toLower": true
+      },
+      "replaces":"John Smith (l)"
+    }
+}
+```
 
 ## Coalesce
 
 Implementation class: [`CoalesceMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
 
+```
+  "symbols":{
+    "MessageYear":{
+      "type": "parameter",
+      "datatype":"int"
+    },
+    "ThisYear":{
+      "type": "generated",
+      "generator": "now",
+      "parameters": {
+        "format": "yyyy"
+      }
+    },
+    "YearReplacer": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "MessageYear",
+        "fallbackVariableName": "ThisYear"
+      },
+      "replaces": "1234"
+    }
+  }
+```
+
+Note: coalesce only works in `new3` currently.
 
 ## Constant
 
 Implementation class: [`ConstantMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
+
+```
+"symbols":{
+    "myconstant": {
+    "type": "generated",
+    "generator": "constant",
+    "parameters": {
+      "value":"5001"
+    },
+    "replaces":"1234"
+  }
+}
+```
 
 ## Evaluate
 
@@ -33,24 +111,56 @@ Implementation class: [`EvaluateMacro`](https://github.com/dotnet/templating/blo
 
 
 ## Port
+Enables you to get the port number for an available port on the machine.
 
 Implementation class: [`GeneratePortNumberMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
 
 
 ## Guid
 
+Enables you to create a formatted guid for a replacement.
+
 Implementation class: [`GuidMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
 
 
 ## Now
 
+Enables you to create a symbol from the current date/time.
+
 Implementation class: [`NowMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)
 
+```
+"symbols":{
+"createdate": {
+    "type": "generated",
+    "generator": "now",
+    "parameters": {
+    "format": "MM/dd/yyyy"
+    },
+    "replaces":"01/01/1999"
+}
+}
+```
 
 ## Random
 
+Creates a random int.
+
 Implementation class: [`RandomMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
 
+```
+"symbols":{
+  "myRandomNumber":{
+    "type": "generated",
+    "generator": "random",
+    "parameters": {
+    "low": 0,
+    "high": 10000
+    },
+    "replaces": "4321"
+  }
+}
+```
 
 ## Regex
 
