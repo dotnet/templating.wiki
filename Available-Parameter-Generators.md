@@ -122,6 +122,53 @@ Enables you to create a formatted guid for a replacement.
 
 Implementation class: [`GuidMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
 
+```
+"guids": [
+  "4BC5DF1F-B155-4A69-9719-0AB349B1ACB2"
+],
+"symbols":{
+  "id01":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid01",
+    "parameters": {
+      "format":"N"
+    }
+  },
+  "id02":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid02",
+    "parameters": {
+      "format":"D"
+    }
+  },
+  "id03":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid03",
+    "parameters": {
+      "format":"B"
+    }
+  },
+  "id04":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid04",
+    "parameters": {
+      "format":"P"
+    }
+  },
+  "id05":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid05",
+    "parameters": {
+      "format":"X"
+    }
+  }
+}
+```
 
 ## Now
 
@@ -131,14 +178,14 @@ Implementation class: [`NowMacro`](https://github.com/dotnet/templating/blob/rel
 
 ```
 "symbols":{
-"createdate": {
+  "createdate": {
     "type": "generated",
     "generator": "now",
     "parameters": {
     "format": "MM/dd/yyyy"
     },
     "replaces":"01/01/1999"
-}
+  }
 }
 ```
 
