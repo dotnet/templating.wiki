@@ -13,6 +13,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | not on nuget.org |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
 | [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
+| [NUnit 3 Test Project Template](https://github.com/halex2005/dotnet-new-nunit) | `dotnet new -i "NUnit3.DotNetNew.Template::*"` |
 | [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate) - Boilerplated .NET Core console application that includes dependency injection, logging and configuration. | `dotnet new -i "Pioneer.Console.Boilerplate::*"` |
 | [PowerShell Core](https://github.com/tintoy/ps-core-module-template) | `dotnet new -i "FiftyProtons.Templates.PSCore::*"` |
 | [Raspberry Pi 3](https://github.com/jeremylindsayni/RaspberryPiTemplate) - C# template for .NET Core 2 IoT applications. | not on nuget.org |
