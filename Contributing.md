@@ -61,8 +61,8 @@ The location `dotnet-new3.exe` gets built to will be placed at the start of the 
 
 | Topic | Branch |
 |-------|-------|
-| Development | *rel/vs2017/3-Preview2* |
-| Winding down | *rel/vs2017/post-rtw* |
+| Development | *rel/vs2017/3-Preview3* |
+| Winding down | *rel/vs2017/3-Preview2* |
 | Build (No PRs) | *master* |
 
 Past branches:
