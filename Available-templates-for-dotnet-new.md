@@ -25,7 +25,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | Name     | Quick Install |
 |----------|:--------------|
 | [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i "WebAPI.FSharp.Template::*"` |
-| [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::5.0.0-beta1"`|
+| [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::*"`|
 | [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Bable](http://fable.io) | `dotnet new -i "Fable.Template::*"` |
 | [Freya](https://freya.io) | `dotnet new --install "Freya.Template::*"` |
