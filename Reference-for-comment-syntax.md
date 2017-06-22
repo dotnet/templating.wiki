@@ -1,6 +1,6 @@
-To Customize the files that are part of your template according to the parameters you gave via command line, you can add conditional expressions inside the files themselves. 
-The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.
-Based of file type, these expressions could be placed inside a comment element or not, whose definition can vary.
+To Customize the files that are part of your template according to the parameters you gave via command line, you can add conditional expressions inside the files themselves.     
+The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.   
+Based of file type, these expressions could be placed inside a comment element or not, whose definition may vary.   
 To give some examples, in .cs files the conditional expressions could be added directly inside the source file, this way:
     
     #if (IndividualB2CAuth)  
