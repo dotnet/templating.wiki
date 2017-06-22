@@ -122,6 +122,12 @@ the comment block starts with `rem ` to the end of line and is supported with .b
 
 The comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions. This comment type is supported for **.cshtml** files.    
 
+```
+@*#if (IndividualLocalAuth)
+@using Microsoft.AspNetCore.Identity
+#endif*@
+```
+
 ## Haml Line 
 
 The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. This comment type is supported for **.haml** files.    
