@@ -41,6 +41,16 @@ These are the supported type of comment syntax supported and the file types wher
 the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions. This comment type is supported in the following file type (mostly json files):   
 **.json, .jsonld, .hjson, .json5, .geojson, .topojson, .bowerrc, .npmrc, .job, .postcssrc, .babelrc, .csslintrc, .eslintrc, .jade-lintrc, .pug-lintrc, .jshintrc, .stylelintrc, .yarnrc**.    
 
+```
+//#if (MultiOrgAuth)
+//    "Instance": "https:////login.microsoftonline.com/common",
+//#elseif (SingleOrgAuth)
+//    "Instance": "https:////login.microsoftonline.com/",
+//    "Domain": "qualified.domain.name",
+//    "TenantId": "22222222-2222-2222-2222-222222222222",
+//#endif
+```
+
 ## XML Comments
 
 the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions. This comment type is supported in the following file type (mostly xmls and *tml files):     
