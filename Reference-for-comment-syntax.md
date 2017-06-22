@@ -62,10 +62,26 @@ This format is used for some specific files like **app.config, web.config, web.\
 In these file types the expressions could be added without any comment element. You can use this syntax in the following file types.
 **.cs, .fs,.cpp, .h, .hpp**.    
 
+```
+#if (OrganizationalAuth || IndividualB2CAuth)
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+#endif
+```
+
 ## MSBuild comments
 
 you can use both the xml comments syntax or add a condition expression to a xml element. This syntax could be used with these file types.    
 **.\*proj, .\*proj.user", .msbuild, ,.targets, .props**    
+
+```
+<!--#if (IndividualLocalAuth && UseLocalDB) -->
+
+<!--#endif -->
+  <ItemGroup Condition=" '$(IndividualLocalAuth)' == 'True' AND '$(UseLocalDB)' != 'True' ">
+    <None Update="Company.WebApplication1.db" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+```
+
 
 ## Hash Sign Line Comment
 
@@ -74,6 +90,29 @@ you can use both the xml comments syntax or add a condition expression to a xml 
 ## C Block comments
 
 the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions. This comment type is supported for **.css** and **.css.min** files.    
+
+```
+/*#if (IndividualLocalAuth)
+/* buttons and links extension to use brackets: [ click me ] */
+.btn-bracketed::before {
+    display: inline-block;
+    content: "[";
+    padding-right: 0.5em;
+}
+
+.btn-bracketed::after {
+    display: inline-block;
+    content: "]";
+    padding-left: 0.5em;
+}
+
+.dl-horizontal dt 
+{
+    white-space: normal;
+}
+
+#endif*/
+```
 
 ## Rem Line Comments
 
