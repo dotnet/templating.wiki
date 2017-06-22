@@ -1,14 +1,14 @@
-Inside the .template.config file, you can define custom symbol, that will be used inside the template files: some of these symbols defines parameters that you can input from command line, others are result of logical expressions applied to other symbols, and others are generated using **Macros**.     
+Inside the `.template.config file`, you can define custom symbol, that will be used inside the template files: some of these symbols defines parameters that you can input from command line, others are result of logical expressions applied to symbols, and others are generated using **Macros**.     
 To use a Macro inside your .template.config you have to add the `"type": "generated"` to the symbol definition, and use the `"generator": ...` parameter to select the macro to use.    
-This is a sample of definition of a symbol with a macro, the **port** Macro, that generates a random number for an http port.    
+This is a sample of definition of a symbol with a macro, the `port` Macro, that generates a random number for an http port.    
 
     "IISExpressPortGenerated": {    
       "type": "generated",    
       "generator": "port"   
     },   
 
-Most of the macros need to be configured via paramters that let you select the source of the data and select among the options available for the macro.
-This is a sample of a symbol that use the now Macro to replace a fixed year indication present in the source files with the current year.    
+Most of the macros need to be configured via parameters that let you select the source of the data and select among the options available.
+This is a sample of a symbol that use the `now` Macro to replace a fixed year indication present in the source files with the current year.    
 
     "copyrightYear": {    
       "type": "generated",    
@@ -21,10 +21,103 @@ This is a sample of a symbol that use the now Macro to replace a fixed year indi
 
 
 
-Templating engine ships with a number of Macros that can be used inside your templates to make them more customizable.    
-**casing**: this macro convert a value lowercase or uppercase according to the configuration. Accept as parameters **source** that you can use to define the source symbol of the data, and **toLower** to convert lowercase or uppercase the value.    
+There are several built in generators for computing parameter values. This page summarizes those.
 
-**coalesce**: this macro lets you define multiple source for a value and returns the first not null value among the sources. Accepts as parameters **sourceVariableName** with whom you define the primary symbol source of the data. If this parameter is not defined or has no value, the macro looks for the **defaultValue**, where you can set a fixed value. As last chance you can use **fallbackVariableName** that let you to define another symbol name to use as source of data.
+| Name     | Description   |
+|----------|---------------|
+| [casing](#casing) | Enables changing the casing of a string. |
+| [coalesce](#coalesce) | Behaves like the C# `??` operator. |
+| [constant](#constant) | Constant value |
+| [evaluate](#evaluate) | Evaluate a code expression (using C style syntax) |
+| [port](#port) | Generate a port number that can be used by web projects. |
+| [guid](#gui) | Create a new guid. |
+| [now](#now) | Get the current date/time. |
+| [random](#random) | Generate random int. |
+| [regex](#regex) | Process a regular expression. |
+| [switch](#switch) | Behaves like a C# `switch` statement. |
+
+## Casing
+
+Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
+   
+This macro converts a value lowercase or uppercase according to the configuration.     
+Accept as parameters **source** that you can use to define the source symbol of the data, and **toLower** to convert lowercase or uppercase the value.    
+
+```
+"symbols":{
+    "createdate": {
+      "type": "generated",
+      "generator": "constant",
+      "parameters": {
+        "value":"5001"
+      },
+      "replaces":"1234"
+    },
+
+    "ownername":{
+      "type": "parameter",
+      "datatype":"text",
+      "replaces": "John Smith (a)",
+      "defaultValue": "John Doe"
+    },
+
+    "nameUpper":{
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source":"ownername",
+        "toLower": false
+      },
+      "replaces":"John Smith (U)"
+    },
+
+    "nameLower":{
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source":"ownername",
+        "toLower": true
+      },
+      "replaces":"John Smith (l)"
+    }
+}
+```
+
+## Coalesce
+
+Implementation class: [`CoalesceMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
+
+This macro lets you define multiple source for a value and returns the first not null value among the sources.      
+Accepts as parameters **sourceVariableName** with whom you define the primary symbol source of the data.      
+If this parameter is not defined or has no value, the macro looks for the **defaultValue**, where you can set a fixed value.      
+As last chance you can use **fallbackVariableName** that let you to define another symbol name to use as source of data.
+
+```
+  "symbols":{
+    "MessageYear":{
+      "type": "parameter",
+      "datatype":"int"
+    },
+    "ThisYear":{
+      "type": "generated",
+      "generator": "now",
+      "parameters": {
+        "format": "yyyy"
+      }
+    },
+    "YearReplacer": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "MessageYear",
+        "fallbackVariableName": "ThisYear"
+      },
+      "replaces": "1234"
+    }
+  }
+```
+
+Note: coalesce only works in `new3` currently.
 
 **constant**: this macro lets you add a constant value that is defined using the **value** parameter.
 
