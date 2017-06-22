@@ -116,7 +116,7 @@ the comment block starts with `/*` and ends with `*/`. Inside this block you can
 
 ## Rem Line Comments
 
-the comment block starts with `rem ` to the end of line and is supported with .bat and .cmd file types    
+the comment block starts with `rem ` to the end of line and is supported with **.bat** and **.cmd** file types    
 
 ## Razor 
 
