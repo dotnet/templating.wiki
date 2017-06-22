@@ -36,27 +36,47 @@ In this sample we can see that if the **TargetFrameworkOverride** symbol is defi
 
 These are the supported type of comment syntax supported and the file types where can be used:    
 
-**C Line Comments**: the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions. This comment type is supported in the following file type (mostly json files):   
+## C Line Comments 
+
+the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions. This comment type is supported in the following file type (mostly json files):   
 **.json, .jsonld, .hjson, .json5, .geojson, .topojson, .bowerrc, .npmrc, .job, .postcssrc, .babelrc, .csslintrc, .eslintrc, .jade-lintrc, .pug-lintrc, .jshintrc, .stylelintrc, .yarnrc**.    
 
-**XML Comments**: the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions. This comment type is supported in the following file type (mostly xmls and *tml files):     
+## XML Comments
+
+the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions. This comment type is supported in the following file type (mostly xmls and *tml files):     
 **.\*htm, .\*html, .jsp, .asp, .aspx, .nuspec, .xslt, .xsd, .vsixmanifest, .vsct, .storyboard, .axml, .plist, .xib, .strings, .xml, .xaml**.    
 This format is used for some specific files like **app.config, web.config, web.\*.config, packages.config**.    
 
-**No comments**: In these file types the expressions could be added without any comment element. You can use this syntax in the following file types.
+## No comments
+
+In these file types the expressions could be added without any comment element. You can use this syntax in the following file types.
 **.cs, .fs,.cpp, .h, .hpp**.    
 
-**MSBuild comments**: you can use both the xml comments syntax or add a condition expression to a xml element. This syntax could be used with these file types.    
+## MSBuild comments
+
+you can use both the xml comments syntax or add a condition expression to a xml element. This syntax could be used with these file types.    
 **.\*proj, .\*proj.user", .msbuild, ,.targets, .props**    
 
-**Hash Sign Line Comment**: `not so clear`, it's used with **nginx.conf, robots.tx, .sh** files. `From the comments looks like is handled like No Comments`.
+## Hash Sign Line Comment
 
-**C Block comments**:the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions. This comment type is supported for **.css** and **.css.min** files.    
+`not so clear`, it's used with **nginx.conf, robots.tx, .sh** files. `From the comments looks like is handled like No Comments`.
 
-**Rem Line Comments**:the comment block starts with `rem ` to the end of line and is supported with .bat and .cmd file types    
+## C Block comments
 
-**Razor Syntax**:the comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions. This comment type is supported for **.cshtml** files.    
+the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions. This comment type is supported for **.css** and **.css.min** files.    
 
-**Haml Line Syntax**: the comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. This comment type is supported for **.haml** files.    
+## Rem Line Comments
 
-**Jsx Syntax**: the comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. This comment type is supported for **.jsx and .tsx** files.
+the comment block starts with `rem ` to the end of line and is supported with .bat and .cmd file types    
+
+## Razor 
+
+The comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions. This comment type is supported for **.cshtml** files.    
+
+## Haml Line 
+
+The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. This comment type is supported for **.haml** files.    
+
+## Jsx 
+
+The comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. This comment type is supported for **.jsx and .tsx** files.
