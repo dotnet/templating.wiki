@@ -49,7 +49,7 @@ This format is used for some specific files like **app.config, web.config, web.\
 **MSBuild comments**: you can use both the xml comments syntax or add a condition expression to a xml element. This syntax could be used with these file types.    
 **.\*proj, .\*proj.user", .msbuild, ,.targets, .props**    
 
-**Hash Sign Line Comment**: not so clear, it's used with **nginx.conf, robots.tx, .sh** files.    
+**Hash Sign Line Comment**: `not so clear`, it's used with **nginx.conf, robots.tx, .sh** files. `From the comments looks like is handled like No Comments`.
 
 **C Block comments**:the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions. This comment type is supported for **.css** and **.css.min** files.    
 
