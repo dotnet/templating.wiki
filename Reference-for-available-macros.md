@@ -30,7 +30,7 @@ There are several built in generators for computing parameter values. This page 
 | [constant](#constant) | Constant value |
 | [evaluate](#evaluate) | Evaluate a code expression (using C style syntax) |
 | [port](#port) | Generate a port number that can be used by web projects. |
-| [guid](#gui) | Create a new guid. |
+| [guid](#guid) | Create a new guid. |
 | [now](#now) | Get the current date/time. |
 | [random](#random) | Generate random int. |
 | [regex](#regex) | Process a regular expression. |
@@ -119,19 +119,27 @@ As last chance you can use **fallbackVariableName** that let you to define anoth
 
 Note: coalesce only works in `new3` currently.
 
-**constant**: this macro lets you add a constant value that is defined using the **value** parameter.
+## Constant
 
-**port**: this macros accepts no parameters end return a value valid as an Http port number. During evalutation looks for a valid and free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
+Implementation class: [`ConstantMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
 
-**guid**: this macro generates a new guid. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. For more informations about different formats, looks to the documentation of the Guid.ToString() method. `I need more infos about what happens when format is not defined`.
+This macro lets you add a constant value that is defined using the **value** parameter.
 
-**now**: this macro returns the actual datetime at the moment of the execution. To configure the output you can set the **format** parameter that accept valid DateTime.ToString() formats, and the **utc** parameter that let you define if you want the local time or the Utc time.
+```
+"symbols":{
+    "myconstant": {
+    "type": "generated",
+    "generator": "constant",
+    "parameters": {
+      "value":"5001"
+    },
+    "replaces":"1234"
+  }
+}
+```
+## Evaluate
 
-**random**: this macro returns a random value in a specified range. To define this range you have to use the **low** and **high** parameters. The definition of this range is mandatory.
-
-**regex**: this macros lets you to define a list of data manipulation steps according to regex expressions. To configure this macro you can use the **source** parameter that can use to define the data source, and the **steps** property, that is an list of the elaboration steps required. Each step inside this list is an object composed by two properties, **regex** that defines the regex pattern and **replacement** that defines the replacement operation to be applied. If you need more infos about these parameters, look for the reference of the RegEx.Replace method.
-
-**switch** : this macro lets you define a set of conditions to be evaluted, and the value to return if this conditions is match. Optionally you can define the parameter **datatype** to define the type of the returned value (bool is the default), and **evaluator** to define a evaluation engine "C++" is the default. To define the possible conditions, you can define the property "cases", that is an list of object, each one representing a possibile condition. Each case is an object composed by two properties, **condition** and **value**: the first represent the condition to be evaluated, the second the value to return. 
+Implementation class: [`EvaluateMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/EvaluateMacro.cs)
 
 There is another type of symbols, the **computed** type symbols: they let you define expressions that will be evaluated during the processing of the templating, evaluting patameters and other symbols.
 This is a sample of a computed symbol, where **auth** is another symbol defined in the template
@@ -140,6 +148,119 @@ This is a sample of a computed symbol, where **auth** is another symbol defined 
       "type": "computed",
       "value": "(auth == \"IndividualB2C\")"
     },
+
+## Port
+
+Implementation class: [`GeneratePortNumberMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
+
+Enables you to get the port number for an available port on the machine. During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
+
+## Guid
+
+Implementation class: [`GuidMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
+
+Enables you to create a formatted guid for a replacement. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. Reference for format parameters for the guid is available at https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx. `I need more infos about what happens when format is not defined`.
+
+```
+"guids": [
+  "4BC5DF1F-B155-4A69-9719-0AB349B1ACB2"
+],
+"symbols":{
+  "id01":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid01",
+    "parameters": {
+      "format":"N"
+    }
+  },
+  "id02":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid02",
+    "parameters": {
+      "format":"D"
+    }
+  },
+  "id03":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid03",
+    "parameters": {
+      "format":"B"
+    }
+  },
+  "id04":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid04",
+    "parameters": {
+      "format":"P"
+    }
+  },
+  "id05":{
+    "type": "generated",
+    "generator": "guid",
+    "replaces": "myid05",
+    "parameters": {
+      "format":"X"
+    }
+  }
+}
+```
+
+## Now
+
+Implementation class: [`NowMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)
+
+Enables you to create a symbol from the current date/time. To configure the output you can set the **format** parameter that accept valid DateTime.ToString() formats, and the **utc** parameter that let you define if you want the local time or the Utc time.
+
+```
+"symbols":{
+  "createdate": {
+    "type": "generated",
+    "generator": "now",
+    "parameters": {
+    "format": "MM/dd/yyyy"
+    },
+    "replaces":"01/01/1999"
+  }
+}
+```
+
+## Random
+
+Implementation class: [`RandomMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
+
+Creates a random int. in a specified range. To define this range you have to use the **low** and **high** parameters. The definition of this range is mandatory.
+
+```
+"symbols":{
+  "myRandomNumber":{
+    "type": "generated",
+    "generator": "random",
+    "parameters": {
+    "low": 0,
+    "high": 10000
+    },
+    "replaces": "4321"
+  }
+}
+```
+## Regex
+
+Implementation class: [`RegexMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)
+
+Enables you to define a list of data manipulation steps according to regex expressions.     
+To configure this macro you can use the **source** parameter that can use to define the data source, and the **steps** property, that is an list of the elaboration steps required.      
+Each step inside this list is an object composed by two properties, **regex** that defines the regex pattern and **replacement** that defines the replacement operation to be applied.    
+If you need more infos about these parameters, look for the reference of the RegEx.Replace method.
+
+## Switch
+
+Implementation class: [`SwitchMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
+
+Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match. Optionally you can define the parameter **datatype** to define the type of the returned value (bool is the default), and **evaluator** to define a evaluation engine "C++" is the default. To define the possible conditions, you can define the property "cases", that is an list of object, each one representing a possibile condition. Each case is an object composed by two properties, **condition** and **value**: the first represent the condition to be evaluated, the second the value to return. 
 
 `ProcessValueForm, what is that?`
 
