@@ -141,7 +141,7 @@ This macro lets you add a constant value that is defined using the **value** par
 
 Implementation class: [`EvaluateMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/EvaluateMacro.cs)
 
-There is another type of symbols, the **computed** type symbols: they let you define expressions that will be evaluated during the processing of the templating, evaluting patameters and other symbols.
+There is another type of symbols, the **computed** type symbols: they enable you to define expressions that will be evaluated during the processing of the templating, evaluting parameters and other symbols.
 This is a sample of a computed symbol, where **auth** is another symbol defined in the template
 
     "IndividualAuth": {
@@ -153,7 +153,8 @@ This is a sample of a computed symbol, where **auth** is another symbol defined 
 
 Implementation class: [`GeneratePortNumberMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
 
-Enables you to get the port number for an available port on the machine. During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
+Enables you to get the port number for an available port on the machine.   
+During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
 
 ## Guid
 
@@ -213,7 +214,9 @@ Enables you to create a formatted guid for a replacement. To configure the outpu
 
 Implementation class: [`NowMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)
 
-Enables you to create a symbol from the current date/time. To configure the output you can set the **format** parameter that accept valid DateTime.ToString() formats, and the **utc** parameter that let you define if you want the local time or the Utc time.
+Enables you to create a symbol from the current date/time.     
+To configure the output you can set the **format** parameter that accept valid DateTime.ToString() formats, and the **utc** parameter that let you define if you want the local time or the Utc time.
+Reference for format parameters for the datetime is available at https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx.
 
 ```
 "symbols":{
@@ -232,7 +235,8 @@ Enables you to create a symbol from the current date/time. To configure the outp
 
 Implementation class: [`RandomMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
 
-Creates a random int. in a specified range. To define this range you have to use the **low** and **high** parameters. The definition of this range is mandatory.
+Creates a random int in a specified range.    
+To define this range you have to use the **low** and **high** parameters. The definition of this range is mandatory.
 
 ```
 "symbols":{
@@ -254,13 +258,17 @@ Implementation class: [`RegexMacro`](https://github.com/dotnet/templating/blob/r
 Enables you to define a list of data manipulation steps according to regex expressions.     
 To configure this macro you can use the **source** parameter that can use to define the data source, and the **steps** property, that is an list of the elaboration steps required.      
 Each step inside this list is an object composed by two properties, **regex** that defines the regex pattern and **replacement** that defines the replacement operation to be applied.    
-If you need more infos about these parameters, look for the reference of the RegEx.Replace method.
+Reference for format parameters for the RegEx Replace is available at https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx.
+
 
 ## Switch
 
 Implementation class: [`SwitchMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
 
-Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match. Optionally you can define the parameter **datatype** to define the type of the returned value (bool is the default), and **evaluator** to define a evaluation engine "C++" is the default. To define the possible conditions, you can define the property "cases", that is an list of object, each one representing a possibile condition. Each case is an object composed by two properties, **condition** and **value**: the first represent the condition to be evaluated, the second the value to return. 
+Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match.    
+Optionally you can define the parameter **datatype** to define the type of the returned value (bool is the default), and **evaluator** to define a evaluation engine "C++" is the default. 
+To define the possible conditions, you can define the property "cases", that is an list of object, each one representing a possibile condition. 
+Each case is an object composed by two properties, **condition** and **value**: the first represent the condition to be evaluated, the second the value to return. 
 
 `ProcessValueForm, what is that?`
 
@@ -286,4 +294,5 @@ computed, parameters and generated symbols can be chained together to form a han
     },
 
 The first symbol defines a parameter that lets the user to input a specific value through the host (dotnet cli or visual studio), the second symbol defines a port generator returning a valid port number.  
-The last symbol uses the coalesce macro to evalutate both the sources and return a value that will be applied to the template files: first looks if a parameter has been received from the host, and in case this value is used, otherwise the value returned from the port generator is applied. To apply this result to the files a replace pattern must be defined, through the **replaces** parameter. Every match of the value 5000 is replaced with the value of the KestrelPortReplacer symbol.
+The last symbol uses the coalesce macro to evalutate both the sources and return a value that will be applied to the template files: first looks if a parameter has been received from the host, and in case this value is used, otherwise the value returned from the port generator is applied. 
+To apply this result to the files a replace pattern must be defined, through the **replaces** parameter. Every match of the value 5000 is replaced with the value of the KestrelPortReplacer symbol.
