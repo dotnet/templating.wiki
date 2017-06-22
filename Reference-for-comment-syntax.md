@@ -51,11 +51,13 @@ the comment block starts with `//` to the end of the line. After this marker you
 //#endif
 ```
 
+
 ## XML Comments
 
 the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions. This comment type is supported in the following file type (mostly xmls and *tml files):     
 **.\*htm, .\*html, .jsp, .asp, .aspx, .nuspec, .xslt, .xsd, .vsixmanifest, .vsct, .storyboard, .axml, .plist, .xib, .strings, .xml, .xaml**.    
 This format is used for some specific files like **app.config, web.config, web.\*.config, packages.config**.    
+
 
 ## No comments
 
@@ -63,10 +65,14 @@ In these file types the expressions could be added without any comment element. 
 **.cs, .fs,.cpp, .h, .hpp**.    
 
 ```
-#if (OrganizationalAuth || IndividualB2CAuth)
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+#if (IndividualB2CAuth)
+    services.AddAzureAdB2CBearerAuthentication();
+#elseif (OrganizationalAuth)
+    services.AddAzureAdBearerAuthentication();
 #endif
 ```
+[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
+
 
 ## MSBuild comments
 
@@ -81,11 +87,13 @@ you can use both the xml comments syntax or add a condition expression to a xml 
     <None Update="Company.WebApplication1.db" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 ```
+[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Company.WebApplication1.csproj)
 
 
 ## Hash Sign Line Comment
 
 `not so clear`, it's used with **nginx.conf, robots.tx, .sh** files. `From the comments looks like is handled like No Comments`.
+
 
 ## C Block comments
 
@@ -113,10 +121,13 @@ the comment block starts with `/*` and ends with `*/`. Inside this block you can
 
 #endif*/
 ```
+[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/wwwroot/css/site.css)
+
 
 ## Rem Line Comments
 
 the comment block starts with `rem ` to the end of line and is supported with **.bat** and **.cmd** file types    
+
 
 ## Razor 
 
@@ -127,10 +138,11 @@ The comment block starts with `@*` and ends with `*@`. Inside this block you can
 @using Microsoft.AspNetCore.Identity
 #endif*@
 ```
-
+[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/Views/Shared/_Layout.cshtml)
 ## Haml Line 
 
 The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. This comment type is supported for **.haml** files.    
+
 
 ## Jsx 
 
