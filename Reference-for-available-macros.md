@@ -49,10 +49,10 @@ Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/b
 This macro converts a value lowercase or uppercase according to the configuration.     
 
 ### Samples
-In this sample 3 symbols are defined:
+In this sample 4 symbols are defined:     
 `createdate` has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".  
-'ownername' is a parameter set via the host (cli command line of visual studio). It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".
-'nameUpper' and 'nameLower' are due symbols that generate the uppprCase and lowerCase version of 'ownerName' that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
+`ownername` is a parameter set via the host (cli command line of visual studio). It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".    
+`nameUpper` and `nameLower` are due symbols that generate the uppprCase and lowerCase version of `ownerName` that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
 
 ```
 "symbols":{
@@ -98,11 +98,22 @@ In this sample 3 symbols are defined:
 
 Implementation class: [`CoalesceMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
 
-This macro lets you define multiple source for a value and returns the first not null value among the sources.      
-Accepts as parameters **sourceVariableName** with whom you define the primary symbol source of the data.      
-If this parameter is not defined or has no value, the macro looks for the **defaultValue**, where you can set a fixed value.      
-As last chance you can use **fallbackVariableName** that let you to define another symbol name to use as source of data.
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|source|string|Source of the data| 
+|sourceVariableName|string|source of the data|
+|defaultValue|string|fixed value if previous was not defined|
+|fallbackVariableName|string|alternate source of data|
 
+Behaves like the C# `??` operator.      
+
+### Samples
+In this sample 3 symbols are defined:    
+`MessageYear` is a parameter set via the host (cli command line of visual studio).     
+`ThisYear`: use the now generator to calculate the cuyrrent year.    
+`YearReplacer`: ensures that any occurrance of "1234" is replaced with the value give via the host otherwise with the current year value.     
+ 
 ```
   "symbols":{
     "MessageYear":{
@@ -134,7 +145,15 @@ Note: coalesce only works in `new3` currently.
 
 Implementation class: [`ConstantMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
 
-This macro lets you add a constant value that is defined using the **value** parameter.
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|value|string|constant value| 
+
+Enables to use constant value in configuration.
+
+### Samples
+`myconstant` is a symbol that replaces "1234" with "5001"
 
 ```
 "symbols":{
@@ -152,8 +171,15 @@ This macro lets you add a constant value that is defined using the **value** par
 
 Implementation class: [`EvaluateMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/EvaluateMacro.cs)
 
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|value|string|expression to be evaluated| 
+
 There is another type of symbols, the **computed** type symbols: they enable you to define expressions that will be evaluated during the processing of the templating, evaluting parameters and other symbols.
-This is a sample of a computed symbol, where **auth** is another symbol defined in the template
+
+### Samples
+In this sample IndividualAuth is true if the value of **auth**, another symbol defined in the template, is "IndividualB2C"
 
     "IndividualAuth": {
       "type": "computed",
@@ -164,8 +190,27 @@ This is a sample of a computed symbol, where **auth** is another symbol defined 
 
 Implementation class: [`GeneratePortNumberMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
 
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|fallback|string|fallaback value| 
+
 Enables you to get the port number for an available port on the machine.   
 During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
+
+### Samples
+In this sample KestrelPortGenerated is a symbol that return the number of an available port or 5000.
+
+```
+"KestrelPortGenerated": {
+  "type": "generated",
+  "generator": "port"
+  "parameters": {
+    "fallback":"5000"
+  }
+},
+```
+
 
 ## Guid
 
