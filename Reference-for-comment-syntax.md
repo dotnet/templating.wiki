@@ -1,29 +1,22 @@
 To Customize the files that are part of your template according to the parameters you gave via command line, you can add conditional expressions inside the files themselves.     
 The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.   
 
-To place this kind of expression inside otherkind of files could be needed a comment marker that defines the beginning of the expression. This is an example of a conditional expression inside a Razor .cshtml file.
-
-    @*#if (IndividualB2CAuth)
-      @inject IOptions<AzureAdB2COptions> AzureAdB2COptions
-    #endif *@
-
-The ending marker, in this case *@, is optional: if not present all the source row will be considered part of the expression, and not part of the template content.
 
 
 | Name     | Description   |
 |----------|---------------|
-|[JSON files](#json) | Common Json type files. |
-|[XML files](#xml) | Common Xml and *tml type files. |
-|[Language files](#language)| Common Dotnet language source files.|
-|[MSBuild files](#msbuild)| MSBuild project files.|
-|[Linux files](#linux)| Common Linux files.|
-|[Css files](#css)| Css Files.|
-|[Command files](#command)| Windows command Files.|
-|[Razor Views](#razor)| Razor View files.|
-|[Haml Files](#haml)| Haml files.|
-|[JSX Files](#jsx)| Jsx and Tsx files.|
+|[JSON files](#json-files) | Common Json type files. |
+|[XML files](#xml-files) | Common Xml and *tml type files. |
+|[Language files](#language-source-files)| Common Dotnet language source files.|
+|[MSBuild files](#msbuild-files)| MSBuild project files.|
+|[Linux files](#linux-files)| Common Linux files.|
+|[Css files](#css-files)| Css Files.|
+|[Command files](#command-files)| Windows command Files.|
+|[Razor Views](#razor-views)| Razor View files.|
+|[Haml Files](#haml-files)| Haml files.|
+|[JSX Files](#jsx-files)| Jsx and Tsx files.|
 
-## JSON
+## JSON Files
 
 the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
 
@@ -44,7 +37,7 @@ In this sample the Instance is defined in two different ways according the value
 
 ### Related
 
-## XML
+## XML Files
 
 #### File Extensions
 `.*htm`, `.*html`, `.jsp`, `.asp`, `.aspx`, `.nuspec`, `.xslt`, `.xsd`, `.vsixmanifest`, `.vsct`, `.storyboard`, `.axml`, `.plist`, `.xib`, `.strings`, `.xml`, `.xaml`.  
@@ -74,7 +67,7 @@ description of second sample here
 links to samples and other related items can go here
 
 
-## Language
+## Language Source Files
 
 #### File Extensions
 `.cs`, `.fs`,`.cpp`, `.h`, `.hpp`.
@@ -95,7 +88,7 @@ In this sample according to the value of the `IndividualB2CAuth` and `Organizati
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
-## MSBuild 
+## MSBuild Files
 
 #### File Extensions
 `.*proj`, `.proj.user`, `.msbuild`, `.targets`, `.props`
@@ -133,7 +126,7 @@ In this sample we can see that if the **TargetFrameworkOverride** symbol is defi
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Company.WebApplication1.csproj)
 
-## Linux
+## Linux Files
 
 #### File Extensions
 `.sh`
@@ -147,7 +140,7 @@ In this sample we can see that if the **TargetFrameworkOverride** symbol is defi
 
 ### Related
 
-## CSS
+## CSS Files
 
 #### File Extensions
 `.css`, `.css.min`
@@ -184,7 +177,7 @@ In this sample, according to the value of the `IndividualLocalAuth` symbol, a fe
 
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/wwwroot/css/site.css)
 
-## Command
+## Command Files
 
 #### File Extensions
 `.bat`, `.cmd`
@@ -195,8 +188,7 @@ the comment block starts with `rem ` to the end of line
 
 ### Related    
 
-
-## Razor 
+## Razor Views
 
 #### File Extensions
 `.cshtml`
@@ -206,16 +198,25 @@ The comment block starts with `@*` and ends with `*@`. Inside this block you can
 ### Samples
 In this sample according to the value of the `IndividualLocalAuth` symbol, the using is added to an cshtml file.
 
+```
 @*#if (IndividualLocalAuth)
 @using Microsoft.AspNetCore.Identity
 #endif*@
+```
+
+In this sample according to the value of the `IndividualB2CAuth` symbol, the inject statement is added to an cshtml file.
+
+```
+@*#if (IndividualB2CAuth)
+@inject IOptions<AzureAdB2COptions> AzureAdB2COptions
+#endif *@
 ```
 
 ### Related
 
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/Views/Shared/_Layout.cshtml)
 
-## Haml 
+## Haml Files
 
 #### File Extensions
 `.haml`
@@ -226,7 +227,7 @@ The comment block starts with `-#` to the end of the line. Inside this block you
 
 ### Related
 
-## Jsx 
+## Jsx Files
 
 #### File Extensions
 `.jsx `,`.tsx`
