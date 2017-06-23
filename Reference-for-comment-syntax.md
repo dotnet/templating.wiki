@@ -78,9 +78,6 @@ description of second sample here
 #endif -->
 ```
  
-In the page at https://github.com/dotnet/templating/wiki/Available-Parameter-Generators
-I think the content is laid out very clearly. Can we copy that pattern and apply it here?
- 
 ### Related
 links to samples and other related items can go here
 
