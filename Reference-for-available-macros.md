@@ -38,8 +38,6 @@ There are several built in generators for computing parameter values. This page 
 
 ## Casing
 
-Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
-
 #### Parameters
 | Name     |Data Type| Description   |
 |----------|------|---------------|
@@ -94,9 +92,11 @@ In this sample 4 symbols are defined:
 }
 ```
 
-## Coalesce
+### Related 
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
 
-Implementation class: [`CoalesceMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
+
+## Coalesce
 
 #### Parameters
 | Name     |Data Type| Description   |
@@ -139,11 +139,12 @@ In this sample 3 symbols are defined:
   }
 ```
 
+### Related     
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
+
 Note: coalesce only works in `new3` currently.
 
 ## Constant
-
-Implementation class: [`ConstantMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
 
 #### Parameters
 | Name     |Data Type| Description   |
@@ -167,9 +168,11 @@ Enables to use constant value in configuration.
   }
 }
 ```
-## Evaluate
 
-Implementation class: [`EvaluateMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/EvaluateMacro.cs)
+### Related   
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
+
+## Evaluate
 
 #### Parameters
 | Name     |Data Type| Description   |
@@ -186,9 +189,11 @@ In this sample IndividualAuth is true if the value of **auth**, another symbol d
       "value": "(auth == \"IndividualB2C\")"
     },
 
-## Port
+### Related
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/EvaluateMacro.cs)
 
-Implementation class: [`GeneratePortNumberMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
+
+## Port
 
 #### Parameters
 | Name     |Data Type| Description   |
@@ -211,12 +216,21 @@ In this sample KestrelPortGenerated is a symbol that return the number of an ava
 },
 ```
 
+### Related
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GeneratePortNumberMacro.cs)
+
 
 ## Guid
 
-Implementation class: [`GuidMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|format|string|Format Descriptor| 
 
-Enables you to create a formatted guid for a replacement. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. Reference for format parameters for the guid is available at https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx. `I need more infos about what happens when format is not defined`.
+Enables you to create a formatted guid for a replacement. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. 
+
+### Samples
+This sample created different symbols showing the different formatting available for the generated guid.
 
 ```
 "guids": [
@@ -266,13 +280,23 @@ Enables you to create a formatted guid for a replacement. To configure the outpu
 }
 ```
 
+### Related 
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)     
+[`Guid Format Documentation`](https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx)    
+
+
 ## Now
 
-Implementation class: [`NowMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)
+#### Parameters 
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|format|string|DateTime.ToString format|
+|utc|bool|utc time if true, local time otherwise|
 
 Enables you to create a symbol from the current date/time.     
-To configure the output you can set the **format** parameter that accept valid DateTime.ToString() formats, and the **utc** parameter that let you define if you want the local time or the Utc time.
-Reference for format parameters for the datetime is available at https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx.
+
+### Samples
+In this sample a symbol is created showing the current data, and replacing any instance of "01/01/1999"    
 
 ```
 "symbols":{
@@ -287,12 +311,22 @@ Reference for format parameters for the datetime is available at https://msdn.mi
 }
 ```
 
+### Related
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)    
+[`DateTime.ToString documentation`](https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx)
+
 ## Random
 
-Implementation class: [`RandomMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|low|integer|lower bound|
+|high|integer|upper bound|
 
 Creates a random int in a specified range.    
-To define this range you have to use the **low** and **high** parameters. The definition of this range is mandatory.
+
+### Samples   
+This sample shows a symbol that generates a value from `0` to `10000` excluded, and replace any instance of `4321`
 
 ```
 "symbols":{
@@ -307,26 +341,54 @@ To define this range you have to use the **low** and **high** parameters. The de
   }
 }
 ```
+
+### Related 
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
+
 ## Regex
 
-Implementation class: [`RegexMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)
+#### Parameters
+| Name     |Data Type| Description   |
+|----------|------|---------------|
+|source|string|data source|
+|steps|array|replacement steps|
+
+parameters of the replacement step     
+
+| Name     |Data Type| Description   |    
+|----------|------|---------------|    
+|regex|string|selection pattern|    
+|replacement|string|replacement formula|
 
 Enables you to define a list of data manipulation steps according to regex expressions.     
-To configure this macro you can use the **source** parameter that can use to define the data source, and the **steps** property, that is an list of the elaboration steps required.      
-Each step inside this list is an object composed by two properties, **regex** that defines the regex pattern and **replacement** that defines the replacement operation to be applied.    
-Reference for format parameters for the RegEx Replace is available at https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx.
 
+### Samples
+
+### Related
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)
+[`RegEx.Replace Documentation`](https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx)
 
 ## Switch
 
-Implementation class: [`SwitchMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
+#### Parameters
+| Name     |Data Type| Description   |    
+|----------|------|---------------|    
+|cases|array|choiches to evaluate|
+|datatype|string| optional datatype, if not boolean|
+|evaluator|string|expression evaluation engine, if not C++|
+
+Parameters of a single case
+| Name     |Data Type| Description   |    
+|----------|------|---------------|    
+|condition|string|condition to evaluate|
+|value|string|value to return if match|
 
 Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match.    
-Optionally you can define the parameter **datatype** to define the type of the returned value (bool is the default), and **evaluator** to define a evaluation engine "C++" is the default. 
-To define the possible conditions, you can define the property "cases", that is an list of object, each one representing a possibile condition. 
-Each case is an object composed by two properties, **condition** and **value**: the first represent the condition to be evaluated, the second the value to return. 
 
-`ProcessValueForm, what is that?`
+### Samples
+
+### Related
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
 
 computed, parameters and generated symbols can be chained together to form a handle more complex scenario: this is the sample showing how to configure the Kestrel Port inside a template:
 
