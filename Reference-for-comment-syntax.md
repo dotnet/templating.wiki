@@ -1,16 +1,5 @@
 To Customize the files that are part of your template according to the parameters you gave via command line, you can add conditional expressions inside the files themselves.     
 The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.   
-Based of file type, these expressions could be placed inside a comment element or not, whose definition may vary.   
-To give some examples, in .cs files the conditional expressions could be added directly inside the source file, this way:
-    
-    #if (IndividualB2CAuth)  
-      services.AddAzureAdB2CBearerAuthentication();    
-    #elseif (OrganizationalAuth)    
-      services.AddAzureAdBearerAuthentication();     
-    #endif  
-
-In this example we see that if the symbol _IndividualB2CAuth_ is set to true, the **services.AddAzureAdB2CBearerAuthentication()** call will be added to the generated source,     
-but if it's set to false, and _OrganizationalAuth_ is set to true, **services.AddAzureAdBearerAuthentication()** will be added.
 
 To place this kind of expression inside otherkind of files could be needed a comment marker that defines the beginning of the expression. This is an example of a conditional expression inside a Razor .cshtml file.
 
@@ -20,24 +9,19 @@ To place this kind of expression inside otherkind of files could be needed a com
 
 The ending marker, in this case *@, is optional: if not present all the source row will be considered part of the expression, and not part of the template content.
 
-Msbuild files are an exception, because in addition to the #if, #else, #elseif, #endif inside an xml type comment, a **Condition** expression could be added to an element, like in the sample below
-
-    <TargetFramework Condition="'$(TargetFrameworkOverride)' == ''">netcoreapp2.0</TargetFramework>
-    <TargetFramework Condition="'$(TargetFrameworkOverride)' != ''">TargetFrameworkOverride</TargetFramework>
-
-In this sample one **<TargetFramework>** element will be added according to the value of the **TargetFrameworkOverride** symbol. This syntax is more clear and let you to use a single conditional expression to rule the inclusion of a whole block of content inside the template
-
-    <ItemGroup Condition="'$(TargetFrameworkOverride)' == ''">
-      <PackageReference Include="Microsoft.AspNetCore.All" Version="2.0.0-preview2-final" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.0-preview2-final" PrivateAssets="All" Condition="'$(IndividualAuth)' == 'True'" />
-      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.0-preview2-final" PrivateAssets="All" Condition="'$(IndividualAuth)' == 'True'" />
-    </ItemGroup>
-In this sample we can see that if the **TargetFrameworkOverride** symbol is defined all the package references are added to the project file.
 
 | Name     | Description   |
 |----------|---------------|
-| [JSON files](#JSON) | Common Json type files. |
-| [XML files](#XML) | Common Xml and *tml type files. |
+|[JSON files](#json) | Common Json type files. |
+|[XML files](#xml) | Common Xml and *tml type files. |
+|[Language files](#language)| Common Dotnet language source files.|
+|[MSBuild files](#msbuild)| MSBuild project files.|
+|[Linux files](#linux)| Common Linux files.|
+|[Css files](#css)| Css Files.|
+|[Command files](#command)| Windows command Files.|
+|[Razor Views](#razor)| Razor View files.|
+|[Haml Files](#haml)| Haml files.|
+|[JSX Files](#jsx)| Jsx and Tsx files.|
 
 ## JSON
 
@@ -57,6 +41,8 @@ In this sample the Instance is defined in two different ways according the value
 //    "TenantId": "22222222-2222-2222-2222-222222222222",
 //#endif
 ```
+
+### Related
 
 ## XML
 
@@ -96,6 +82,8 @@ links to samples and other related items can go here
 In these file types the expressions could be added without any comment element. 
    
 ### Samples
+In this sample according to the value of the `IndividualB2CAuth` and `OrganizationalAuth` the appropriate service is added.
+ 
 ```
 #if (IndividualB2CAuth)
     services.AddAzureAdB2CBearerAuthentication();
@@ -107,11 +95,31 @@ In these file types the expressions could be added without any comment element.
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
+## MSBuild 
 
-## MSBuild comments
+#### File Extensions
+`.*proj`, `.proj.user`, `.msbuild`, `.targets`, `.props`
 
-you can use both the xml comments syntax or add a condition expression to a xml element. This syntax could be used with these file types.    
-**.\*proj, .\*proj.user", .msbuild, ,.targets, .props**    
+Msbuild files in addition to the #if, #else, #elseif, #endif inside an xml type comment, a **Condition** expression could be added to an element.    
+    
+### Samples
+In this sample one **<TargetFramework>** element will be added according to the value of the **TargetFrameworkOverride** symbol. This syntax is more clear and let you to use a single conditional expression to rule the inclusion of a whole block of content inside the template
+
+```
+<TargetFramework Condition="'$(TargetFrameworkOverride)' == ''">netcoreapp2.0</TargetFramework>
+<TargetFramework Condition="'$(TargetFrameworkOverride)' != ''">TargetFrameworkOverride</TargetFramework>
+```
+
+In this sample we can see that if the **TargetFrameworkOverride** symbol is defined all the package references are added to the project file.
+
+```
+<ItemGroup Condition="'$(TargetFrameworkOverride)' == ''">
+  <PackageReference Include="Microsoft.AspNetCore.All" Version="2.0.0-preview2-final" />
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.0-preview2-final" PrivateAssets="All" Condition="'$(IndividualAuth)' == 'True'" />
+  <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.0-preview2-final" PrivateAssets="All" Condition="'$(IndividualAuth)' == 'True'" />
+</ItemGroup>
+```
+
 
 ```
 <!--#if (IndividualLocalAuth && UseLocalDB) -->
@@ -121,18 +129,34 @@ you can use both the xml comments syntax or add a condition expression to a xml 
     <None Update="Company.WebApplication1.db" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 ```
+
+### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Company.WebApplication1.csproj)
 
+## Linux
 
-## Hash Sign Line Comment
+#### File Extensions
+`.sh`
 
-`not so clear`, it's used with **nginx.conf, robots.tx, .sh** files. `From the comments looks like is handled like No Comments`.
+#### Well known Linux file names
+`nginx.conf`, `robots.txt`
 
+`not so clear, From the comments looks like is handled like No Comments`.
 
-## C Block comments
+### Samples
 
-the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions. This comment type is supported for **.css** and **.css.min** files.    
+### Related
 
+## CSS
+
+#### File Extensions
+`.css`, `.css.min`
+
+the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions.
+
+### Samples
+In this sample, according to the value of the `IndividualLocalAuth` symbol, a few classes are added to the css file.
+ 
 ```
 /*#if (IndividualLocalAuth)
 /* buttons and links extension to use brackets: [ click me ] */
@@ -155,29 +179,60 @@ the comment block starts with `/*` and ends with `*/`. Inside this block you can
 
 #endif*/
 ```
+
+### Related
+
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/wwwroot/css/site.css)
 
+## Command
 
-## Rem Line Comments
+#### File Extensions
+`.bat`, `.cmd`
 
-the comment block starts with `rem ` to the end of line and is supported with **.bat** and **.cmd** file types    
+the comment block starts with `rem ` to the end of line 
+
+### Samples
+
+### Related    
 
 
 ## Razor 
 
-The comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions. This comment type is supported for **.cshtml** files.    
+#### File Extensions
+`.cshtml`
 
-```
+The comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions
+
+### Samples
+In this sample according to the value of the `IndividualLocalAuth` symbol, the using is added to an cshtml file.
+
 @*#if (IndividualLocalAuth)
 @using Microsoft.AspNetCore.Identity
 #endif*@
 ```
+
+### Related
+
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/StarterWeb-CSharp/Views/Shared/_Layout.cshtml)
-## Haml Line 
 
-The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. This comment type is supported for **.haml** files.    
+## Haml 
 
+#### File Extensions
+`.haml`
+
+The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. 
+
+### Samples
+
+### Related
 
 ## Jsx 
 
-The comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. This comment type is supported for **.jsx and .tsx** files.
+#### File Extensions
+`.jsx `,`.tsx`
+
+The comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. 
+
+### Samples
+
+### Related
