@@ -34,13 +34,20 @@ In this sample one **<TargetFramework>** element will be added according to the 
     </ItemGroup>
 In this sample we can see that if the **TargetFrameworkOverride** symbol is defined all the package references are added to the project file.
 
-These are the supported type of comment syntax supported and the file types where can be used:    
+| Name     | Description   |
+|----------|---------------|
+| [JSON files](#JSON) | Common Json type files. |
+| [XML files](#XML) | Common Xml and *tml type files. |
 
-## C Line Comments 
+## JSON
 
-the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions. This comment type is supported in the following file type (mostly json files):   
-**.json, .jsonld, .hjson, .json5, .geojson, .topojson, .bowerrc, .npmrc, .job, .postcssrc, .babelrc, .csslintrc, .eslintrc, .jade-lintrc, .pug-lintrc, .jshintrc, .stylelintrc, .yarnrc**.    
+the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
 
+#### File Extensions
+`.json`, `.jsonld`, `.hjson`, `.json5`, `.geojson`, `.topojson`, `.bowerrc`, `.npmrc`, `.job`, `.postcssrc`, `.babelrc`, `.csslintrc`, `.eslintrc`, `.jade-lintrc`, `.pug-lintrc`, `.jshintrc`, `.stylelintrc`, `.yarnrc`.    
+
+### Samples
+In this sample the Instance is defined in two different ways according the value of `MultiOrgAuth` and `SingleOrgAuth` symbols, and `Domain` and `TenantID` are set only if `SingleOrgAuth` is set to true
 ```
 //#if (MultiOrgAuth)
 //    "Instance": "https:////login.microsoftonline.com/common",
@@ -51,11 +58,10 @@ the comment block starts with `//` to the end of the line. After this marker you
 //#endif
 ```
 
-
-## XML Files
+## XML
 
 #### File Extensions
-`.\*htm`, `.\*html`, `.jsp`, `.asp`, `.aspx`, `.nuspec`, `.xslt`, `.xsd`, `.vsixmanifest`, `.vsct`, `.storyboard`, `.axml`, `.plist`, `.xib`, `.strings`, `.xml`, `.xaml`.  
+`.*htm`, `.*html`, `.jsp`, `.asp`, `.aspx`, `.nuspec`, `.xslt`, `.xsd`, `.vsixmanifest`, `.vsct`, `.storyboard`, `.axml`, `.plist`, `.xib`, `.strings`, `.xml`, `.xaml`.  
 #### Well known XML file names
 `app.config`, `web.config`, `web.\*.config`, `packages.config'
 
@@ -82,11 +88,14 @@ description of second sample here
 links to samples and other related items can go here
 
 
-## No comments
+## Language
 
-In these file types the expressions could be added without any comment element. You can use this syntax in the following file types.
-**.cs, .fs,.cpp, .h, .hpp**.    
+#### File Extensions
+`.cs`, `.fs`,`.cpp`, `.h`, `.hpp`.
 
+In these file types the expressions could be added without any comment element. 
+   
+### Samples
 ```
 #if (IndividualB2CAuth)
     services.AddAzureAdB2CBearerAuthentication();
@@ -94,6 +103,8 @@ In these file types the expressions could be added without any comment element. 
     services.AddAzureAdBearerAuthentication();
 #endif
 ```
+
+### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
 
