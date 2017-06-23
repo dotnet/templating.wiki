@@ -48,6 +48,12 @@ Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/b
 
 This macro converts a value lowercase or uppercase according to the configuration.     
 
+### Samples
+In this sample 3 symbols are defined:
+`createdate` has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".  
+'ownername' is a parameter set via the host (cli command line of visual studio). It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".
+'nameUpper' and 'nameLower' are due symbols that generate the uppprCase and lowerCase version of 'ownerName' that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
+
 ```
 "symbols":{
     "createdate": {
@@ -68,20 +74,20 @@ This macro converts a value lowercase or uppercase according to the configuratio
 
     "nameUpper":{
       "type": "generated",
-      "generator": "_casing_",
+      "generator": "casing",
       "parameters": {
-        "_source_":"ownername",
-        "_toLower_": false
+        "source":"ownername",
+        "toLower": false
       },
       "replaces":"John Smith (U)"
     },
 
     "nameLower":{
       "type": "generated",
-      "generator": "_casing_",
+      "generator": "casing",
       "parameters": {
-        "_source_":"ownername",
-        "_toLower_": true
+        "source":"ownername",
+        "toLower": true
       },
       "replaces":"John Smith (l)"
     }
