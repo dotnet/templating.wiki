@@ -68,20 +68,20 @@ This macro converts a value lowercase or uppercase according to the configuratio
 
     "nameUpper":{
       "type": "generated",
-      "generator": "casing",
+      "generator": "_casing_",
       "parameters": {
-        "source":"ownername",
-        "toLower": false
+        "_source_":"ownername",
+        "_toLower_": false
       },
       "replaces":"John Smith (U)"
     },
 
     "nameLower":{
       "type": "generated",
-      "generator": "casing",
+      "generator": "_casing_",
       "parameters": {
-        "source":"ownername",
-        "toLower": true
+        "_source_":"ownername",
+        "_toLower_": true
       },
       "replaces":"John Smith (l)"
     }
