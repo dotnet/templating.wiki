@@ -41,10 +41,10 @@ There are several built in generators for computing parameter values. This page 
 Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
 
 #### Parameters
-| Name     | Description   |
+| Name     |Data Type| Description   |
 |----------|---------------|
-|source|  source of the data| 
-|toLower| the source value is lowercased if true, uppercase otherwise|
+|source|string|Source of the data| 
+|toLower|bool|Source value is lowercased if true, uppercase otherwise|
 
 This macro converts a value lowercase or uppercase according to the configuration.     
 
