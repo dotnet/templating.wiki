@@ -378,6 +378,7 @@ Enables you to define a list of data manipulation steps according to regex expre
 |evaluator|string|expression evaluation engine, if not C++|
 
 Parameters of a single case
+
 | Name     |Data Type| Description   |    
 |----------|------|---------------|    
 |condition|string|condition to evaluate|
