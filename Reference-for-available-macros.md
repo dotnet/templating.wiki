@@ -42,7 +42,7 @@ Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/b
 
 #### Parameters
 | Name     |Data Type| Description   |
-|----------|---------------|
+|----------|------|---------------|
 |source|string|Source of the data| 
 |toLower|bool|Source value is lowercased if true, uppercase otherwise|
 
