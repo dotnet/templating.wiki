@@ -52,11 +52,37 @@ the comment block starts with `//` to the end of the line. After this marker you
 ```
 
 
-## XML Comments
+## XML Files
 
-the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions. This comment type is supported in the following file type (mostly xmls and *tml files):     
-**.\*htm, .\*html, .jsp, .asp, .aspx, .nuspec, .xslt, .xsd, .vsixmanifest, .vsct, .storyboard, .axml, .plist, .xib, .strings, .xml, .xaml**.    
-This format is used for some specific files like **app.config, web.config, web.\*.config, packages.config**.    
+#### File Extensions
+`.\*htm`, `.\*html`, `.jsp`, `.asp`, `.aspx`, `.nuspec`, `.xslt`, `.xsd`, `.vsixmanifest`, `.vsct`, `.storyboard`, `.axml`, `.plist`, `.xib`, `.strings`, `.xml`, `.xaml`.  
+#### Well known XML file names
+`app.config`, `web.config`, `web.\*.config`, `packages.config'
+
+the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions.     
+
+### Samples
+
+description of first sample here
+ 
+```
+<!--#if (IndividualLocalAuth && UseLocalDB) -->
+  <SomeXmlHere>true</SomeXmlHere>
+<!--#endif -->
+```
+ 
+description of second sample here
+```
+<!--#if (IndividualLocalAuth && UseLocalDB)
+  <SomeXmlHere>true</SomeXmlHere>
+#endif -->
+```
+ 
+In the page at https://github.com/dotnet/templating/wiki/Available-Parameter-Generators
+I think the content is laid out very clearly. Can we copy that pattern and apply it here?
+ 
+### Related
+links to samples and other related items can go here
 
 
 ## No comments
