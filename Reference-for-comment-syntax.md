@@ -35,7 +35,7 @@ In this sample according to the value of the `IndividualB2CAuth` and `Organizati
 
 ```
 
-#### Sample C Sharp Class
+#### C Sharp Sample
 In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
 
 ```
@@ -60,7 +60,7 @@ namespace MyProject.Con
 }
 ```
 
-#### Sample C++
+#### C++ Sample 
 In this sample using the parameter symbol `addMethod` I include the definition of a new class and its use inside the main function.
 
 ```
@@ -99,6 +99,25 @@ int main()
 }
 ```
 
+#### F Sharp 
+```
+open System
+
+#if( addMethod )
+
+let helloWorldAgain =
+    printfn "HelloAgain"
+#endif		
+
+[<EntryPoint>]
+let main argv =
+    printfn "Hello World from F#!"
+#if( addMethod )
+	helloWorldAgain
+#endif		
+    0 // return an integer exit code
+
+```
 
 
 ### Related
