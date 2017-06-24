@@ -2,8 +2,8 @@ To Customize the files that are part of your template according to the parameter
 The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.   
 
 
-| Name     | Description   |
-|----------|---------------|
+| Name     | Description   |   
+|----------|---------------|    
 |[Language files](#language-source-files)| Common Dotnet language source files.|
 |[JSON files](#json-files) | Common Json type files. |
 |[XML files](#xml-files) | Common Xml and *tml type files. |
