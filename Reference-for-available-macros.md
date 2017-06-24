@@ -317,8 +317,8 @@ In this sample a symbol is created showing the current data, and replacing any i
 
 ### Related
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)    
-[`DateTime.ToString documentation`](https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx)
-[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/10-symbol-from-date)
+[`DateTime.ToString documentation`](https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx)     
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/10-symbol-from-date)   
 
 ## Random
 
@@ -348,7 +348,7 @@ This sample shows a symbol that generates a value from `0` to `10000` excluded, 
 ```
 
 ### Related 
-[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)    
 [`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/12-random-number)
 
 ## Regex
@@ -371,8 +371,8 @@ Enables you to define a list of data manipulation steps according to regex expre
 ### Samples
 
 ### Related
-[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)
-[`RegEx.Replace Documentation`](https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx)
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)     
+[`RegEx.Replace Documentation`](https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx)     
 
 ## Switch
 
