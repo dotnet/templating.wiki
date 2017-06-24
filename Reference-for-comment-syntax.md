@@ -13,9 +13,7 @@ The conditional expression let you to include or exclude part of the file accord
 |[Command files](#command-files)| Windows command Files.|
 |[Razor Views](#razor-views)| Razor View files.|
 |[Haml Files](#haml-files)| Haml files.|
-|[JSX Files](#jsx-files)| Jsx and Tsx files.|
-
-
+|[JSX Files](#jsx-files)| Jsx and Tsx files.|   
 |[Other File](#other-file-types)| Default rules for file type not in this list.|    
 
 ## Language Source Files
