@@ -5,9 +5,9 @@ The conditional expression let you to include or exclude part of the file accord
 
 | Name     | Description   |
 |----------|---------------|
+|[Language files](#language-source-files)| Common Dotnet language source files.|
 |[JSON files](#json-files) | Common Json type files. |
 |[XML files](#xml-files) | Common Xml and *tml type files. |
-|[Language files](#language-source-files)| Common Dotnet language source files.|
 |[MSBuild files](#msbuild-files)| MSBuild project files.|
 |[Linux files](#linux-files)| Common Linux files.|
 |[Css files](#css-files)| Css Files.|
@@ -15,6 +15,28 @@ The conditional expression let you to include or exclude part of the file accord
 |[Razor Views](#razor-views)| Razor View files.|
 |[Haml Files](#haml-files)| Haml files.|
 |[JSX Files](#jsx-files)| Jsx and Tsx files.|
+
+## Language Source Files
+
+#### File Extensions
+`.cs`, `.fs`,`.cpp`, `.h`, `.hpp`.
+
+In these file types the expressions could be added without any comment element. 
+   
+### Samples
+In this sample according to the value of the `IndividualB2CAuth` and `OrganizationalAuth` the appropriate service is added.
+ 
+```
+#if (IndividualB2CAuth)
+    services.AddAzureAdB2CBearerAuthentication();
+#elseif (OrganizationalAuth)
+    services.AddAzureAdBearerAuthentication();
+#endif
+```
+
+### Related
+[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
+
 
 ## JSON Files
 
@@ -66,27 +88,6 @@ description of second sample here
 ### Related
 links to samples and other related items can go here
 
-
-## Language Source Files
-
-#### File Extensions
-`.cs`, `.fs`,`.cpp`, `.h`, `.hpp`.
-
-In these file types the expressions could be added without any comment element. 
-   
-### Samples
-In this sample according to the value of the `IndividualB2CAuth` and `OrganizationalAuth` the appropriate service is added.
- 
-```
-#if (IndividualB2CAuth)
-    services.AddAzureAdB2CBearerAuthentication();
-#elseif (OrganizationalAuth)
-    services.AddAzureAdBearerAuthentication();
-#endif
-```
-
-### Related
-[Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
 ## MSBuild Files
 
