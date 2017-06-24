@@ -60,6 +60,47 @@ namespace MyProject.Con
 }
 ```
 
+#### Sample C++
+In this sample using the parameter symbol `addMethod` I include the definition of a new class and its use inside the main function.
+
+```
+#include "stdafx.h"
+#include <string>
+#include <iostream>
+
+using namespace std;
+#if( addMethod )
+
+class HelloClass
+{
+public:
+	HelloClass() {
+	}
+	~HelloClass()
+	{
+	}
+
+	void HelloWordAgain() {
+		cout << "Hello World Again!";
+	}
+};
+#endif
+
+int main()
+{
+	cout << "Hello World!";
+
+#if( addMethod )
+	HelloClass *hello = new HelloClass();
+	hello->HelloWordAgain();
+#endif
+
+    return 0;
+}
+```
+
+
+
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
