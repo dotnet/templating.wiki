@@ -2,7 +2,6 @@ To Customize the files that are part of your template according to the parameter
 The conditional expression let you to include or exclude part of the file according to a specified condition, and to do this you can use the familiar conditional expressions like **#if**, **#else**, **#elseif**, **#endif**.   
 
 
-
 | Name     | Description   |
 |----------|---------------|
 |[Language files](#language-source-files)| Common Dotnet language source files.|
@@ -15,6 +14,9 @@ The conditional expression let you to include or exclude part of the file accord
 |[Razor Views](#razor-views)| Razor View files.|
 |[Haml Files](#haml-files)| Haml files.|
 |[JSX Files](#jsx-files)| Jsx and Tsx files.|
+
+
+|[Other File](#other-file-types)| Default rules for file type not in this list.|    
 
 ## Language Source Files
 
@@ -32,6 +34,30 @@ In this sample according to the value of the `IndividualB2CAuth` and `Organizati
 #elseif (OrganizationalAuth)
     services.AddAzureAdBearerAuthentication();
 #endif
+
+```
+
+Sample C Sharp Class
+```
+namespace MyProject.Con
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+#if( addMethod )
+            HelloWordAgain();
+#endif		
+    }
+		
+#if( addMethod )
+        static void HelloWordAgain() {
+            Console.WriteLine("Hello World Again!");
+        }
+#endif		
+    }
+}
 ```
 
 ### Related
@@ -238,3 +264,10 @@ The comment block starts with `{/*` and ends with `*/}`. Inside this block you c
 ### Samples
 
 ### Related
+
+## Other File Types
+
+the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
+
+#### File Extensions (among others)    
+`.js`,`.ts`,`.vb`,`.ps1`
