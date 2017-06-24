@@ -100,6 +100,8 @@ int main()
 ```
 
 #### F Sharp Sample
+In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+
 ```
 open System
 
@@ -119,6 +121,28 @@ let main argv =
 
 ```
 
+#### File Extensions
+`.vb`, `.js`,`.ts`.
+
+In these file types the expressions must be preceded by a `//` comment . 
+
+#### Visual Basic Sample
+Module Module1
+
+    Sub Main()
+        Console.WriteLine("Hello World!")
+//#if( addMethod )		
+        HelloWorldAgain()
+//#endif
+    End Sub
+
+//#if( addMethod )		
+    Sub HelloWorldAgain()
+        Console.WriteLine("Hello World Again!")
+    End Sub
+//#endif
+End Module
+
 
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
@@ -135,11 +159,11 @@ the comment block starts with `//` to the end of the line. After this marker you
 In this sample the Instance is defined in two different ways according the value of `MultiOrgAuth` and `SingleOrgAuth` symbols, and `Domain` and `TenantID` are set only if `SingleOrgAuth` is set to true
 ```
 //#if (MultiOrgAuth)
-//    "Instance": "https:////login.microsoftonline.com/common",
+    "Instance": "https:////login.microsoftonline.com/common",
 //#elseif (SingleOrgAuth)
-//    "Instance": "https:////login.microsoftonline.com/",
-//    "Domain": "qualified.domain.name",
-//    "TenantId": "22222222-2222-2222-2222-222222222222",
+    "Instance": "https:////login.microsoftonline.com/",
+    "Domain": "qualified.domain.name",
+    "TenantId": "22222222-2222-2222-2222-222222222222",
 //#endif
 ```
 
