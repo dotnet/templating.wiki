@@ -35,7 +35,9 @@ In this sample according to the value of the `IndividualB2CAuth` and `Organizati
 
 ```
 
-Sample C Sharp Class
+#### Sample C Sharp Class
+In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+
 ```
 namespace MyProject.Con
 {
