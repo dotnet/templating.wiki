@@ -129,7 +129,6 @@ With these file types the expressions must be preceded by a `//` comment .
 #### Visual Basic Sample
 In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
 
-
 ```
 Module Module1
 
@@ -148,6 +147,25 @@ Module Module1
 End Module
 ```
 
+#### Javascript Sample
+In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+
+```
+(function () {
+	
+//#if( addMethod )		
+    function helloWorldAgain() {
+		console.log("Hello World Again!");
+    }
+//#endif
+	
+	console.log("Hello World!");
+//#if( addMethod )		
+	helloWorldAgain();
+//#endif
+	
+})();
+```
 
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
