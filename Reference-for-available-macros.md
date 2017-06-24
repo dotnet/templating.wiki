@@ -2,23 +2,26 @@ Inside the `.template.config file`, you can define custom symbol, that will be u
 To use a Macro inside your .template.config you have to add the `"type": "generated"` to the symbol definition, and use the `"generator": ...` parameter to select the macro to use.    
 This is a sample of definition of a symbol with a macro, the `port` Macro, that generates a random number for an http port.    
 
-    "IISExpressPortGenerated": {    
-      "type": "generated",    
-      "generator": "port"   
-    },   
+```
+"IISExpressPortGenerated": {    
+  "type": "generated",    
+  "generator": "port"   
+},   
+```
 
 Most of the macros need to be configured via parameters that let you select the source of the data and select among the options available.
 This is a sample of a symbol that use the `now` Macro to replace a fixed year indication present in the source files with the current year.    
 
-    "copyrightYear": {    
-      "type": "generated",    
-      "generator": "now",    
-      "replaces": "1975",    
-      "parameters": {    
-        "format": "yyyy"   
-      }   
-     },   
-
+```
+"copyrightYear": {    
+  "type": "generated",    
+  "generator": "now",    
+  "replaces": "1975",    
+  "parameters": {    
+    "format": "yyyy"   
+  }   
+},   
+```
 
 
 There are several built in generators for computing parameter values. This page summarizes those.
@@ -54,46 +57,44 @@ In this sample 4 symbols are defined:
 
 ```
 "symbols":{
-    "createdate": {
-      "type": "generated",
-      "generator": "constant",
-      "parameters": {
-        "value":"5001"
-      },
-      "replaces":"1234"
+  "createdate": {
+    "type": "generated",
+    "generator": "constant",
+    "parameters": {
+      "value":"5001"
     },
-
-    "ownername":{
-      "type": "parameter",
-      "datatype":"text",
-      "replaces": "John Smith (a)",
-      "defaultValue": "John Doe"
+    "replaces":"1234"
+  },
+  "ownername":{
+    "type": "parameter",
+    "datatype":"text",
+    "replaces": "John Smith (a)",
+    "defaultValue": "John Doe"
+  },
+  "nameUpper":{
+    "type": "generated",
+    "generator": "casing",
+    "parameters": {
+      "source":"ownername",
+      "toLower": false
     },
-
-    "nameUpper":{
-      "type": "generated",
-      "generator": "casing",
-      "parameters": {
-        "source":"ownername",
-        "toLower": false
-      },
-      "replaces":"John Smith (U)"
+    "replaces":"John Smith (U)"
+  },
+  "nameLower":{
+    "type": "generated",
+    "generator": "casing",
+    "parameters": {
+      "source":"ownername",
+      "toLower": true
     },
-
-    "nameLower":{
-      "type": "generated",
-      "generator": "casing",
-      "parameters": {
-        "source":"ownername",
-        "toLower": true
-      },
-      "replaces":"John Smith (l)"
-    }
+    "replaces":"John Smith (l)"
+  }
 }
 ```
 
 ### Related 
-[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)     
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/11-change-string-casing)
 
 
 ## Coalesce
@@ -115,28 +116,28 @@ In this sample 3 symbols are defined:
 `YearReplacer`: ensures that any occurrance of "1234" is replaced with the value give via the host otherwise with the current year value.     
  
 ```
-  "symbols":{
-    "MessageYear":{
-      "type": "parameter",
-      "datatype":"int"
-    },
-    "ThisYear":{
-      "type": "generated",
-      "generator": "now",
-      "parameters": {
-        "format": "yyyy"
-      }
-    },
-    "YearReplacer": {
-      "type": "generated",
-      "generator": "coalesce",
-      "parameters": {
-        "sourceVariableName": "MessageYear",
-        "fallbackVariableName": "ThisYear"
-      },
-      "replaces": "1234"
+"symbols":{
+  "MessageYear":{
+    "type": "parameter",
+    "datatype":"int"
+  },
+  "ThisYear":{
+    "type": "generated",
+    "generator": "now",
+    "parameters": {
+      "format": "yyyy"
     }
+  },
+  "YearReplacer": {
+    "type": "generated",
+    "generator": "coalesce",
+    "parameters": {
+      "sourceVariableName": "MessageYear",
+      "fallbackVariableName": "ThisYear"
+    },
+    "replaces": "1234"
   }
+}
 ```
 
 ### Related     
@@ -170,7 +171,9 @@ Enables to use constant value in configuration.
 ```
 
 ### Related   
-[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)    
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/13-constant-value)
+
 
 ## Evaluate
 
@@ -283,6 +286,7 @@ This sample created different symbols showing the different formatting available
 ### Related 
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)     
 [`Guid Format Documentation`](https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx)    
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/14-guid)
 
 
 ## Now
@@ -314,6 +318,7 @@ In this sample a symbol is created showing the current data, and replacing any i
 ### Related
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/NowMacro.cs)    
 [`DateTime.ToString documentation`](https://msdn.microsoft.com/en-us/library/zdtaw1bw(v=vs.110).aspx)
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/10-symbol-from-date)
 
 ## Random
 
@@ -344,6 +349,7 @@ This sample shows a symbol that generates a value from `0` to `10000` excluded, 
 
 ### Related 
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RandomMacro.cs)
+[`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/12-random-number)
 
 ## Regex
 
