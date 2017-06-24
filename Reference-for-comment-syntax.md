@@ -167,6 +167,27 @@ In this sample using the parameter symbol `addMethod` I include the definition o
 })();
 ```
 
+#### Typescript Sample
+In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the constructor.
+
+```
+class Student {
+
+  constructor() {
+    console.log("Hello World!");
+//#if( addMethod )		
+    this.helloWorldAgain();
+//#endif
+  }
+
+//#if( addMethod )		
+  public helloWorldAgain(): void {
+    console.log("Hello World Again!");
+  }
+//#endif
+}
+```
+
 ### Related
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Startup.cs)
 
@@ -377,4 +398,4 @@ The comment block starts with `{/*` and ends with `*/}`. Inside this block you c
 the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
 
 #### File Extensions (among others)    
-`.js`,`.ts`,`.vb`,`.ps1`
+`.ps1`
