@@ -124,9 +124,13 @@ let main argv =
 #### File Extensions
 `.vb`, `.js`,`.ts`.
 
-In these file types the expressions must be preceded by a `//` comment . 
+With these file types the expressions must be preceded by a `//` comment . 
 
 #### Visual Basic Sample
+In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+
+
+```
 Module Module1
 
     Sub Main()
@@ -142,6 +146,7 @@ Module Module1
     End Sub
 //#endif
 End Module
+```
 
 
 ### Related
