@@ -99,7 +99,7 @@ int main()
 }
 ```
 
-#### F Sharp 
+#### F Sharp Sample
 ```
 open System
 
