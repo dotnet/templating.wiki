@@ -194,22 +194,44 @@ class Student {
 
 ## JSON Files
 
-the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
+the comment block starts with `//` or `////` to the end of the line. After this marker you can add the conditional expressions.
+the choice between `//` or `////` is very important because let you choose between different actions to be executed when the condition is met: in the first case the content in the expression is simply rendered into the output files as is, while in the second a different action can be excuted, by default uncommenting removing an eventual leading `//`.
 
 #### File Extensions
 `.json`, `.jsonld`, `.hjson`, `.json5`, `.geojson`, `.topojson`, `.bowerrc`, `.npmrc`, `.job`, `.postcssrc`, `.babelrc`, `.csslintrc`, `.eslintrc`, `.jade-lintrc`, `.pug-lintrc`, `.jshintrc`, `.stylelintrc`, `.yarnrc`.    
 
 ### Samples
-In this sample the Instance is defined in two different ways according the value of `MultiOrgAuth` and `SingleOrgAuth` symbols, and `Domain` and `TenantID` are set only if `SingleOrgAuth` is set to true
+In this sample we see the difference between the two ways to define conditional expression.
+the inizial #if condition is preceded by `//` so, if param1 == true, rows below are copied as is.  
+second condition #elseif, is preceded by `////`, so if param1 == false and param2 == true, rows below will be copied after the leading `//` has been removed, risulting in
 ```
-//#if (MultiOrgAuth)
-    "Instance": "https:////login.microsoftonline.com/common",
-//#elseif (SingleOrgAuth)
-    "Instance": "https:////login.microsoftonline.com/",
-    "Domain": "qualified.domain.name",
-    "TenantId": "22222222-2222-2222-2222-222222222222",
+//// comment related to the 'elseif' content
+//content for when param2 is true and param1 is false
+```
+the latest condition, #else, is preceded by `////`, so the comments will removed, resulting in 
+```
+  comment related to the 'else' content
+  content for when both param1 & param2 are false
+```
+changing from `////#else` to `//#else` the result will be
+```
+  // comment related to the 'else' content
+  // content for when both param1 & param2 are false
+```
+
+```
+//#if (param1)
+	// comment related to the 'if' content
+	default content // also appropriate if param1 is true
+////#elseif (param2)
+	//// comment related to the 'elseif' content
+	//content for when param2 is true and param1 is false
+////#else
+	// comment related to the 'else' content
+	// content for when both param1 & param2 are false
 //#endif
 ```
+
 
 ### Related
 
