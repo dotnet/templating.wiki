@@ -7,7 +7,7 @@ There are several built in generators for computing parameter values. This page 
 | [constant](#constant) | Constant value |
 | [evaluate](#evaluate) | Evaluate a code expression (using C style syntax) |
 | [port](#port) | Generate a port number that can be used by web projects. |
-| [guid](#gui) | Create a new guid. |
+| [guid](#guid) | Create a new guid. |
 | [now](#now) | Get the current date/time. |
 | [random](#random) | Generate random int. |
 | [regex](#regex) | Process a regular expression. |
