@@ -1,13 +1,16 @@
 ## Overview
 
-Project templates used by Templating engine are mainly running projects, that could be execute anytime to check the template  is working properly, and after to be converted in a package to be deployed.   
-This require that a few changes have to be done on the fly during the preparation of the package, and in the `template.json` we define all the operations needed to create a well working package.
+This page describes the options that are available when creating `template.json` files.
+
+When using the Template Engine the design is to allow you to create a template which is still a "runnable project" A "runnable project" is a project that can be
+executed as a normal project can. Instead of updating your source files to be tokenized you define replacements, and other processing, mostly in an external file,
+the `template.json` file. This requires that a few changes have to be done on the fly during the preparation of the package, and in the `template.json` we define all the operations needed to create a well working package.
 You can find a sample of a complex `template.json` file here [Sample](https://github.com/dotnet/templating/wiki/%22Runnable-Project%22-Templates#configuration).
 
 |Category|Description|  
 |------|------|     
 |[Package Definition](#package-definition)|Metadata of the package|     
-|[Content Manipulation](#content-manipulation)|Configuration of changes to do to the files|
+|[Content Manipulation](#content-manipulation)|Configuration of content changes in source files|
 |[Output Management](#output-management)|Configuration of the final output|
 
 ### Package Definition
@@ -15,8 +18,8 @@ You can find a sample of a complex `template.json` file here [Sample](https://gi
 |---|---|
 |identity|A unique name for this template|
 |author|The author of the template|
-|classifications|Zero or more characteristics of the template that a user might search for it by. In this field you define the words shown as Tags in `dotnet new` list of templates|
-|name|The name for the template that users should see|
+|classifications|Zero or more characteristics of the template which may be used in search. In this field you define the values shown as Tags in `dotnet new`|
+|name|The name for the template. This is displayed as the template name when using `dotnet new`|
 |groupIdentity|The ID of the group this template belongs to. When combined with the `tags`section, this allows multiple templates to be displayed as one, with the the decision for which one to use being presented as a choice in each one of the pivot categories (keys) [Details](https://github.com/dotnet/templating/wiki/_new#creation-of-multiple-tamplates-shown-as-one)|
 |tags|You can use tags to improve the metadata of your project. To specify the project language you have to add the tag `language` [Details](https://github.com/dotnet/templating/wiki/_new#creation-of-multiple-tamplates-shown-as-one), and if you want to make your project searchable via the `dotnet new --type` command you have to use the tag `type`|
 |shortName|A default shorthand for selecting the template (applies to environments where the template name is specified by the user - not selected via a GUI). this is the name shown as Short Name in `dotnet new` list of templates, and is the name to use command list to run this template |
@@ -37,7 +40,7 @@ You can find a sample of a complex `template.json` file here [Sample](https://gi
 |exclude |The set of globbing patterns indicating the content that was included by sources.include that should not be processed|`[ "**/[Bb]in/**", "**/[Oo]bj/**", ".template.config/**/*", "**/*.filelist", "**/*.user", "**/*.lock.json" ]`|
 |copyOnly |The set of globbing patterns indicating the content that was included by `include`, that hasn't been excluded by sources.exclude that should be placed in the user's directory without modification|`[ "**/node_modules/**/*" ]`|
 |rename|The set of explicit renames to perform. Each key is a path to a file in the source, each value is a path to the target location - only the values will be evaluated with the information the user supplies||
-|condition|A Boolean-evaluable condition to indicate if the sources configuration should be included or ignored. If the condition evaluates to true or is not provided, the sources config will be used for creating the template. If it evaluates to false, the sources config will be ignored||
+|condition|A Boolean-evaluable condition to indicate if the sources configuration should be included or ignored. If the condition evaluates to `true` or is not provided, the sources config will be used for creating the template. If it evaluates to `false`, the sources config will be ignored||
 |modifiers|A list of additional source information which gets added to the top-level source information, based on evaluation the corresponding source.modifiers.condition. Is defined as an array of [Modifier](#modifier-definition)||
 
 #### Modifier Definition
@@ -60,11 +63,11 @@ The symbols section defines variables and their values, the values may be the de
 |dataType |Indicates limitations on the valid values a symbol may be assigned. At this point, the only valid datatype is "choice", which also requires providing symbols.choices configuration for the symbol|`type=parameter`|
 |defaultValue|The value assigned to the symbol if no value for it is provided by the user or host|`type=parameter`|
 |binding|||
-|replaces|||
+|replaces|Text value that will be replaced||
 |description|Human readable text describing the meaning of the symbol. This has no effect on template generation||
-|isRequired||`type=parameter`|
-|choices||`type=choice`|
-|value ||`type=computed`|
+|isRequired|Indicates if the parameter is required or not.|Only used when `type` is set to `parameter`|
+|choices|List of available choices.|Only used when `type` is `choice`|
+|value |Value for replacement|`type=computed`|
 
 There are 3 places from which a symbol can acquire its value:
 
@@ -87,4 +90,5 @@ There are 3 places from which a symbol can acquire its value:
 |condition|If the condition evaluates to true, the corresponding path will be included in the output list. If false, the path is ignored. If no condition is provided for a path, the condition is defaulted to true.|
 
 ## Creation of Multiple Templates shown as one
- 
+
+#### TODO: Coming soon
