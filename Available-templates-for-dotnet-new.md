@@ -24,10 +24,10 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | Name     | Quick Install |
 |----------|:--------------|
 | [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i "WebAPI.FSharp.Template::*"` |
-| [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
 | [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::*"`|
 | [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Bable](http://fable.io) | `dotnet new -i "Fable.Template::*"` |
 | [Freya](https://freya.io) | `dotnet new --install "Freya.Template::*"` |
+| [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
 | [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6) | `dotnet new -i "MiniScaffold::*"` |
 | [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)| `dotnet new -i "BlackFox.DotnetNew.FSharpTemplates::*"`|
