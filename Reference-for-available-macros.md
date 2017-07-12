@@ -1,5 +1,5 @@
-Inside the `.template.config file`, you can define custom symbol, that will be used inside the template files: some of these symbols defines parameters that you can input from command line, others are result of logical expressions applied to symbols, and others are generated using **Macros**.     
-To use a Macro inside your .template.config you have to add the `"type": "generated"` to the symbol definition, and use the `"generator": ...` parameter to select the macro to use.    
+Inside the `.template.jon` file, you can define custom symbols that will be used inside the template files. Some of these symbols define parameters that you can input from command line, others are result of logical expressions applied to symbols, and others are generated using **Macros**.     
+To use a Macro inside your `template.json` you have to add the `"type": "generated"` to the symbol definition, and use the `"generator": ...` parameter to select the macro to use.    
 This is a sample of definition of a symbol with a macro, the `port` Macro, that generates a random number for an http port.    
 
 ```
@@ -22,7 +22,6 @@ This is a sample of a symbol that use the `now` Macro to replace a fixed year in
   }   
 },   
 ```
-
 
 There are several built in generators for computing parameter values. This page summarizes those.
 
@@ -50,10 +49,11 @@ There are several built in generators for computing parameter values. This page 
 This macro converts a value lowercase or uppercase according to the configuration.     
 
 ### Samples
-In this sample 4 symbols are defined:     
-`createdate` has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".  
-`ownername` is a parameter set via the host (cli command line of visual studio). It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".    
-`nameUpper` and `nameLower` are due symbols that generate the uppprCase and lowerCase version of `ownerName` that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
+
+In this sample four symbols are defined:     
+ - `createdate` - has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".
+ - `ownername` - is a parameter which can be set on the command line using `dotnet new` It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".
+ - `nameUpper` and `nameLower` are due symbols that generate the uppprCase and lowerCase version of `ownerName` that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
 
 ```
 "symbols":{
@@ -92,10 +92,10 @@ In this sample 4 symbols are defined:
 }
 ```
 
-### Related 
+### Related
+
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)     
 [`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/11-change-string-casing)
-
 
 ## Coalesce
 
@@ -110,10 +110,10 @@ In this sample 4 symbols are defined:
 Behaves like the C# `??` operator.      
 
 ### Samples
-In this sample 3 symbols are defined:    
-`MessageYear` is a parameter set via the host (cli command line of visual studio).     
-`ThisYear`: use the now generator to calculate the cuyrrent year.    
-`YearReplacer`: ensures that any occurrance of "1234" is replaced with the value give via the host otherwise with the current year value.     
+In this sample three symbols are defined:
+ - `MessageYear` is a parameter set via the host (cli command line of visual studio).   
+ - `ThisYear`: use the now generator to calculate the cuyrrent year.
+ - `YearReplacer`: ensures that any occurrance of "1234" is replaced with the value give via the host otherwise with the current year value.
  
 ```
 "symbols":{
@@ -140,14 +140,14 @@ In this sample 3 symbols are defined:
 }
 ```
 
-### Related     
-[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
+### Related
 
-Note: coalesce only works in `new3` currently.
+[`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CoalesceMacro.cs)
 
 ## Constant
 
 #### Parameters
+
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |value|string|constant value| 
@@ -155,6 +155,7 @@ Note: coalesce only works in `new3` currently.
 Enables to use constant value in configuration.
 
 ### Samples
+
 `myconstant` is a symbol that replaces "1234" with "5001"
 
 ```
@@ -170,14 +171,15 @@ Enables to use constant value in configuration.
 }
 ```
 
-### Related   
+### Related
+
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/ConstantMacro.cs)    
 [`Sample`](https://github.com/dotnet/dotnet-template-samples/tree/master/13-constant-value)
-
 
 ## Evaluate
 
 #### Parameters
+
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |value|string|expression to be evaluated| 
@@ -185,6 +187,7 @@ Enables to use constant value in configuration.
 There is another type of symbols, the **computed** type symbols: they enable you to define expressions that will be evaluated during the processing of the templating, evaluting parameters and other symbols.
 
 ### Samples
+
 In this sample IndividualAuth is true if the value of **auth**, another symbol defined in the template, is "IndividualB2C"
 
     "IndividualAuth": {
@@ -199,6 +202,7 @@ In this sample IndividualAuth is true if the value of **auth**, another symbol d
 ## Port
 
 #### Parameters
+
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |fallback|string|fallaback value| 
