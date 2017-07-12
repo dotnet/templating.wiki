@@ -7,7 +7,6 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates#dotnet-new) | `dotnet new -i "Boilerplate.Templates::*"`|
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
-| [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
 | [Mono Game](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | not on nuget.org |
@@ -25,6 +24,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | Name     | Quick Install |
 |----------|:--------------|
 | [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i "WebAPI.FSharp.Template::*"` |
+| [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
 | [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::*"`|
 | [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Bable](http://fable.io) | `dotnet new -i "Fable.Template::*"` |
