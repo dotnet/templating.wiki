@@ -5,6 +5,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 |----------|:--------------|
 | [ASP.NET Core SPA Templates](https://blogs.msdn.microsoft.com/webdev/2017/02/14/building-single-page-applications-on-asp-net-core-with-javascriptservices/) | `dotnet new -i "Microsoft.AspNetCore.SpaTemplates::*"` |
 | [ASP.NET MVC Boilerplate](https://github.com/ASP-NET-MVC-Boilerplate/Templates#dotnet-new) | `dotnet new -i "Boilerplate.Templates::*"`|
+| [AWS Lambda .NET Core Templates](https://github.com/aws/aws-lambda-dotnet/tree/master/Blueprints) | `dotnet new -i "Amazon.Lambda.Templates::*"`|
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
