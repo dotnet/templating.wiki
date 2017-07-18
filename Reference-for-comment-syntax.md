@@ -19,10 +19,11 @@ To add conditional, or dynamic, content you can add Template Enging expressions 
 #### File Extensions
 `.cs`, `.fs`,`.cpp`, `.h`, `.hpp`.
 
-In these file types the expressions could be added without any comment element. 
+In these file types you can use a preprocessor directive. 
    
 ### Samples
-In this sample according to the value of the `IndividualB2CAuth` and `OrganizationalAuth` the appropriate service is added.
+
+In this sample, according to the value of the `IndividualB2CAuth` and `OrganizationalAuth` the appropriate service is added.
  
 ```
 #if (IndividualB2CAuth)
@@ -33,8 +34,9 @@ In this sample according to the value of the `IndividualB2CAuth` and `Organizati
 
 ```
 
-#### C Sharp Sample
-In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+#### C# Sample
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new method, and its use inside the main function.
 
 ```
 namespace MyProject.Con
@@ -58,8 +60,9 @@ namespace MyProject.Con
 }
 ```
 
-#### C++ Sample 
-In this sample using the parameter symbol `addMethod` I include the definition of a new class and its use inside the main function.
+#### C++ Sample
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new class, and its use inside the main function.
 
 ```
 #include "stdafx.h"
@@ -97,8 +100,9 @@ int main()
 }
 ```
 
-#### F Sharp Sample
-In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+#### F# Sample
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new method, and its use inside the main function.
 
 ```
 open System
@@ -120,12 +124,14 @@ let main argv =
 ```
 
 #### File Extensions
+
 `.vb`, `.js`,`.ts`.
 
 With these file types the expressions must be preceded by a `//` comment . 
 
 #### Visual Basic Sample
-In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new method, and its use inside the main function.
 
 ```
 Module Module1
@@ -145,8 +151,9 @@ Module Module1
 End Module
 ```
 
-#### Javascript Sample
-In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the main function.
+#### JavaScript Sample
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new method, and its use inside the main function.
 
 ```
 (function () {
@@ -165,8 +172,9 @@ In this sample using the parameter symbol `addMethod` I include the definition o
 })();
 ```
 
-#### Typescript Sample
-In this sample using the parameter symbol `addMethod` I include the definition of a new method and its use inside the constructor.
+#### TypeScript Sample
+
+In this sample, using the parameter symbol `addMethod` we include the definition of a new method, and its use inside the constructor.
 
 ```
 class Student {
@@ -192,26 +200,32 @@ class Student {
 
 ## JSON Files
 
-the comment block starts with `//` or `////` to the end of the line. After this marker you can add the conditional expressions.
-the choice between `//` or `////` is very important because let you choose between different actions to be executed when the condition is met: in the first case the content in the expression is simply rendered into the output files as is, while in the second a different action can be excuted, by default uncommenting removing an eventual leading `//`.
+For .json files, the comment block starts with `//` or `////` to the end of the line. After this marker you can add the conditional expressions.
+The choice between `//` or `////` is very important because let you choose between different actions to be executed when the condition is met: in the first case the content in the expression is simply rendered into the output files as is, while in the second a different action can be excuted, by default uncommenting removing an eventual leading `//`.
 
 #### File Extensions
+
 `.json`, `.jsonld`, `.hjson`, `.json5`, `.geojson`, `.topojson`, `.bowerrc`, `.npmrc`, `.job`, `.postcssrc`, `.babelrc`, `.csslintrc`, `.eslintrc`, `.jade-lintrc`, `.pug-lintrc`, `.jshintrc`, `.stylelintrc`, `.yarnrc`.    
 
 ### Samples
-In this sample we see the difference between the two ways to define conditional expression.
-the inizial #if condition is preceded by `//` so, if param1 == true, rows below are copied as is.  
-second condition #elseif, is preceded by `////`, so if param1 == false and param2 == true, rows below will be copied after the leading `//` has been removed, risulting in
+
+In this sample, we see the difference between the two ways to define conditional expression.
+If the initial `#if` condition is preceded by `//` so, if param1 == true, rows below are copied as is.  
+second condition `#elseif`, is preceded by `////`, so if param1 == false and param2 == true, rows below will be copied after the leading `//` has been removed, risulting in
+
 ```
 //// comment related to the 'elseif' content
 //content for when param2 is true and param1 is false
 ```
+
 the latest condition, #else, is preceded by `////`, so the comments will removed, resulting in 
+
 ```
   comment related to the 'else' content
   content for when both param1 & param2 are false
 ```
-changing from `////#else` to `//#else` the result will be
+Changing from `////#else` to `//#else` the result will be
+
 ```
   // comment related to the 'else' content
   // content for when both param1 & param2 are false
@@ -230,14 +244,16 @@ changing from `////#else` to `//#else` the result will be
 //#endif
 ```
 
-
 ### Related
 
 ## XML Files
 
 #### File Extensions
+
 `.*htm`, `.*html`, `.jsp`, `.asp`, `.aspx`, `.nuspec`, `.xslt`, `.xsd`, `.vsixmanifest`, `.vsct`, `.storyboard`, `.axml`, `.plist`, `.xib`, `.strings`, `.xml`, `.xaml`.  
+
 #### Well known XML file names
+
 `app.config`, `web.config`, `web.\*.config`, `packages.config'
 
 the comment block starts with `<!--` and ends with `-->`. Inside this block you can add your conditional expressions.     
@@ -253,32 +269,31 @@ description of first sample here
 ```
  
 description of second sample here
+
 ```
 <!--#if (IndividualLocalAuth && UseLocalDB)
   <SomeXmlHere>true</SomeXmlHere>
 #endif -->
 ```
- 
-### Related
-links to samples and other related items can go here
-
 
 ## MSBuild Files
 
 #### File Extensions
+
 `.*proj`, `.proj.user`, `.msbuild`, `.targets`, `.props`
 
-Msbuild files in addition to the #if, #else, #elseif, #endif inside an xml type comment, a **Condition** expression could be added to an element.    
+MSBuild files, in addition to the `#if`, `#else`, `#elseif`, `#endif` inside an xml type comment, a **Condition** expression could be added to an element.    
     
 ### Samples
-In this sample one **<TargetFramework>** element will be added according to the value of the **TargetFrameworkOverride** symbol. This syntax is more clear and let you to use a single conditional expression to rule the inclusion of a whole block of content inside the template
+
+In this sample, one **<TargetFramework>** element will be added according to the value of the **TargetFrameworkOverride** symbol. This syntax is more clear and let you to use a single conditional expression to rule the inclusion of a whole block of content inside the template
 
 ```
 <TargetFramework Condition="'$(TargetFrameworkOverride)' == ''">netcoreapp2.0</TargetFramework>
 <TargetFramework Condition="'$(TargetFrameworkOverride)' != ''">TargetFrameworkOverride</TargetFramework>
 ```
 
-In this sample we can see that if the **TargetFrameworkOverride** symbol is defined all the package references are added to the project file.
+In this sample, we can see that if the **TargetFrameworkOverride** symbol is defined all the package references are added to the project file.
 
 ```
 <ItemGroup Condition="'$(TargetFrameworkOverride)' == ''">
@@ -299,20 +314,24 @@ In this sample we can see that if the **TargetFrameworkOverride** symbol is defi
 ```
 
 ### Related
+
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Company.WebApplication1.csproj)
 
 ## Linux Files
 
 #### File Extensions
+
 `.sh`
 
 #### Well known Linux file names
+
 `nginx.conf`, `robots.txt`
 
 Editing file types the expressions could be added without any comment element.
 
 ### Samples
-In this sample using the parameter useSSL add configuration for the 443 port inside nginx configuration
+
+In this sample, using the parameter `useSSL` add configuration for the 443 port inside nginx configuration
 
 ```
 http {
@@ -368,6 +387,7 @@ http {
 ## CSS Files
 
 #### File Extensions
+
 `.css`, `.css.min`
 
 the comment block starts with `/*` and ends with `*/`. Inside this block you can add your conditional expressions.
@@ -404,10 +424,11 @@ In this sample, according to the value of the `IndividualLocalAuth` symbol, a fe
 
 ## Command Files
 
-#### File Extensions
-`.bat`, `.cmd`
+The comment block starts with `rem ` to the end of line 
 
-the comment block starts with `rem ` to the end of line 
+#### File Extensions
+
+`.bat`, `.cmd`
 
 ### Samples
 
@@ -416,12 +437,14 @@ the comment block starts with `rem ` to the end of line
 ## Razor Views
 
 #### File Extensions
+
 `.cshtml`
 
 The comment block starts with `@*` and ends with `*@`. Inside this block you can add your conditional expressions
 
 ### Samples
-In this sample according to the value of the `IndividualLocalAuth` symbol, the using is added to an cshtml file.
+
+In this sample, according to the value of the `IndividualLocalAuth` symbol, the using is added to an cshtml file.
 
 ```
 @*#if (IndividualLocalAuth)
@@ -429,7 +452,7 @@ In this sample according to the value of the `IndividualLocalAuth` symbol, the u
 #endif*@
 ```
 
-In this sample according to the value of the `IndividualB2CAuth` symbol, the inject statement is added to an cshtml file.
+In this sample, according to the value of the `IndividualB2CAuth` symbol, the inject statement is added to an cshtml file.
 
 ```
 @*#if (IndividualB2CAuth)
@@ -455,6 +478,7 @@ The comment block starts with `-#` to the end of the line. Inside this block you
 ## Jsx Files
 
 #### File Extensions
+
 `.jsx `,`.tsx`
 
 The comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. 
@@ -465,7 +489,8 @@ The comment block starts with `{/*` and ends with `*/}`. Inside this block you c
 
 ## Other File Types
 
-the comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
+The comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
 
 #### File Extensions (among others)    
+
 `.ps1`
