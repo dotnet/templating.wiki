@@ -1,4 +1,4 @@
-Inside the `.template.jon` file, you can define custom symbols that will be used inside the template files. Some of these symbols define parameters that you can input from command line, others are result of logical expressions applied to symbols, and others are generated using **Macros**.     
+Inside the `template.jon` file, you can define custom symbols that will be used inside the template files. Some of these symbols define parameters that you can input from command line, others are result of logical expressions applied to symbols, and others are generated using **Macros**.     
 To use a Macro inside your `template.json` you have to add the `"type": "generated"` to the symbol definition, and use the `"generator": ...` parameter to select the macro to use.    
 This is a sample of definition of a symbol with a macro, the `port` Macro, that generates a random number for an http port.    
 
@@ -9,21 +9,20 @@ This is a sample of definition of a symbol with a macro, the `port` Macro, that 
 },   
 ```
 
-Most of the macros need to be configured via parameters that let you select the source of the data and select among the options available.
-This is a sample of a symbol that use the `now` Macro to replace a fixed year indication present in the source files with the current year.    
+Most of the macros need to be configured via parameters that let you select the source of the data and select among the options available. Below is a sample of a symbol that use the `now` Macro to replace a fixed year indication present in the source files with the current year.
 
 ```
-"copyrightYear": {    
-  "type": "generated",    
-  "generator": "now",    
-  "replaces": "1975",    
-  "parameters": {    
-    "format": "yyyy"   
-  }   
-},   
+"copyrightYear": {
+  "type": "generated",
+  "generator": "now",
+  "replaces": "1975",
+  "parameters": {
+    "format": "yyyy"
+  }
+},
 ```
 
-There are several built in generators for computing parameter values. This page summarizes those.
+There are several built in generators for computing parameter values. This table summarizes those.
 
 | Name     | Description   |
 |----------|---------------|
@@ -40,24 +39,24 @@ There are several built in generators for computing parameter values. This page 
 
 ## Casing
 
+This macro converts a value lowercase or uppercase according to the configuration.     
+
 #### Parameters
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |source|string|Source of the data| 
 |toLower|bool|Source value is lowercased if true, uppercase otherwise|
 
-This macro converts a value lowercase or uppercase according to the configuration.     
-
 ### Samples
 
 In this sample four symbols are defined:     
- - `createdate` - has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".
+ - `createddate` - has a constant value of 5001, and is applied to the template files, replacing every occurrance of "1234" with "5001".
  - `ownername` - is a parameter which can be set on the command line using `dotnet new` It has a default value of "John Doe", that will be used if the no value is received from the host. The value will be used to replace "John Smith (a)".
  - `nameUpper` and `nameLower` are due symbols that generate the uppprCase and lowerCase version of `ownerName` that are used to replace any instance of "John Smith (U)" and "John Smith (l)". 
 
 ```
 "symbols":{
-  "createdate": {
+  "createddate": {
     "type": "generated",
     "generator": "constant",
     "parameters": {
@@ -99,7 +98,10 @@ In this sample four symbols are defined:
 
 ## Coalesce
 
+Behaves like the C# `??` operator.
+
 #### Parameters
+
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |source|string|Source of the data| 
@@ -107,13 +109,13 @@ In this sample four symbols are defined:
 |defaultValue|string|fixed value if previous was not defined|
 |fallbackVariableName|string|alternate source of data|
 
-Behaves like the C# `??` operator.      
-
 ### Samples
+
 In this sample three symbols are defined:
- - `MessageYear` is a parameter set via the host (cli command line of visual studio).   
- - `ThisYear`: use the now generator to calculate the cuyrrent year.
- - `YearReplacer`: ensures that any occurrance of "1234" is replaced with the value give via the host otherwise with the current year value.
+ - `MessageYear` - is a parameter set by the user when calling `dotnet new`).   
+ - `ThisYear` - use the now generator to calculate the cuyrrent year.
+ - `YearReplacer` - ensures that any occurrance of "1234" is replaced. If `MessageYear` was passed in by the user that value will
+ be used. Otherwise `ThisYear` will be used.
  
 ```
 "symbols":{
@@ -152,7 +154,7 @@ In this sample three symbols are defined:
 |----------|------|---------------|
 |value|string|constant value| 
 
-Enables to use constant value in configuration.
+Enable using a constant value.
 
 ### Samples
 
@@ -178,13 +180,13 @@ Enables to use constant value in configuration.
 
 ## Evaluate
 
+There is another type of symbols, the **computed** type symbols: they enable you to define expressions that will be evaluated during the processing of the templating, evaluting parameters and other symbols.
+
 #### Parameters
 
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |value|string|expression to be evaluated| 
-
-There is another type of symbols, the **computed** type symbols: they enable you to define expressions that will be evaluated during the processing of the templating, evaluting parameters and other symbols.
 
 ### Samples
 
@@ -201,14 +203,14 @@ In this sample IndividualAuth is true if the value of **auth**, another symbol d
 
 ## Port
 
+Enables you to get the port number for an available port on the machine.   
+During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
+
 #### Parameters
 
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |fallback|string|fallaback value| 
-
-Enables you to get the port number for an available port on the machine.   
-During evaluation looks for a valid free port number trying to create a socket, and in case of problems, returns the value defined in the **fallback** parameter.
 
 ### Samples
 In this sample KestrelPortGenerated is a symbol that return the number of an available port or 5000.
@@ -229,12 +231,12 @@ In this sample KestrelPortGenerated is a symbol that return the number of an ava
 
 ## Guid
 
+Enables you to create a formatted guid for a replacement. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. 
+
 #### Parameters
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |format|string|Format Descriptor| 
-
-Enables you to create a formatted guid for a replacement. To configure the output format of the macro you can use the **format** parameter that accepts a value from **ndbpx** for lowercase output and **NDPBX** for uppercase output. 
 
 ### Samples
 This sample created different symbols showing the different formatting available for the generated guid.
@@ -295,20 +297,20 @@ This sample created different symbols showing the different formatting available
 
 ## Now
 
+Enables you to create a symbol from the current date/time. 
+
 #### Parameters 
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |format|string|DateTime.ToString format|
-|utc|bool|utc time if true, local time otherwise|
-
-Enables you to create a symbol from the current date/time.     
+|utc|bool|utc time if true, local time otherwise|    
 
 ### Samples
 In this sample a symbol is created showing the current data, and replacing any instance of "01/01/1999"    
 
 ```
 "symbols":{
-  "createdate": {
+  "createddate": {
     "type": "generated",
     "generator": "now",
     "parameters": {
@@ -326,13 +328,13 @@ In this sample a symbol is created showing the current data, and replacing any i
 
 ## Random
 
+Creates a random int in a specified range. 
+
 #### Parameters
 | Name     |Data Type| Description   |
 |----------|------|---------------|
 |low|integer|lower bound|
-|high|integer|upper bound|
-
-Creates a random int in a specified range.    
+|high|integer|upper bound|   
 
 ### Samples   
 This sample shows a symbol that generates a value from `0` to `10000` excluded, and replace any instance of `4321`
@@ -357,6 +359,8 @@ This sample shows a symbol that generates a value from `0` to `10000` excluded, 
 
 ## Regex
 
+Enables you to define a list of data manipulation steps according to regex expressions.     
+
 #### Parameters
 | Name     |Data Type| Description   |
 |----------|------|---------------|
@@ -370,8 +374,6 @@ parameters of the replacement step
 |regex|string|selection pattern|    
 |replacement|string|replacement formula|
 
-Enables you to define a list of data manipulation steps according to regex expressions.     
-
 ### Samples
 
 ### Related
@@ -379,6 +381,8 @@ Enables you to define a list of data manipulation steps according to regex expre
 [`RegEx.Replace Documentation`](https://msdn.microsoft.com/en-us/library/xwewhkd1(v=vs.110).aspx)     
 
 ## Switch
+
+Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match.    
 
 #### Parameters
 | Name     |Data Type| Description   |    
@@ -393,8 +397,6 @@ Parameters of a single case
 |----------|------|---------------|    
 |condition|string|condition to evaluate|
 |value|string|value to return if match|
-
-Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match.    
 
 ### Samples
 
