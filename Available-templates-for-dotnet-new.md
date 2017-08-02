@@ -17,6 +17,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [NUnit 3 Test Project Template](https://github.com/halex2005/dotnet-new-nunit) | `dotnet new -i "NUnit3.DotNetNew.Template::*"` |
 | [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate) - Boilerplated .NET Core console application that includes dependency injection, logging and configuration. | `dotnet new -i "Pioneer.Console.Boilerplate::*"` |
 | [PowerShell Core](https://github.com/tintoy/ps-core-module-template) | `dotnet new -i "FiftyProtons.Templates.PSCore::*"` |
+| [Prism Forms QuickStarts](https://github.com/dansiegel/Prism-Templates) - Empty &amp; QuickStart project Templates for Prism for Xamarin Forms. *Requires dotnet cli 2.0 pre3+* | `dotnet new -i "Prism.Forms.QuickstartTemplates::*"` |
 | [Raspberry Pi 3](https://github.com/jeremylindsayni/RaspberryPiTemplate) - C# template for .NET Core 2 IoT applications. | `dotnet new -i "RaspberryPi.Template::*"` |
 | [ServiceStack](https://github.com/NetCoreApps/templates) | `dotnet new -i "ServiceStack.Core.Templates::*"` |
 | [Template templates](https://github.com/tintoy/dotnet-template-templates) - Templates to create new project and item templates. Requires `new3`. | `dotnet new -i "FiftyProtons.Templates.DotNetNew::*"` |
