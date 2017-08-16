@@ -11,7 +11,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
 | [Mono Game](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
-| [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | not on nuget.org |
+| [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | `dotnet new -i "MSBuildExtensionTemplate::*"` |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
 | [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
 | [NUnit 3 Test Project Template](https://github.com/halex2005/dotnet-new-nunit) | `dotnet new -i "NUnit3.DotNetNew.Template::*"` |
