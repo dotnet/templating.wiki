@@ -1,4 +1,4 @@
-As part of the dotnet/templating local and CI build processes, various template creation tests are run to ensure that content is properly generated. These tests are mostly run on the templates included in this repo, but tests can be setup for 3rd-party templates as long as the templates can be installed using `dotnet new3 --install <template pack identifier>`. The framework used to configure these tests makes it easy to setup tests to do any of the following:
+As part of the dotnet/templating local and CI build processes, various template creation tests are run to ensure that content is properly generated. These tests are mostly run on the templates included in this repo, but tests can be setup for 3rd-party templates as long as the templates can be installed using `dotnet new --install <template pack identifier>`. The framework used to configure these tests makes it easy to setup tests to do any of the following:
 * Install a template pack
 * Instantiate an installed template with parameters specified
   * Check the created template output for:
