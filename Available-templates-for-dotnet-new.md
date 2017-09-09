@@ -32,6 +32,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::*"`|
 | [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Bable](http://fable.io) | `dotnet new -i "Fable.Template::*"` |
+| [Fable Library](https://github.com/TheAngryByrd/Fable.Template.Library) - F# Template for creating and publishing Fable libraries | `dotnet new -i "Fable.Template.Library::*"` |
 | [Freya](https://freya.io) | `dotnet new --install "Freya.Template::*"` |
 | [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
 | [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6) | `dotnet new -i "MiniScaffold::*"` |
