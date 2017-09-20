@@ -8,6 +8,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [ASP.NET Core Boilerplate](https://github.com/ASP-NET-Core-Boilerplate/Templates#dotnet-new) | `dotnet new -i "Boilerplate.Templates::*"`|
 | [Auth0 Templates](https://github.com/auth0-community/auth0-dotnet-templates) | `dotnet new -i "Auth0.Templates::*"` |
 | [AWS Lambda .NET Core Templates](https://github.com/aws/aws-lambda-dotnet/tree/master/Blueprints) | `dotnet new -i "Amazon.Lambda.Templates::*"`|
+| [Botwin](https://github.com/jchannon/Botwin) | `dotnet new -i "BotwinTemplate::*"`|`
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [cloudscribe](https://www.cloudscribe.com/docs/introduction) | `dotnet new -i "cloudscribe.templates::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
