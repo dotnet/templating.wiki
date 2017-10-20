@@ -40,9 +40,10 @@ Used to restore NuGet packages after project create.
 Used to run a script after create.
 
  - **Action ID** : `3A7C4B45-1F5D-4A30-959A-51B88E82B5D2`
- - **Configuration** : There are two required properties that must be specified 
+ - **Configuration** : There are three required properties that must be specified 
    - `executable` (string): The executable to launch
    - `args` (string): The arguments to pass to the executable
+   - `manualInstructions` (array): a list of instructions to display if the action cannot be performed
  - **Supported in**:
    - `dotnet new3`
    - `dotnet new` (2.0.0 or higher)
@@ -58,6 +59,9 @@ The working directory for the launched executable is set to the root of the outp
       "executable": "setup.cmd",
       "args": ""
     },
+    "manualInstructions": [{ 
+       "text": "Run 'setup.cmd'" 
+       }],
     "continueOnError": "false",
     "description ": "setups the project by calling setup.cmd"
   }]
