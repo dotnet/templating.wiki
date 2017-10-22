@@ -41,3 +41,4 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6) | `dotnet new -i "MiniScaffold::*"` |
 | [NancyFx](https://github.com/MNie/NancyFxCore)| `dotnet new -i "NancyFx.Core.Template::*"`|
 | [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)| `dotnet new -i "BlackFox.DotnetNew.FSharpTemplates::*"`|
+| [SAFE Template](https://safe-stack.github.io/)| `dotnet new -i "SAFE.Template::*"`|
