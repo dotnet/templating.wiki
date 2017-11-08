@@ -28,6 +28,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [ServiceStack](https://github.com/NetCoreApps/templates) | `dotnet new -i "ServiceStack.Core.Templates::*"` |
 | [Template templates](https://github.com/tintoy/dotnet-template-templates) - Templates to create new project and item templates. Requires `new3`. | `dotnet new -i "FiftyProtons.Templates.DotNetNew::*"` |
 | [Zahasoft](https://github.com/zahasoft/skele) | `dotnet new -i "Zahasoft.Skele::*"` |
+| [ASP.NET Core Web API (extended)](https://github.com/popov1024/httapi-template-sharp) | `dotnet new -i "Popov1024.HttApi.Template.CSharp::*"` |
 
 # F# Templates
 
