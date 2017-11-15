@@ -15,7 +15,8 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [GtkSharp](https://github.com/cra0zy/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
 | [IdentityServer4.Templates](https://github.com/IdentityServer/IdentityServer4.Templates) | `dotnet new -i "identityserver4.templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
-| [Mono Game](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
+| [MonoGame (.NET Core)](https://github.com/cra0zy/MonoGame/tree/core) | `dotnet new -i "MonoGame.Template.CSharp"` |
+| [MonoGame (.NET Framework)](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | `dotnet new -i "MSBuildExtensionTemplate::*"` |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
 | [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
