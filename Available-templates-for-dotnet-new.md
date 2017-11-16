@@ -12,6 +12,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [cloudscribe](https://www.cloudscribe.com/docs/introduction) | `dotnet new -i "cloudscribe.templates::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
+| [Geco](https://github.com/iQuarc/Geco) | `dotnet new -i "iQuarc.Geco.CSharp::*"` |
 | [GtkSharp](https://github.com/cra0zy/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
 | [IdentityServer4.Templates](https://github.com/IdentityServer/IdentityServer4.Templates) | `dotnet new -i "identityserver4.templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
