@@ -116,7 +116,9 @@ Unix / OS X only (runs the Unix `chmod` command).
  - **Action ID** : `CB9A6CF3-4F5C-4860-B9D2-03A574959774`
  - **Configuration** :
     - `args`: The permissions to set (see examples). Usually this will contain a glob like `{ "+x": "*.sh" }` or a list of filenames like `{ "+x": ["script1", "script2"] }`
- - **Supported in**: TBD (Was added in https://github.com/dotnet/templating/pull/1042)
+ - **Supported in**:
+   - `dotnet new3`
+   - `dotnet new` (2.0.0 or higher)
 
 ### Example
 
