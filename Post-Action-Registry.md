@@ -8,6 +8,7 @@
 | [Open a file in the web browser](#open-a-file-in-the-web-browser) | `FEA7469E-E2E7-4431-B86B-27EBC1744883` |
 | [Add a reference to a project file](#add-a-reference-to-a-project-file) | `B17581D1-C5C9-4489-8F0A-004BE667B814` |
 | [Add projects to a solution file](#add-projects-to-a-solution-file) | `D396686C-DE0E-4DE6-906D-291CD29FC5DE` |
+| [Change file permissions (Unix/OS X)](#change-file-permissions) | `CB9A6CF3-4F5C-4860-B9D2-03A574959774` |
 
 
 # Restore NuGet packages
@@ -108,3 +109,41 @@ Opens a file in the users default browser.
    - `dotnet new` (2.0.0 or higher)
    - `Visual Studio 2017.3 Preview 1` (ignored)
 
+# Change file permissions
+
+Unix / OS X only (runs the Unix `chmod` command).
+
+ - **Action ID** : `CB9A6CF3-4F5C-4860-B9D2-03A574959774`
+ - **Configuration** :
+    - `args`: The permissions to set (see examples). Usually this will contain a glob like `{ "+x": "*.sh" }` or a list of filenames like `{ "+x": ["script1", "script2"] }`
+ - **Supported in**: TBD (Was added in https://github.com/dotnet/templating/pull/1042)
+
+### Example
+
+```json
+"postActions": [{
+    "condition": "(OS != \"windows\")",
+    "description": "Make scripts executable",
+    "manualInstructions": [ ],
+    "actionId": "cb9a6cf3-4f5c-4860-b9d2-03a574959774",
+    "args": {
+        "+x": "*.sh"
+    },
+    "continueOnError": true
+}]
+```
+
+or
+
+```json
+"postActions": [{
+    "condition": "(OS != \"windows\")",
+    "description": "Make scripts executable",
+    "manualInstructions": [ ],
+    "actionId": "cb9a6cf3-4f5c-4860-b9d2-03a574959774",
+    "args": {
+        "+x": "*.sh"
+    },
+    "continueOnError": true
+}]
+```
