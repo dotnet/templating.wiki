@@ -144,7 +144,10 @@ or
     "manualInstructions": [ ],
     "actionId": "cb9a6cf3-4f5c-4860-b9d2-03a574959774",
     "args": {
-        "+x": "*.sh"
+        "+x": [
+            "*.sh",
+            "somethingelse"
+        ]
     },
     "continueOnError": true
 }]
