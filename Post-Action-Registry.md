@@ -124,7 +124,7 @@ Unix / OS X only (runs the Unix `chmod` command).
 
 ```json
 "postActions": [{
-    "condition": "(OS != \"windows\")",
+    "condition": "(OS != \"Windows_NT\")",
     "description": "Make scripts executable",
     "manualInstructions": [ { "text": "Run 'chmod +x *.sh'" }  ],
     "actionId": "cb9a6cf3-4f5c-4860-b9d2-03a574959774",
@@ -139,7 +139,7 @@ or
 
 ```json
 "postActions": [{
-    "condition": "(OS != \"windows\")",
+    "condition": "(OS != \"Windows_NT\")",
     "description": "Make scripts executable",
     "manualInstructions": [ { "text": "Run 'chmod +x *.sh somethingelse'" }  ],
     "actionId": "cb9a6cf3-4f5c-4860-b9d2-03a574959774",
