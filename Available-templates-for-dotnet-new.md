@@ -13,7 +13,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [cloudscribe](https://www.cloudscribe.com/docs/introduction) | `dotnet new -i "cloudscribe.templates::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
 | [Geco](https://github.com/iQuarc/Geco) | `dotnet new -i "iQuarc.Geco.CSharp::*"` |
-| [GtkSharp](https://github.com/cra0zy/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
+| [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
 | [IdentityServer4.Templates](https://github.com/IdentityServer/IdentityServer4.Templates) | `dotnet new -i "identityserver4.templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
 | [MonoGame (.NET Core)](https://github.com/cra0zy/MonoGame/tree/core) | `dotnet new -i "MonoGame.Template.CSharp"` |
@@ -43,7 +43,14 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Fable Library](https://github.com/TheAngryByrd/Fable.Template.Library) - F# Template for creating and publishing Fable libraries | `dotnet new -i "Fable.Template.Library::*"` |
 | [Freya](https://freya.io) | `dotnet new --install "Freya.Template::*"` |
 | [Giraffe Template](https://github.com/dustinmoris/Giraffe/tree/master/template) | `dotnet new -i "giraffe-template::*"` |
+| [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.FSharp"` |
 | [MiniScaffold](https://github.com/TheAngryByrd/MiniScaffold) - F# Template for creating and publishing libraries targeting .NET Full (net45) and Core (netstandard1.6) | `dotnet new -i "MiniScaffold::*"` |
 | [NancyFx](https://github.com/MNie/NancyFxCore)| `dotnet new -i "NancyFx.Core.Template::*"`|
 | [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)| `dotnet new -i "BlackFox.DotnetNew.FSharpTemplates::*"`|
 | [SAFE Template](https://safe-stack.github.io/)| `dotnet new -i "SAFE.Template::*"`|
+
+# VBNet Templates
+
+| Name     | Quick Install |
+|----------|:--------------|
+| [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.VBNet"` |
