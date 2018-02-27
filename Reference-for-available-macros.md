@@ -387,7 +387,7 @@ Enables you to define a set of conditions to be evaluted, and the value to retur
 #### Parameters
 | Name     |Data Type| Description   |    
 |----------|------|---------------|    
-|cases|array|choiches to evaluate|
+|cases|array|choices to evaluate|
 |datatype|string| optional datatype, if not boolean|
 |evaluator|string|expression evaluation engine, if not C++|
 
