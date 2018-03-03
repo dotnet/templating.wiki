@@ -12,6 +12,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [cloudscribe](https://www.cloudscribe.com/docs/introduction) | `dotnet new -i "cloudscribe.templates::*"` |
 | [DotVVM](https://github.com/riganti/dotvvm) | `dotnet new -i "DotVVM.Templates::*"` |
+| [Eto.Forms](https://github.com/picoe/Eto) | `dotnet new -i "Eto.Forms.Templates::*"` |
 | [Geco](https://github.com/iQuarc/Geco) | `dotnet new -i "iQuarc.Geco.CSharp::*"` |
 | [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
 | [IdentityServer4.Templates](https://github.com/IdentityServer/IdentityServer4.Templates) | `dotnet new -i "identityserver4.templates::*"` |
@@ -37,6 +38,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | Name     | Quick Install |
 |----------|:--------------|
 | [ASP.NET Core WebAPI F# Template](https://github.com/MNie/FSharpNetCoreWebApiTemplate) | `dotnet new -i "WebAPI.FSharp.Template::*"` |
+| [Eto.Forms](https://github.com/picoe/Eto) | `dotnet new -i "Eto.Forms.Templates::*"` |
 | [Expecto Template](https://github.com/MNie/Expecto.Template) | `dotnet new -i "Expecto.Template::*"`|
 | [Fable-elmish](https://github.com/fable-compiler/fable-elmish) | `dotnet new -i "Fable.Template.Elmish.React::*"` |
 | [Fable, F# \|> Babel](http://fable.io) | `dotnet new -i "Fable.Template::*"` |
