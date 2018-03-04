@@ -20,6 +20,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [MonoGame (.NET Core)](https://github.com/cra0zy/MonoGame/tree/core) | `dotnet new -i "MonoGame.Template.CSharp"` |
 | [MonoGame (.NET Framework)](https://github.com/kiootic/MonoGame-core-template) | `dotnet new -i "MonoGame.Template.NETCore::*"` |
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | `dotnet new -i "MSBuildExtensionTemplate::*"` |
+| [MvxScaffolding Templates](https://github.com/Plac3hold3r/MvxScaffolding) - MvvmCross Xamarin native and Xamarin Forms templates. | `dotnet new -i "MvxScaffolding.Templates::*"` |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
 | [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
 | [NUnit 3 Test Project Template](https://github.com/nunit/dotnet-new-nunit) | `dotnet new -i "NUnit3.DotNetNew.Template::*"` |
