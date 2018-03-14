@@ -1,4 +1,4 @@
-To search for available templates go to http://dotnetnew.azurewebsites.net. 
+To search for available templates go to https://dotnetnew.azurewebsites.net. 
 
 Here is a list (alpha sorted) of templates which are available for use with `dotnet new`
 
