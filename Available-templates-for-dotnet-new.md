@@ -1,1 +1,0 @@
-Sorry, I don't know how this happened. I deleted a dotnetcore wiki page and I think I shouldn't have this permission. I'm just wondering why my account has a "Delete" button. I'm very sorry for this. I Cannot restore this page, please help restore it.
