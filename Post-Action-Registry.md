@@ -92,6 +92,8 @@ Opens a file in the users default browser.
    - `reference` (string): The package ID or relative path of the project to add the reference to
    - `projectFileExtensions` (string) (optional): A semicolon delimited list of literal file extensions 
       to use when searching for the project to add the reference to
+   - `version` (string) (optional) (package referenceType only): The version of the package to install
+   - `forceUpdate` (string) (optional) (package referenceType only) (VS 15.7 Preview 4+ only): Prior to Preview 4, the post action would always overwrite any already installed version of the package. In Preview 4+, this does not happen unless forceUpdate is set to true and the version being installed is newer then installed package.
  - **Supported in**:
    - `dotnet new3` ("framework" is not supported)
    - `dotnet new` (2.0.0 or higher - "framework" is not supported)
