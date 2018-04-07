@@ -25,7 +25,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [NSpec Templates](https://github.com/nspec/DotNetNewNSpec) | `dotnet new -i "dotnet-new-nspec::*"` |
 | [NUnit 3 Test Project Template](https://github.com/nunit/dotnet-new-nunit) | `dotnet new -i "NUnit3.DotNetNew.Template::*"` |
 | [Paulovich.Caju](https://github.com/ivanpaulovich/caju) - .NET Backends with Event Sourcing, Hexagonal or Clean Architectures styles made easy | `dotnet new -i "Paulovich.Caju::0.2.84"` |
-| [Particular Templates](https://docs.particular.net/nservicebus/dotnet-templates) - Templates targeting NServiceBus and other tools and libraries from [Particular Software](https://particular.net/) | `dotnet new -i ParticularTemplates::*"` |
+| [Particular Templates](https://docs.particular.net/nservicebus/dotnet-templates) - Templates targeting NServiceBus and other tools and libraries from [Particular Software](https://particular.net/) | `dotnet new -i "ParticularTemplates::*"` |
 | [Pioneer Console Boilerplate](https://github.com/PioneerCode/pioneer-console-boilerplate) - Boilerplated .NET Core console application that includes dependency injection, logging and configuration. | `dotnet new -i "Pioneer.Console.Boilerplate::*"` |
 | [PowerShell Core](https://github.com/tintoy/ps-core-module-template) | `dotnet new -i "FiftyProtons.Templates.PSCore::*"` |
 | [Prism Forms QuickStarts](https://github.com/dansiegel/Prism-Templates) - Empty &amp; QuickStart project Templates for Prism for Xamarin Forms. *Requires dotnet cli 2.0 pre3+* | `dotnet new -i "Prism.Forms.QuickstartTemplates::*"` |
