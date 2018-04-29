@@ -2,6 +2,9 @@ To search for available templates go to https://dotnetnew.azurewebsites.net.
 
 Here is a list (alpha sorted) of templates which are available for use with `dotnet new`
 
+# C# Templates
+
+
 | Name     | Quick Install |
 |----------|:--------------|
 | [ASP.NET Core SPA Templates](https://blogs.msdn.microsoft.com/webdev/2017/02/14/building-single-page-applications-on-asp-net-core-with-javascriptservices/) | `dotnet new -i "Microsoft.AspNetCore.SpaTemplates::*"` |
