@@ -294,7 +294,7 @@ A default shorthand for selecting the template (applies to environments where th
 The name in the source tree to replace with the name the user specifies
 
 ### placeholderFilename (optional)
-A filename that will be completely ignored expect to indicate that its containing directory should be copied. This allows creation of empty directory in the created template, by having a corresponding source directory containing just the placeholder file. Completely empty directories are ignored.
+A filename that will be completely ignored except to indicate that its containing directory should be copied. This allows creation of empty directory in the created template, by having a corresponding source directory containing just the placeholder file. Completely empty directories are ignored.
 * If not specified, a default value of `"-.-"` is used.
 
 ### primaryOutputs (optional)
