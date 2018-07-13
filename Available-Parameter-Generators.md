@@ -213,11 +213,60 @@ Implementation class: [`RandomMacro`](https://github.com/dotnet/templating/blob/
 
 ## Regex
 
+Performs a replacement with a regular expression
+
 Implementation class: [`RegexMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/RegexMacro.cs)
 
+```
+"symbols": {
+  "regexExample": {
+    "type": "generated",
+    "generator": "regex",
+    "dataType": "string",
+    "replaces": "A different message",  //The value to replace in the output
+    "parameters": {
+      "source": "message",              //The name of the symbol whose value should be operated on
+      "steps": [
+        {
+          "regex": "^test",             //The regular expression whose matches will be replaced with '[Replaced]`
+          "replacement": "[Replaced]"   //The value to replace matches of the expression '^test' with
+        },
+        {
+          "regex": "test$",
+          "replacement": "[/Replaced]"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Switch
 
+Selects a value based on conditions - if no condition evaluates to true, the value of the symbol is set to empty string
+
 Implementation class: [`SwitchMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
 
-
+```
+"symbols": {
+  "regexExample": {
+    "type": "generated",
+    "generator": "switch",
+    "dataType": "string",
+    "replaces": "Some text",                          //The value to replace in the output
+    "parameters": {
+      "evaluator": "C++",                             //The name of the evaluator that handles the syntax in the conditions below (C++ is the default)
+      "cases": [
+        {
+          "condition": "(symbol1 == 'hello world')",  //The condition to evaluate, if true, the associate value is used
+          "value": "First case"                       //The value to use for this symbol if the condition evaluates to true
+        },
+        {
+          "condition": "(symbol2 == 'hi there')",     //The condition to evaluate, if true, the associate value is used
+          "value": "Second case"                      //The value to use for this symbol if the condition evaluates to true
+        }
+      ]
+    }
+  }
+}
+```
