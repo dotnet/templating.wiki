@@ -14,6 +14,7 @@ There are several built in generators for computing parameter values. This page 
 | [switch](#switch) | Behaves like a C# `switch` statement. |
 
 ## Casing
+Changes a symbol (like a parameter, generated value, etc) to all upper-case or all lower-case.  It does not affect spaces (i.e. does not do any sort of Camel Casing).
 
 Implementation class: [`CaseChangeMacro`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/CaseChangeMacro.cs)
 
