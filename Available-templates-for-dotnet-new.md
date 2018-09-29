@@ -57,6 +57,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [vbfox's F# Templates](https://github.com/vbfox/FSharpTemplates)| `dotnet new -i "BlackFox.DotnetNew.FSharpTemplates::*"`|
 | [WebSharper](https://github.com/dotnet-websharper/core)| `dotnet new -i "WebSharper.Templates::*"`
 | [SAFE Template](https://safe-stack.github.io/)| `dotnet new -i "SAFE.Template::*"`|
+| [F# TypeProvider Template](https://github.com/fsprojects/FSharp.TypeProviders.SDK#the-f-type-provider-sdk)| `dotnet new -i FSharp.TypeProviders.Templates`|
 
 # VBNet Templates
 
