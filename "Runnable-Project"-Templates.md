@@ -381,8 +381,10 @@ The value assigned to the symbol if no value for it is provided by the user or h
 ### symbols.binding (optional)
 
 ### symbols.replaces (optional)
+The replaces element defines the text which will be replaced.
 
 ### symbols.fileRename (optional)
+The fileRename element defines the filenames which will be replaced
 
 ### symbols.description (optional)
 Human readable text describing the meaning of the symbol. This has no effect on template generation.
