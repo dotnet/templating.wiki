@@ -382,6 +382,8 @@ The value assigned to the symbol if no value for it is provided by the user or h
 
 ### symbols.replaces (optional)
 
+### symbols.fileRename (optional)
+
 ### symbols.description (optional)
 Human readable text describing the meaning of the symbol. This has no effect on template generation.
 
