@@ -63,7 +63,7 @@ The working directory for the launched executable is set to the root of the outp
     "manualInstructions": [{ 
        "text": "Run 'setup.cmd'" 
        }],
-    "continueOnError": "false",
+    "continueOnError": false,
     "description ": "setups the project by calling setup.cmd"
   }]
 ```
