@@ -382,7 +382,7 @@ parameters of the replacement step
 
 ## Switch
 
-Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match.    
+Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match. The first condition to evaluate to true is the one that is used.  
 
 #### Parameters
 | Name     |Data Type| Description   |    
@@ -400,30 +400,37 @@ Parameters of a single case
 
 ### Samples
 
+This sample shows how to change what a value gets replaced with depending on the evaluation of conditions against user input
+
+```
+"symbols": {
+  "test": {
+    "type": "parameter",
+    "datatype": "string"
+  },
+  "example": {
+    "type": "generated",
+    "generator": "switch",
+    "replaces": "abc",
+    "parameters": {
+      "evaluator": "C++",
+      "datatype": "string",
+      "cases": [
+        {
+          "condition": "(test == '123')",
+          "value": "456"
+        },
+        {
+          "condition": "(test == '789')",
+          "value": "012"
+        }
+      ]
+    }
+  }
+}
+```
+
+In this case, if the user supplies the value 123 as the value of the parameter `test`, `abc` in the content will be replaced with `456`, if the user supplies `789`, `abc` is replaced with `012` instead
+
 ### Related
 [`Implementation class`](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview2/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/SwitchMacro.cs)
-
-computed, parameters and generated symbols can be chained together to form a handle more complex scenario: this is the sample showing how to configure the Kestrel Port inside a template:
-
-    "KestrelPort": {
-      "type": "parameter",
-      "datatype": "integer",
-      "description": "Port number to use to configure Kestrel in launchSettings.json."
-    },
-    "KestrelPortGenerated": {
-      "type": "generated",
-      "generator": "port"
-    },
-    "KestrelPortReplacer": {
-      "type": "generated",
-      "generator": "coalesce",
-      "parameters": {
-        "sourceVariableName": "KestrelPort",
-        "fallbackVariableName": "KestrelPortGenerated"
-      },
-      "replaces": "5000"
-    },
-
-The first symbol defines a parameter that lets the user to input a specific value through the host (dotnet cli or visual studio), the second symbol defines a port generator returning a valid port number.  
-The last symbol uses the coalesce macro to evalutate both the sources and return a value that will be applied to the template files: first looks if a parameter has been received from the host, and in case this value is used, otherwise the value returned from the port generator is applied. 
-To apply this result to the files a replace pattern must be defined, through the **replaces** parameter. Every match of the value 5000 is replaced with the value of the KestrelPortReplacer symbol.
