@@ -382,7 +382,7 @@ parameters of the replacement step
 
 ## Switch
 
-Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match. The first condition to evaluate to true is the one that is used.  
+Enables you to define a set of conditions to be evaluted, and the value to return if this conditions is match. The first condition to evaluate to true is the one that is used. To include a default case, add a condition that always evaluates to true as the last entry in `cases`.
 
 #### Parameters
 | Name     |Data Type| Description   |    
