@@ -11,3 +11,4 @@
 - [Available Parameter Generators](https://github.com/dotnet/templating/wiki/Available-Parameter-Generators)
 - ["Runnable Project" templates in depth](https://github.com/dotnet/templating/wiki/%22Runnable-Project%22-Templates)
 - [Testing your templates](https://github.com/dotnet/templating/wiki/Testing-your-templates)
+- [Choosing a good sourceName](https://github.com/dotnet/templating/wiki/Naming-and-default-value-forms)
