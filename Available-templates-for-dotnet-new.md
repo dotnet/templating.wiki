@@ -40,6 +40,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [Zahasoft Templates](https://github.com/zahasoft/skele) | `dotnet new -i "Zahasoft.Skele::*"` |
 | [ASP.NET Core Web API (extended)](https://github.com/popov1024/httpapi-template-sharp) | `dotnet new -i "Popov1024.HttpApi.Template.CSharp::*"` |
 | [HoNoSoFt.DotNet.Web.Spa.ProjectTemplates (VueJs + Picnic CSS)](https://github.com/Nordes/HoNoSoFt.DotNet.Web.Spa.ProjectTemplates) | `dotnet new -i "HoNoSoFt.DotNet.Web.Spa.ProjectTemplates::*"` |
+| [xUnit Test Template](https://github.com/gatewayprogrammingschool/xUnit.Template) - Adds a xUnit test file to an existing test project. | `dotnet new -i GatewayProgrammingSchool.xUnit.CSharp`|
 
 # F# Templates
 
@@ -60,6 +61,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [WebSharper](https://github.com/dotnet-websharper/core)| `dotnet new -i "WebSharper.Templates::*"`
 | [SAFE Template](https://safe-stack.github.io/)| `dotnet new -i "SAFE.Template::*"`|
 | [F# TypeProvider Template](https://github.com/fsprojects/FSharp.TypeProviders.SDK#the-f-type-provider-sdk)| `dotnet new -i FSharp.TypeProviders.Templates`|
+
 
 # VBNet Templates
 
