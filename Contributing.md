@@ -20,10 +20,10 @@ To contribute, please fork the repo and develop in a feature branch off the curr
 ## Building ##
 
 ### For Windows ###
-1. Run `setup.cmd`
+1. Run `build.cmd`
 
 ### For non-Windows ###
-1. Run `setup.sh`
+1. Run `build.sh`
 
 ### Changing build configurations ###
 To build in `DEBUG` mode - set the environment variable `DN3B` to `DEBUG`
