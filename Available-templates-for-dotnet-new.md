@@ -69,3 +69,4 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | Name     | Quick Install |
 |----------|:--------------|
 | [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.VBNet"` |
+| [Azure Functions](https://github.com/InteXX/Templates) | `dotnet new -i "Intexx.Templates"` |
