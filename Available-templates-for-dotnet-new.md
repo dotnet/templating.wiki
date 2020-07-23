@@ -63,7 +63,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [SAFE Template](https://safe-stack.github.io/)| `dotnet new -i "SAFE.Template::*"`|
 | [F# TypeProvider Template](https://github.com/fsprojects/FSharp.TypeProviders.SDK#the-f-type-provider-sdk)| `dotnet new -i FSharp.TypeProviders.Templates`|
 | [Fabulous for Xamarin.Forms](https://github.com/fsprojects/Fabulous/tree/master/Fabulous.XamarinForms)| `dotnet new -i Fabulous.XamarinForms.Templates`|
-
+| [Bolero: F# in WebAssembly](https://fsbolero.io/)| `dotnet new -i Bolero.Templates`|
 
 # VBNet Templates
 
