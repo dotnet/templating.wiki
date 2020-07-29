@@ -1,6 +1,6 @@
 # Environments using Template Engine
-- dotnet new
-- Visual Studio
+- `dotnet new`
+- Visual Studio 2019
 - Visual Studio for Mac
 
 # Community templates
