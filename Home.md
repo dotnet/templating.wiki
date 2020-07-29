@@ -1,5 +1,7 @@
 # Environments using Template Engine
 - dotnet new
+- Visual Studio
+- Visual Studio for Mac
 
 # Community templates
 - See [available templates for dotnet new](https://github.com/dotnet/templating/wiki/Available-templates-for-dotnet-new)
