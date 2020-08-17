@@ -9,7 +9,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [ASP.NET Core SPA Templates](https://blogs.msdn.microsoft.com/webdev/2017/02/14/building-single-page-applications-on-asp-net-core-with-javascriptservices/) | `dotnet new -i "Microsoft.AspNetCore.SpaTemplates::*"` |
 | [Auth0 Templates](https://github.com/auth0-community/auth0-dotnet-templates) | `dotnet new -i "Auth0.Templates::*"` |
 | [AWS Lambda .NET Core Templates](https://github.com/aws/aws-lambda-dotnet/tree/master/Blueprints) | `dotnet new -i "Amazon.Lambda.Templates::*"`|
-| [Blazor](http://blazor.net) - Full stack web development with C# and WebAssembly | `dotnet new -i Microsoft.AspNetCore.Blazor.Templates::3.0.0-*`|
+| [Blazor](http://blazor.net) - Full stack web development with C# and WebAssembly | `dotnet new -i "Microsoft.AspNetCore.Blazor.Templates::3.0.0-*"`|
 | [Cake.Frosting](https://github.com/cake-build/frosting) | `dotnet new -i "Cake.Frosting.Template::*"` |
 | [Carter](https://github.com/CarterCommunity/Carter) - Carter is a library that allows Nancy-esque routing for use with ASP.Net Core. | `dotnet new -i "CarterTemplate::*"`|
 | [cloudscribe](https://www.cloudscribe.com/docs/introduction) | `dotnet new -i "cloudscribe.templates::*"` |
@@ -39,9 +39,9 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [ASP.NET Core Web API (extended)](https://github.com/popov1024/httpapi-template-sharp) | `dotnet new -i "Popov1024.HttpApi.Template.CSharp::*"` |
 | [HoNoSoFt.DotNet.Web.Spa.ProjectTemplates (VueJs + Picnic CSS)](https://github.com/Nordes/HoNoSoFt.DotNet.Web.Spa.ProjectTemplates) | `dotnet new -i "HoNoSoFt.DotNet.Web.Spa.ProjectTemplates::*"` |
 | [xUnit Test Template](https://github.com/gatewayprogrammingschool/xUnit.Template) - Adds a xUnit test file to an existing test project. | `dotnet new -i GatewayProgrammingSchool.xUnit.CSharp`|
-[RocketMod Plugin Templates](https://github.com/RocketMod/Rocket.Templates) RocketMod is a plugin framework for .NET based games. This template allows to quickly get started with a new RocketMod Plugin.| dotnet new -i "Rocket.Templates::*" |
-| [EISK Web Api](https://github.com/eisk/eisk.webapi) - ASP.NET Core templates with simple use cases to build scalable web api with architectural best practices (DDD, Onion Architecture etc). | dotnet new -i "eisk.webapi::*" |
-|[OpenMod Plugin Templates](https://github.com/openmod/openmod/tree/master/templates) - OpenMod is .NET plugin framework. These templates allow user to quickly get started with a new OpenMod Plugin.| dotnet new -i "OpenMod.Templates::*"|
+[RocketMod Plugin Templates](https://github.com/RocketMod/Rocket.Templates) RocketMod is a plugin framework for .NET based games. This template allows to quickly get started with a new RocketMod Plugin.| `dotnet new -i "Rocket.Templates::*"` |
+| [EISK Web Api](https://github.com/eisk/eisk.webapi) - ASP.NET Core templates with simple use cases to build scalable web api with architectural best practices (DDD, Onion Architecture etc). | `dotnet new -i "eisk.webapi::*"` |
+|[OpenMod Plugin Templates](https://github.com/openmod/openmod/tree/master/templates) - OpenMod is .NET plugin framework. These templates allow user to quickly get started with a new OpenMod Plugin.| `dotnet new -i "OpenMod.Templates::*"` |
 
 # F# Templates
 
