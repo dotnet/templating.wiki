@@ -20,7 +20,7 @@ Here is a list (alpha sorted) of templates which are available for use with `dot
 | [GtkSharp](https://github.com/GtkSharp/GtkSharp) | `dotnet new -i "GtkSharp.Template.CSharp"` |
 | [IdentityServer4.Templates](https://github.com/IdentityServer/IdentityServer4.Templates) | `dotnet new -i "identityserver4.templates::*"` |
 | [Kentico Cloud Boilerplate](https://github.com/Kentico/cloud-boilerplate-net) | `dotnet new -i "KenticoCloud.CloudBoilerplateNet::*"` |
-| [MonoGame (.NET Core)](https://github.com/MonoGame/MonoGame) | `dotnet new -i "MonoGame.Template.CSharp"` |
+| [MonoGame (.NET Core)](https://github.com/MonoGame/MonoGame) | `dotnet new -i "MonoGame.Templates.CSharp"` |
 | [MSBuild extension](https://github.com/tintoy/msbuild-extension-template) | `dotnet new -i "MSBuildExtensionTemplate::*"` |
 | [MvxScaffolding Templates](https://github.com/Plac3hold3r/MvxScaffolding) - MvvmCross Xamarin native and Xamarin Forms templates. | `dotnet new -i "MvxScaffolding.Templates::*"` |
 | [NancyFX Template](https://github.com/jchannon/NancyTemplate) | not on nuget.org |
