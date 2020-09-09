@@ -471,10 +471,6 @@ In this sample, according to the value of the `IndividualB2CAuth` symbol, the in
 
 The comment block starts with `-#` to the end of the line. Inside this block you can add your conditional expressions. 
 
-### Samples
-
-### Related
-
 ## Jsx Files
 
 #### File Extensions
@@ -483,14 +479,20 @@ The comment block starts with `-#` to the end of the line. Inside this block you
 
 The comment block starts with `{/*` and ends with `*/}`. Inside this block you can add your conditional expressions. 
 
-### Samples
-
-### Related
-
 ## Other File Types
 
-The comment block starts with `//` to the end of the line. After this marker you can add the conditional epxressions.
+The comment block starts with `//` to the end of the line. After this marker you can add the conditional expressions.
 
 #### File Extensions (among others)    
 
-`.ps1`
+`.ps1`, `.yaml`, `.yml`
+
+### Samples
+
+In this sample, according to the value of the boolean `param1` symbol, `option1` is added to the `.yaml` file.
+```
+//#if (param1)
+-  option1
+//#endif
+-  option2
+```
