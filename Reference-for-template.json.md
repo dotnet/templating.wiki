@@ -65,7 +65,7 @@ The symbols section defines variables and their values, the values may be the de
 |defaultValue|The value assigned to the symbol if no value for it is provided by the user or host|`type=parameter`|
 |binding|||
 |replaces|Text value that will be replaced||
-|fileRename|The fileRename element defines the filenames which will be replaced||
+|fileRename|The fileRename element defines the filenames which will be replaced|`type=parameter`|
 |description|Human readable text describing the meaning of the symbol. This has no effect on template generation||
 |isRequired|Indicates if the parameter is required or not.|Only used when `type` is set to `parameter`|
 |choices|List of available choices.|Only used when `type` is `choice`|
