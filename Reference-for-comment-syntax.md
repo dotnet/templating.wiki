@@ -6,6 +6,7 @@ To add conditional, or dynamic, content you can add Template Enging expressions 
 |[JSON files](#json-files) | Common Json type files. |
 |[XML files](#xml-files) | Common Xml and *tml type files. |
 |[MSBuild files](#msbuild-files)| MSBuild project files.|
+|[Solution files](#solution-files)| Solution files.|
 |[Linux files](#linux-files)| Common Linux files.|
 |[Css files](#css-files)| Css Files.|
 |[Command files](#command-files)| Windows command Files.|
@@ -316,6 +317,22 @@ In this sample, we can see that if the **TargetFrameworkOverride** symbol is def
 ### Related
 
 [Sample](https://github.com/dotnet/templating/blob/rel/vs2017/3-Preview3/template_feed/Microsoft.DotNet.Web.ProjectTemplates.2.0/content/WebApi-CSharp/Company.WebApplication1.csproj)
+
+## Solution Files
+
+#### File Extensions
+
+`.sln`
+
+For solution files, the comment block starts with # to the end of the line. After this marker you can add the conditional expressions.
+
+### Samples
+
+```
+#if (symbol-name == "value")
+stuff
+#endif
+```
 
 ## Linux Files
 
