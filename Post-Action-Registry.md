@@ -5,7 +5,6 @@
 | [Restore NuGet packages](#restore-nuget-packages) | `210D431B-A78B-4D2F-B762-4ED3E3EA9025` |
 | [Run script](#run-script) | `3A7C4B45-1F5D-4A30-959A-51B88E82B5D2` |
 | [Open a file in the editor](#open-a-file-in-the-editor) | `84C0DA21-51C8-4541-9940-6CA19AF04EE6` |
-| [Open a file in the web browser](#open-a-file-in-the-web-browser) | `FEA7469E-E2E7-4431-B86B-27EBC1744883` |
 | [Add a reference to a project file](#add-a-reference-to-a-project-file) | `B17581D1-C5C9-4489-8F0A-004BE667B814` |
 | [Add projects to a solution file](#add-projects-to-a-solution-file) | `D396686C-DE0E-4DE6-906D-291CD29FC5DE` |
 | [Change file permissions (Unix/OS X)](#change-file-permissions) | `CB9A6CF3-4F5C-4860-B9D2-03A574959774` |
@@ -69,21 +68,40 @@ The working directory for the launched executable is set to the root of the outp
 ```
 
 # Open a file in the editor
-
-Opens a file in the editor. For command line cases this will be ignored.
-
+ 
+Opens a file in the editor. For command line cases this post action will be ignored.
+ 
  - **Action ID** : `84C0DA21-51C8-4541-9940-6CA19AF04EE6`
- - **Configuration** : TBD
- - **Supported in**: TBD
+ - **Configuration** : 
+   - `files` (string): A semicolon delimited list of indexes to the primary outputs. 
+     Note: If primary outputs are conditional, multiple post actions with the same
+     conditions as the primary outputs might be necessary.
+ - **Supported in**:
+   - since `Visual Studio 2017.3 Preview 1` 
 
-# Open a file in the web browser
+### Example
 
-Opens a file in the users default browser.
-
- - **Action ID** : `FEA7469E-E2E7-4431-B86B-27EBC1744883`
- - **Configuration** : TBD
- - **Supported in**: TBD
-
+```
+  "primaryOutputs": [
+    { "path": "Company.ClassLibrary1.csproj" },
+    {
+      "condition": "(HostIdentifier != \"dotnetcli\")",
+      "path": "Class1.cs"
+    }
+  ],
+  "postActions": [
+    {
+      "condition": "(HostIdentifier != \"dotnetcli\")",
+      "description": "Opens Class1.cs in the editor",
+      "manualInstructions": [ ],
+      "actionId": "84C0DA21-51C8-4541-9940-6CA19AF04EE6",
+      "args": {
+        "files": "1"
+      },
+      "continueOnError": true
+    }
+  ]
+```
 
 # Add a reference to a project file
  - **Action ID** : `B17581D1-C5C9-4489-8F0A-004BE667B814`
