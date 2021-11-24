@@ -8,7 +8,7 @@
 | [Add a reference to a project file](#add-a-reference-to-a-project-file) | `B17581D1-C5C9-4489-8F0A-004BE667B814` |
 | [Add projects to a solution file](#add-projects-to-a-solution-file) | `D396686C-DE0E-4DE6-906D-291CD29FC5DE` |
 | [Change file permissions (Unix/OS X)](#change-file-permissions) | `CB9A6CF3-4F5C-4860-B9D2-03A574959774` |
-| [Display manual instructions](#display-manual-instructions) | `AC1156F7-BB77-4DB8-B28F-24EEBCCA1E54` |
+| [Display manual instructions](#display-manual-instructions) | `AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C` |
 
 # Base configuration
 Each post action has set of standard properties as well as custom properties defined by certain post action.
@@ -92,6 +92,7 @@ Used to run a script after create.
      - `executable` (string): The executable to launch.
      - `args` (string): The arguments to pass to the executable.
      - `redirectStandardOutput` (bool) (optional): Whether or not to redirect stdout for the process (prevents output from being displayed if true). The default value is true.
+     - `redirectStandardError` (bool) (optional): Defines whether or not the stderr should be redirected. If the output is redirected, it prevents it from being displayed. The default value is true. Available since .NET SDK 6.0.100.
    - `manualInstructions` (required)
  - **Supported in**:
    - `dotnet new3`
@@ -107,7 +108,8 @@ The working directory for the launched executable is set to the root of the outp
   "args": {
     "executable": "setup.cmd",
     "args": "",
-    "redirectStandardOutput": false
+    "redirectStandardOutput": false,
+    "redirectStandardError": false
   },
   "manualInstructions": [{
      "text": "Run 'setup.cmd'"
