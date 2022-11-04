@@ -97,7 +97,7 @@ _Reserved for future usage - described behavior is only partially implemented. S
 
 The exit code is used when one or more required options or/and arguments used for the command were not passed. Applicable to `search` command with not enough information as well.
 
-Applicable as well if template option [marked as required](Reference-for-template.json.md#isrequired) was not passed during the template instantiation.
+Applicable as well if template option [marked as required](Reference-for-template.json#isrequired) was not passed during the template instantiation.
 
 _Examples:_
 ```console
@@ -173,7 +173,7 @@ Applicable to a case when user aborts run-script post action.
 
 ## <a name="105"></a>105 - Instantiation Failed - Post action failed
 
-Applicable to a case when post action fails - unless it is configured to [continue on errors](Post-Action-Registry.md#continueOnError).
+Applicable to a case when post action fails - unless it is configured to [continue on errors](Post-Action-Registry#continueOnError).
 
 ## <a name="106"></a>106 - Template/Package management operation failed
 

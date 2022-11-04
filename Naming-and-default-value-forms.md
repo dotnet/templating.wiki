@@ -67,4 +67,4 @@ public class My-App //intent to use `class` form, but `identity` was used instea
 
 As the result, this code won't compile as namespace and class are not using correct names.
 
-For more details on value forms, refer to [the article](Value-Forms.md).
+For more details on value forms, refer to [the article](Value-Forms).

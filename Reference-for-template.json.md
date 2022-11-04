@@ -40,7 +40,7 @@ A tutorial on how to create the template package can be find [here](https://lear
 |`groupIdentity`|The ID of the group this template belongs to. This allows multiple templates to be displayed as one, with the the decision for which one to use based on the template options. |no|
 |`tags`|You can use tags to improve the metadata of your project. Well-known tags are: `language` and `type`. To specify the template language, use the tag `language`. To specify the template type, use the tag `type`. Supported types are: `project`, `item`, `solution`.|no|
 |`shortName`|A name for selecting the template in CLI environment. This is the name shown as `Short Name` in `dotnet new` list of templates, and is the name to use to run this template. |yes|
-|`postActions`|Enables actions to be performed after the project is created. See [the article](Post-Action-Registry.md) on post actions for more details.|no|
+|`postActions`|Enables actions to be performed after the project is created. See [the article](Post-Action-Registry) on post actions for more details.|no|
 |`constraints`|[Template constraints](#template-constraints)||no|
 
 #### Template constraints
@@ -48,7 +48,7 @@ A tutorial on how to create the template package can be find [here](https://lear
 Available since .NET SDK 7.0.100.
 The template may define the constraints all of which must be met in order for the template to be used. 
 In case constraints are not met, the template will be installed, however will not be visible by default. 
-For the details on available constraints, refer to [the article](Constraints.md).
+For the details on available constraints, refer to [the article](Constraints).
 The constraints are defined under `constraints` property (top level in template.json). `constraints` contains objects (constraint definition). Each constraint should have a unique name, `type` and optional arguments (`args`). Argument syntax depends on the constraint implementation.
 
 ```json
@@ -75,7 +75,7 @@ The constraints are defined under `constraints` property (top level in template.
 |`sources`|The set of mappings in the template content to user directories. It's defined as any array of [Source](#source-definition) |If not specified, an implicit source is created with `"source": "./"` and `"target": "./"`, all other properties in the source are set to their defaults|no|
 |`guids`|[Guids](#guids)||no|
 |`symbols`|[Symbols](#symbols)||no|
-|`forms`|[Value forms](Value-Forms.md)||no|
+|`forms`|[Value forms](Value-Forms)||no|
 
 #### Source Definition
 |Name|Description|Default|Mandatory|
@@ -186,13 +186,13 @@ A symbol for which the config provides literal and/or default values.
 |<a name="replaces"></a>`replaces`|The text to be replaced by the symbol value in the template files content|	no | 
 |`fileRename`|The portion of template filenames to be replaced by the symbol value.| 	no | 
 |`description`|Human readable text describing the meaning of the symbol. This has no effect on template generation.|	no | 
-|<a name="isRequired"></a>`isRequired`|Optional. Indicates if the user supplied value is required or not. Might be a fixed boolean value or a condition string that evaluates based on passed parameters - more details in [Conditions documentation](Conditions.md#conditional-parameters).<br/>If set to `true` (or condition that evaluates to `true`) and user has not specified the value on input, validation error occurs - even if [`defaultValue`](#defaultValue) is present.|	no | 
-|<a name="isEnabled"></a>`isEnabled`| Optional condition indicating whether parameter should be processed. Might be a fixed boolean value or a condition string that evaluates based on passed parameters - more details in [Conditions documentation](Conditions.md#conditional-parameters).|	no | 
+|<a name="isRequired"></a>`isRequired`|Optional. Indicates if the user supplied value is required or not. Might be a fixed boolean value or a condition string that evaluates based on passed parameters - more details in [Conditions documentation](Conditions#conditional-parameters).<br/>If set to `true` (or condition that evaluates to `true`) and user has not specified the value on input, validation error occurs - even if [`defaultValue`](#defaultValue) is present.|	no | 
+|<a name="isEnabled"></a>`isEnabled`| Optional condition indicating whether parameter should be processed. Might be a fixed boolean value or a condition string that evaluates based on passed parameters - more details in [Conditions documentation](Conditions#conditional-parameters).|	no | 
 |`choices`|Applicable only when `datatype=choice.`<br />List of available choices. Contains array of the elements: <br />- `choice`: possible value of the symbol.<br />- `description`: human readable text describing the meaning of the choice. This has no effect on template generation. <br /> If not provided, there are no valid choices for the symbol, so it can never be assigned a value.| yes, for `dataType` = `choice` | 
 |`allowMultipleValues`|Applicable only when `datatype=choice`.<br /> Enables ability to specify multiple values for single symbol.| no | 
 |<a id="enableQuotelessLiterals"></a>`enableQuotelessLiterals`|Applicable only when `datatype=choice`. <br /> Enables ability to specify choice literals in conditions without quotation.|no |
 |`onlyIf`| Defines the conditions that should be fulfilled in order that replacement happens. |no |
-|`forms`|Defines the set of transforms that can be referenced by symbol definitions. Forms allow the specification of a "replaces"/"replacement" pair to also apply to other ways the "replaces" value may have been specified in the source by specifying a transform from the original value of "replaces" in configuration to the one that may be found in the source. [Details](Value-Forms.md)|no |
+|`forms`|Defines the set of transforms that can be referenced by symbol definitions. Forms allow the specification of a "replaces"/"replacement" pair to also apply to other ways the "replaces" value may have been specified in the source by specifying a transform from the original value of "replaces" in configuration to the one that may be found in the source. [Details](Value-Forms)|no |
 
 ##### Examples
 Boolean optional parameter with default value `false`:
@@ -289,8 +289,8 @@ Multi-choice symbols have similar behavior and usage scenarios as [C# Flag enums
 
 There are some specifics in behavior of multi-choice symbols that are worth noting:
 
-* Condition evaluation - closer described in [Conditions document](Conditions.md#multichoice-literals).
-* [`Switch` symbol](Available-Symbols-Generators.md#switch) evaluation - conditions are evaluated by identical evaluator as preprocessing conditions (previous bullet point). 
+* Condition evaluation - closer described in [Conditions document](Conditions#multichoice-literals).
+* [`Switch` symbol](Available-Symbols-Generators#switch) evaluation - conditions are evaluated by identical evaluator as preprocessing conditions (previous bullet point). 
 * Argument passing and tab completion on CLI - User can specify multiple options via repeating the argument switch for each option:  
   `dotnet new MyTemplate --MyParameter value1 --MyParameter value2`
 
@@ -301,7 +301,7 @@ There are some specifics in behavior of multi-choice symbols that are worth noti
   Tab completion works identically as for standard choice symbol
 
 * Default values specification and API usage - Currently multiple values can be specified within single string separated by `|` or `,` characters. Escaping of those characters within values is currently not supported.
-* Using multi-choice value as a string in template content - this can be achieved via leveraging the [`join` symbol](Available-Symbols-Generators.md#multichoice-join-sample). For simplicity it is as well possible to specify replacement for choice symbol with multiple values - in such case the values will be rendered into single string separated by `|` sign.
+* Using multi-choice value as a string in template content - this can be achieved via leveraging the [`join` symbol](Available-Symbols-Generators#multichoice-join-sample). For simplicity it is as well possible to specify replacement for choice symbol with multiple values - in such case the values will be rendered into single string separated by `|` sign.
 
 
 
@@ -346,13 +346,13 @@ Renames `Application1` file to value of `name` symbol after last dot
 
 #### Generated symbol
 
-A symbol which value gets computed by a built-in symbol value generator. [Details](Available-Symbols-Generators.md)
+A symbol which value gets computed by a built-in symbol value generator. [Details](Available-Symbols-Generators)
 
 |Name|Description|Mandatory|
 |---|---|---|
 |`type`|`generated`| yes |
-|`generator`|Generator to use: See [this article](Available-Symbols-Generators.md) for more details.| yes |
-|`parameters`|The parameters for generator. See [description](Available-Symbols-Generators.md) for each generator for details.| depends on generator |
+|`generator`|Generator to use: See [this article](Available-Symbols-Generators) for more details.| yes |
+|`parameters`|The parameters for generator. See [description](Available-Symbols-Generators) for each generator for details.| depends on generator |
 |`replaces`|The text to be replaced by the symbol value in the template files content| no |	 
 |`fileRename`|(supported in 5.0.200 or higher) The portion of template filenames to be replaced by the symbol value.| no | 
 |`dataType`|	Supported values: <br />- `bool`: boolean type, possible values: `true`/`false`. <br />- `float`: double-precision floating format number. Accepts any value that can be parsed by `double.TryParse()`.<br />- `int`/`integer`: 64-bit signed integer. Accepts any value that can be parsed by `long.TryParse()`.<br />- `hex`: hex number. Accepts any value that can be parsed by `long.TryParse(value.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out long convertedHex)`.<br />- `text`/`string`: string type.<br />- `<any other>`: treated as string.| no, default: `string` |
@@ -485,7 +485,7 @@ Values of `OrganizationalAuth`, `WindowsAuth`, `MultiOrgAuth`, `SingleOrgAuth`, 
 ```
 
 #### Bind symbol
-See [the article](Binding-and-project-context-evaluation.md#bind-symbols).
+See [the article](Binding-and-project-context-evaluation#bind-symbols).
 
 
 ### Output Management
@@ -503,7 +503,7 @@ Primary outputs define the list of template files for further processing, usuall
 |`path`|should contain the relative path to the file after the template is instantiated.|yes|
 |`condition`|if the condition evaluates to `true`, the corresponding path will be added to primary outputs, if `false`, the path is ignored. If no condition is provided for a path, the condition defaults to `true`.|no|
 
-For more information on primary outputs, refer to [the article](Using-Primary-Outputs-for-Post-Actions.md).
+For more information on primary outputs, refer to [the article](Using-Primary-Outputs-for-Post-Actions).
 
 ### Global custom operations and special custom operations
 This advanced configuration allows the template author to define custom actions for the template creation process. Global custom operations are scoped globally unless overridden by a more restrictive custom configuration.
@@ -664,4 +664,4 @@ Note the comment changes from the original text - they're a results of the other
     content for when both A & B are false
 ```
 
-For more details, refer to [Conditional processing](Conditional-processing-and-comment-syntax.md) article.
+For more details, refer to [Conditional processing](Conditional-processing-and-comment-syntax) article.

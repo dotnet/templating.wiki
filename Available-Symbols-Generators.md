@@ -237,7 +237,7 @@ In this sample `KestrelPortGenerated` is a symbol that return the number of an a
 
 ## Guid
 
-*Note:* [Guids section in `template.json`](Reference-for-template.json.md#guids) can be used to achieve same goals with easier configuration
+*Note:* [Guids section in `template.json`](Reference-for-template.json#guids) can be used to achieve same goals with easier configuration
 
 Creates a formatted guid for a replacement. To configure the output format of the macro you can use the **defaultFormat** parameter that accepts a single value from **{'n', 'd', 'b', 'p', 'x'}** for lowercase output or **{'N', 'D', 'B', 'P', 'X'}** for uppercase output. The formats are defined in [`Guid.ToString()`  method documentation](https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx)
 #### Parameters
@@ -296,7 +296,7 @@ This sample creates different symbols showing the different formatting available
 ### Related 
 [`Implementation class`](https://github.com/dotnet/templating/blob/main/src/Microsoft.TemplateEngine.Orchestrator.RunnableProjects/Macros/GuidMacro.cs)
 [`Guid Format Documentation`](https://msdn.microsoft.com/en-us/library/97af8hh4(v=vs.110).aspx)
-[Guids section in `template.json`](Reference-for-template.json.md#guids)
+[Guids section in `template.json`](Reference-for-template.json#guids)
 
 
 ## Now
