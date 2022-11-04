@@ -18,7 +18,7 @@ The standard properties are listed below.
    - `condition` (string) (optional): A C++ style boolean expression defining if post action should be run. This expression may use any symbols that have been defined.
    - `description` (string) (optional): A human-readable description of the action.
    - `configFile` (string) (optional): Additional configuration for the associated post action. The structure & content will vary based on the post action.
-   - `continueOnError` (bool) (optional): If this action fails, the value of continueOnError indicates whether to process the next action, or stop processing the post actions. Should be set to true when subsequent actions rely on the result of the current action. The default value is false.
+   - <a name="continueOnError"></a>`continueOnError` (bool) (optional): If this action fails, the value of continueOnError indicates whether to process the next action, or stop processing the post actions. Should be set to true when subsequent actions rely on the result of the current action. The default value is false.
    - `manualInstructions` (array) (optional): An ordered list of possible instructions to display if the action cannot be performed. Each element in the list must contain a key named "text", whose value contains the instructions. Each element may also optionally provide a key named "condition" - a boolean expression. The first instruction with blank condition is considered a default. If true conditions are present, the last one of them will be considered valid, all other ignored. It is recommended not to have more than one true condition at the time.
 
 # Restore NuGet packages
@@ -37,7 +37,7 @@ Used to restore NuGet packages after project create.
  - **Ignored in**:
    - `Visual Studio` - Visual Studio restores all projects automatically, so post action will be be ignored.
 
-Note: when using `files` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](https://github.com/dotnet/templating/wiki/Using-Primary-Outputs-for-Post-Actions).
+Note: when using `files` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](Using-Primary-Outputs-for-Post-Actions.md).
 
 ### Example
 
@@ -45,9 +45,9 @@ Restores the project mentioned in primary outputs:
 
 ```
 "primaryOutputs": [
-    {
-      "path": "MyTestProject.csproj"        
-    }
+  {
+    "path": "MyTestProject.csproj"        
+  }
 ],
 "postActions": [{
   "condition": "(!skipRestore)",
@@ -64,9 +64,9 @@ Restores the files mentioned in `files` argument. The primary outputs will be ig
 
 ```
 "primaryOutputs": [
-    {
-      "path": "Primary/Output/PrimaryOutput.csproj"        // will not be restored
-    }
+  {
+    "path": "Primary/Output/PrimaryOutput.csproj"        // will not be restored
+  }
 ],
 "postActions": [{
   "condition": "(!skipRestore)",
@@ -170,9 +170,11 @@ Opens a file in the editor. For command line cases this post action will be igno
    - `dotnet new3`
    - `dotnet new` (2.0.0 or higher)
 
-Note: when using `targetFiles` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](https://github.com/dotnet/templating/wiki/Using-Primary-Outputs-for-Post-Actions).
+Note: when using `targetFiles` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](Using-Primary-Outputs-for-Post-Actions.md).
 
 ### Example
+
+Adds a reference `Microsoft.NET.Sdk.Functions` to the project file.
 
 ```
 "postActions": [{
@@ -191,6 +193,24 @@ Note: when using `targetFiles` argument it should contain the path to the file i
 }]
 ```
 
+Includes a reference to `SomeDependency` into `MyProjectFile`. The referenced project file is in the `SomeDependency` folder.
+
+```
+"postActions": [{
+  "Description": "Adding a reference to another project",
+  "ActionId": "B17581D1-C5C9-4489-8F0A-004BE667B814",
+  "ContinueOnError": "false",
+  "ManualInstructions": [{
+    "Text": "Manually add the reference to SomeDependency to MyProjectFile"
+  }],
+  "args": {
+    "targetFiles": ["MyProjectFile.csproj"]
+    "referenceType": "project",
+    "reference": "SomeDependency/SomeDependency.csproj"
+  }
+}]
+```
+
 # Add project(s) to a solution file
 
  - **Action ID** : `D396686C-DE0E-4DE6-906D-291CD29FC5DE`
@@ -200,14 +220,15 @@ Note: when using `targetFiles` argument it should contain the path to the file i
         - `string`: A semicolon delimited list of files that should be added to solution. If not specified, primary outputs will be used instead.
         - `array`: An array of files that should be added to solution. If not specified, primary outputs will be used instead.
      - `primaryOutputIndexes` (string) (optional): A semicolon delimited list of indexes to the primary outputs. If not specified, all primary outputs will be added. Note: If primary outputs are conditional, multiple post actions with the same conditions as the primary outputs might be necessary.
-     - `solutionFolder` (string) (optional) (supported in 5.0.200 or higher): the destination solution folder path to add the projects to. 
+     - `solutionFolder` (string) (optional) (supported in 5.0.200 or higher): the destination solution folder path to add the projects to.
+     - `inRoot` (boolean) (optional) (supported in 7.0.200 or higher): whether to place the projects in the root of the solution, rather than create a solution folder. Cannot be used with `solutionFolder`.
  - **Supported in**:
    - `dotnet new3`
    - `dotnet new` (2.0.0 or higher)
  - **Ignored in**:
    - `Visual Studio` - the user indicates where to add project explicitly, so post action defined in the template will be ignored.
 
-Note: when using `projectFiles` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](https://github.com/dotnet/templating/wiki/Using-Primary-Outputs-for-Post-Actions).
+Note: when using `projectFiles` argument it should contain the path to the file in source template definition, and ignore all the path and filename changes that can happen when instantiating template. For more details, see [the article](Using-Primary-Outputs-for-Post-Actions.md).
 
 
 ### Example
@@ -246,6 +267,27 @@ Adds `MyTestProject.csproj` to solution in output directory or its closest paren
 }]
 ```
 
+Adds `MyTestProject.csproj` in the root of the solution.
+
+```json
+"primaryOutputs": [{
+    "path": "MyTestProject.csproj"
+  }
+],
+"postActions": [{
+    "description": "Add projects to solution",
+    "manualInstructions": [{
+        "text": "Add generated project to solution manually."
+      }
+    ],
+    "args": {
+      "inRoot": true
+    },
+    "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+    "continueOnError": true
+  }
+]
+```
 
 # Change file permissions
 
