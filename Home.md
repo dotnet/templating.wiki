@@ -16,5 +16,5 @@
 - [Conditional content generation](Conditional-processing-and-comment-syntax)
 - [Template constraints](Constraints)
 - [Binding and project context evaluation](Binding-and-project-context-evaluation)
-- [Authoring tools: localization](authoring-tools/Localization)
-- [Authoring tools: testing the templates](authoring-tools/Templates-Testing-Tooling)
+- [Authoring tools: localization](Localization)
+- [Authoring tools: testing the templates](Templates-Testing-Tooling)
