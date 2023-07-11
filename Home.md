@@ -8,7 +8,7 @@
 
 # Template authoring
 - [How to create templates](https://docs.microsoft.com/dotnet/core/tools/custom-templates)
-- [Samples repository](https://github.com/dotnet/dotnet-template-samples)
+- [Samples repository](https://github.com/dotnet/templating/tree/main/dotnet-template-samples)
 - [Reference for `template.json`](Reference-for-template.json)
 - [Post actions](Post-Action-Registry)
 - [Symbols Generators](Available-Symbols-Generators)
